@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Homepage & All Tools Directory -->
+  <url>
+    <loc>https://japikit.com/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://japikit.com/tool.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Blog Hub & Practical Guides -->
+  <url><loc>https://japikit.com/blog</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/blog/how-to-create-gst-invoice-india</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/blog/gst-inclusive-vs-exclusive-explained</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/blog/how-emi-and-loan-prepayment-work</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/blog/upi-and-wifi-qr-codes-guide</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/blog/private-browser-pdf-and-image-tools</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/blog/new-vs-old-tax-regime-fy-2025-26</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Dedicated FAQ Hub -->
+  <url><loc>https://japikit.com/faq</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Free Business Tools (10) -->
+  <url><loc>https://japikit.com/invoice-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/proforma-invoice-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/quotation-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/payment-receipt-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/estimate-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/purchase-order-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/delivery-challan-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/salary-slip-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/freelance-contract-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/rent-receipt-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Free Calculator Tools (10) -->
+  <url><loc>https://japikit.com/gst-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/emi-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/percentage-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/profit-margin-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/discount-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/salary-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/age-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/loan-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/compound-interest-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/income-tax-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Free PDF & Image Tools (9) -->
+  <url><loc>https://japikit.com/jpg-to-pdf-converter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/pdf-merger</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/pdf-compressor</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/pdf-splitter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/image-compressor</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/image-resizer</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/passport-photo-maker</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/png-to-jpg-converter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/image-to-jpg-converter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Free QR & Utility Tools (7) -->
+  <url><loc>https://japikit.com/qr-code-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/upi-qr-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/wifi-qr-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/barcode-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/password-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/random-number-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/uuid-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Free Text Tools (8) -->
+  <url><loc>https://japikit.com/word-counter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/character-counter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/case-converter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/text-repeater</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/duplicate-line-remover</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/fancy-text-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/lorem-ipsum-generator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/text-sorter</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Free Education Tools (4 + Percentage Calculator) -->
+  <url><loc>https://japikit.com/cgpa-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/gpa-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/marks-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://japikit.com/study-time-calculator</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+
+  <!-- Standalone SEO & GEO Guide Pages -->
+  <url><loc>https://japikit.com/guides/how-to-create-gst-invoice-online</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/generate-printable-upi-payment-qr-code</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/compress-resize-images-pdf-without-uploading</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/calculate-loan-emi-profit-margin-accurately</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/convert-cgpa-to-percentage-marks-guide</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/design-revision-policy</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/tutoring-terms-policy</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/reels-scope-template</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/equipment-handover</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://japikit.com/guides/home-repair-orders</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Info & Legal Pages -->
+  <url><loc>https://japikit.com/about</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://japikit.com/privacy</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://japikit.com/terms</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://japikit.com/refund-policy</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://japikit.com/contact</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

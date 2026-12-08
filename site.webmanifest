@@ -1,0 +1,27 @@
+{
+  "name": "JapiKit — Free Privacy-First Browser Tools",
+  "short_name": "JapiKit",
+  "description": "Free client-side browser tools for PDFs, images, GST invoices, QR codes, and calculators. 100% private with zero file uploads, available in 14 languages.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0F9FF",
+  "theme_color": "#F0F9FF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JapiKit">
+  <defs>
+    <linearGradient id="jkBlue" x1="8" y1="14" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="jkRim" x1="10" y1="36" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <!-- Ultra-Soft Ice Blue badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="2.5"/>
+  <!-- Stylized Japi conical protective dome silhouette -->
+  <path d="M32 13 L53 38 C46 42.5 39 44.5 32 44.5 C25 44.5 18 42.5 11 38 Z" fill="url(#jkBlue)"/>
+  <!-- Traditional Japi crown finial / spark accent -->
+  <path d="M32 8 L35 13 L32 16 L29 13 Z" fill="#1D4ED8"/>
+  <!-- Clean geometric dome rib & document fold lines -->
+  <path d="M32 16.5 L42 36.5 M32 16.5 L22 36.5" stroke="#F0F9FF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+  <!-- Crisp outer Japi brim arc -->
+  <path d="M11.5 38.5 C18 43 25 45 32 45 C39 45 46 43 52.5 38.5" fill="none" stroke="url(#jkRim)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Minimalist document/card accent beneath the Japi shield -->
+  <rect x="22" y="48.5" width="20" height="4.5" rx="2.25" fill="#1D4ED8"/>
+  <rect x="27" y="27" width="10" height="8" rx="2" fill="#F0F9FF"/>
+  <path d="M29.5 30 H34.5 M29.5 32.5 H33" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

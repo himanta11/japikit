@@ -1,0 +1,31 @@
+# robots.txt for JapiKit — Standalone Client-Side Online Tools Platform
+# https://japikit.com
+
+User-agent: *
+Allow: /
+Allow: /tool.html
+Allow: /llms.txt
+Allow: /blog
+Allow: /faq
+Allow: /guides/
+Allow: /about
+Allow: /privacy
+Allow: /terms
+Allow: /refund-policy
+Allow: /contact
+
+# Search Engines & AI Search (GEO) Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# XML Sitemap
+Sitemap: https://japikit.com/sitemap.xml

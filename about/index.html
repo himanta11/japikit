@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-sc-root-prefix="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About JapiKit — Standalone Client-Side Browser Tools Hub (14 Languages)</title>
+  <meta name="description" content="About JapiKit: a standalone 100% client-side browser utility hub with 49+ business document, calculator, PDF/image, text, QR/barcode, and education tools—zero server uploads, localStorage &amp; .json backups, 14 languages, plus one-time Solo Pro ($7 / ₹499) and Agency Pack ($19 / ₹1,299)." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="" />
+  <link rel="canonical" href="https://japikit.com/about" />
+  <meta name="theme-color" content="#F0F9FF" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JapiKit" />
+  <meta property="og:title" content="About JapiKit — Standalone Client-Side Browser Tools Hub (14 Languages)" />
+  <meta property="og:description" content="About JapiKit: a standalone 100% client-side browser utility hub with 49+ business document, calculator, PDF/image, text, QR/barcode, and education tools—zero server uploads, localStorage &amp; .json backups, 14 languages, plus one-time Solo Pro ($7 / ₹499) and Agency Pack (<link rel="canonical" href="https://japikit.com/about" />9 / ₹1,299)." />
+  <meta property="og:url" content="https://japikit.com/about" />
+  <meta property="og:image" content="https://japikit.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About JapiKit — Standalone Client-Side Browser Tools Hub (14 Languages)" />
+  <meta name="twitter:description" content="About JapiKit: a standalone 100% client-side browser utility hub with 49+ business document, calculator, PDF/image, text, QR/barcode, and education tools—zero server uploads, localStorage &amp; .json backups, 14 languages, plus one-time Solo Pro ($7 / ₹499) and Agency Pack (<link rel="canonical" href="https://japikit.com/about" />9 / ₹1,299)." />
+  <meta name="twitter:image" content="https://japikit.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .ag-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; }
+    .ag-brand-mark { display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+    .ag-nav-hamburger { display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .ag-nav-hamburger svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .ag-mobile-drawer { display: none; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.25s ease, opacity 0.2s ease; }
+    .ag-mobile-drawer.open { opacity: 1; }
+    .pro-label-mobile { display: none; }
+    .about-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .about-toc a { display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; background: #ffffff; border: 1px solid rgba(14, 15, 12, 0.14); color: #163300; font-size: 12.5px; font-weight: 600; text-decoration: none; }
+    .about-toc a:hover { background: #eef6e6; border-color: #163300; }
+    .about-section { margin-bottom: 26px; scroll-margin-top: 90px; }
+    .about-section-card { background: #ffffff; border: 1px solid rgba(14, 15, 12, 0.1); border-radius: 22px; padding: 24px 26px; box-shadow: 0 2px 10px rgba(14, 15, 12, 0.04); }
+    .about-section-card h2 { font-size: 1.32rem; color: #0e0f0c; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .about-lead { font-size: 14.8px; line-height: 1.65; color: #374151; margin-bottom: 16px; }
+    .about-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .about-tier-card { background: #f9faf8; border: 1px solid rgba(14, 15, 12, 0.12); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .about-tier-card.featured { background: #eef6e6; border-color: rgba(22, 51, 0, 0.28); }
+    .about-tier-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: #ffffff; color: #163300; border: 1px solid rgba(22, 51, 0, 0.18); }
+    .about-tier-price { font-size: 1.15rem; font-weight: 800; color: #0e0f0c; }
+    .about-tier-card ul { margin: 4px 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.3px; color: #374151; line-height: 1.5; }
+    .about-notice-box { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 13px 15px; font-size: 13.3px; color: #334155; line-height: 1.55; }
+    .about-lang-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+    .about-lang-pill { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: #f8faf7; border: 1px solid rgba(14, 15, 12, 0.14); font-size: 12.2px; font-weight: 700; color: #163300; }
+    .about-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .about-link-card { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-radius: 12px; background: #f9faf8; border: 1px solid rgba(14, 15, 12, 0.12); color: #163300; font-size: 13.8px; font-weight: 700; text-decoration: none; }
+    .about-link-card:hover { background: #eef6e6; border-color: #163300; }
+    @media (max-width: 900px) {
+      .about-tier-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .about-section-card { padding: 18px 16px; border-radius: 16px; }
+    }
+  </style>
+  <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
+  <link rel="stylesheet" href="../assets/platform-shell.css" />
+  <link rel="stylesheet" href="../assets/tool-page.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"About JapiKit","url":"https://japikit.com/about","dateModified":"2026-12-07","description":"JapiKit is a standalone 100% client-side browser utility platform offering 49+ tools across Business Documents, Calculators, PDF & Image utilities, Text tools, QR & Barcodes, and Education in 14 languages with zero server file uploads."},{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/","description":"Standalone client-side browser utility hub providing free calculators, education, text, and random/code tools alongside optional one-time Solo Pro ($7 / ₹499) and Agency / Team Pack ($19 / ₹1,299) unlocks.","email":"japikitconverter@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Dibrugarh","addressRegion":"Assam","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"japikitconverter@gmail.com","url":"https://japikit.com/contact","availableLanguage":["en","hi","es","fr","de","pt","ja","ru","it","id","zh","ko","bn","ta"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"About JapiKit","item":"https://japikit.com/about"}]}]}</script>
+</head>
+<body>
+  <nav class="ag-nav" id="mainNav" aria-label="Primary Navigation">
+    <div class="ag-nav-inner">
+      <a href="/" class="ag-brand" aria-label="JapiKit Home"><span class="ag-brand-mark">JK</span><span>JapiKit</span></a>
+      <ul class="sc-nav-menu" role="menubar" aria-label="Tool Categories">
+        <li class="sc-nav-item" role="none"><a href="/" class="sc-nav-link" role="menuitem" data-i18n="navHome">Home</a></li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navBusiness">Business Tools</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel two-col" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/invoice-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧾</span><span>Invoice Generator</span></a></li>
+            <li><a href="/proforma-invoice-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📄</span><span>Proforma Invoice Generator</span></a></li>
+            <li><a href="/quotation-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💼</span><span>Quotation Generator</span></a></li>
+            <li><a href="/payment-receipt-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✅</span><span>Payment Receipt Generator</span></a></li>
+            <li><a href="/estimate-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📊</span><span>Estimate Generator</span></a></li>
+            <li><a href="/purchase-order-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📦</span><span>Purchase Order Generator</span></a></li>
+            <li><a href="/delivery-challan-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🚚</span><span>Delivery Challan Generator</span></a></li>
+            <li><a href="/salary-slip-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💳</span><span>Salary Slip Generator</span></a></li>
+            <li><a href="/freelance-contract-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🤝</span><span>Freelance Contract Generator</span></a></li>
+            <li><a href="/rent-receipt-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏠</span><span>Rent Receipt Generator</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navCalculators">Calculators</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel two-col" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/gst-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧮</span><span>GST Calculator</span></a></li>
+            <li><a href="/emi-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏦</span><span>EMI Calculator</span></a></li>
+            <li><a href="/percentage-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">％</span><span>Percentage Calculator</span></a></li>
+            <li><a href="/profit-margin-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📈</span><span>Profit Margin Calculator</span></a></li>
+            <li><a href="/discount-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏷️</span><span>Discount Calculator</span></a></li>
+            <li><a href="/salary-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💰</span><span>Salary Calculator</span></a></li>
+            <li><a href="/age-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎂</span><span>Age Calculator</span></a></li>
+            <li><a href="/loan-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📋</span><span>Loan Calculator</span></a></li>
+            <li><a href="/compound-interest-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🌱</span><span>Compound Interest Calculator</span></a></li>
+            <li><a href="/income-tax-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏛️</span><span>Income Tax Calculator</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navPdfImage">PDF &amp; Image Tools</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel two-col" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/jpg-to-pdf-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🖼️</span><span>JPG to PDF Converter</span></a></li>
+            <li><a href="/pdf-merger" class="sc-dropdown-link"><span class="sc-dropdown-ico">📎</span><span>PDF Merger</span></a></li>
+            <li><a href="/pdf-compressor" class="sc-dropdown-link"><span class="sc-dropdown-ico">🗜️</span><span>PDF Compressor</span></a></li>
+            <li><a href="/pdf-splitter" class="sc-dropdown-link"><span class="sc-dropdown-ico">✂️</span><span>PDF Splitter</span></a></li>
+            <li><a href="/image-compressor" class="sc-dropdown-link"><span class="sc-dropdown-ico">⚡</span><span>Image Compressor</span></a></li>
+            <li><a href="/image-resizer" class="sc-dropdown-link"><span class="sc-dropdown-ico">📐</span><span>Image Resizer</span></a></li>
+            <li><a href="/passport-photo-maker" class="sc-dropdown-link"><span class="sc-dropdown-ico">🪪</span><span>Passport Photo Maker</span></a></li>
+            <li><a href="/png-to-jpg-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔄</span><span>PNG to JPG Converter</span></a></li>
+            <li><a href="/image-to-jpg-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🖼️</span><span>Image to JPG Converter</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navText">Text Tools</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel two-col align-right" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/word-counter" class="sc-dropdown-link"><span class="sc-dropdown-ico">📝</span><span>Word Counter</span></a></li>
+            <li><a href="/character-counter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔤</span><span>Character Counter</span></a></li>
+            <li><a href="/case-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">Aa</span><span>Case Converter</span></a></li>
+            <li><a href="/text-repeater" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔁</span><span>Text Repeater</span></a></li>
+            <li><a href="/duplicate-line-remover" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧹</span><span>Duplicate Line Remover</span></a></li>
+            <li><a href="/fancy-text-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✨</span><span>Fancy Text Generator</span></a></li>
+            <li><a href="/lorem-ipsum-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">¶</span><span>Lorem Ipsum Generator</span></a></li>
+            <li><a href="/text-sorter" class="sc-dropdown-link"><span class="sc-dropdown-ico">⇅</span><span>Text Sorter</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navQrUtility">QR &amp; Utility Tools</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel align-right" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/qr-code-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📱</span><span>QR Code Generator</span></a></li>
+            <li><a href="/upi-qr-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🇮🇳</span><span>UPI QR Generator</span></a></li>
+            <li><a href="/wifi-qr-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📶</span><span>WiFi QR Generator</span></a></li>
+            <li><a href="/barcode-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">║</span><span>Barcode Generator</span></a></li>
+            <li><a href="/password-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔐</span><span>Password Generator</span></a></li>
+            <li><a href="/random-number-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎲</span><span>Random Number Generator</span></a></li>
+            <li><a href="/uuid-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🆔</span><span>UUID Generator</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false"><span data-i18n="navEducation">Education Tools</span><svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="sc-dropdown-panel align-right" role="menu"><ul class="sc-dropdown-list">
+            <li><a href="/cgpa-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎓</span><span>CGPA Calculator</span></a></li>
+            <li><a href="/gpa-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📚</span><span>GPA Calculator</span></a></li>
+            <li><a href="/marks-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✏️</span><span>Marks Calculator</span></a></li>
+            <li><a href="/study-time-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">⏱️</span><span>Study Time Calculator</span></a></li>
+            <li><a href="/percentage-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📊</span><span>Percentage Calculator</span></a></li>
+          </ul></div>
+        </li>
+        <li class="sc-nav-item" role="none"><a href="/blog" class="sc-nav-link" role="menuitem" data-i18n="navBlog">Blog</a></li>
+        <li class="sc-nav-item" role="none"><a href="/faq" class="sc-nav-link" role="menuitem" data-i18n="navFaq">FAQ</a></li>
+      </ul>
+      <div class="ag-nav-right">
+        <select id="headerLangSelect" class="nav-lang-select" aria-label="Select Language"><option value="en">EN · English</option><option value="hi">HI · हिन्दी</option><option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="de">DE · Deutsch</option><option value="pt">PT · Português</option><option value="ja">JA · 日本語</option><option value="ru">RU · Русский</option><option value="it">IT · Italiano</option><option value="id">ID · Bahasa Indonesia</option><option value="zh">ZH · 简体中文</option><option value="ko">KO · 한국어</option><option value="bn">BN · বাংলা</option><option value="ta">TA · தமிழ்</option></select>
+        <button type="button" id="proUnlockBtn" class="ag-nav-cta open-pro-trigger pro-unlock-btn" data-pro-trigger="true"><span class="pro-label-desktop" id="proUnlockDesktopText">✦ Activate Pro</span><span class="pro-label-mobile" id="proUnlockMobileText">✦ Pro</span></button>
+        <button type="button" id="mobileNavToggle" class="ag-nav-hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNavDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button>
+      </div>
+    </div>
+    <div class="ag-mobile-drawer" id="mobileNavDrawer" aria-hidden="true"><div class="ag-mobile-drawer-inner">
+      <a href="/" class="mobile-direct-link" data-i18n="navHome">Home</a>
+      <a href="/blog" class="mobile-direct-link" data-i18n="navBlog">Blog</a>
+      <a href="/faq" class="mobile-direct-link" data-i18n="navFaq">FAQ</a>
+      <a href="/about" class="mobile-direct-link">About</a>
+      <a href="/privacy" class="mobile-direct-link">Privacy Policy</a>
+      <a href="/terms" class="mobile-direct-link">Terms of Service</a>
+      <a href="/refund-policy" class="mobile-direct-link">Refund Policy</a>
+      <a href="/contact" class="mobile-direct-link">Contact Us</a>
+    </div></div>
+  </nav>
+
+  <main class="tool-page-main">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/" data-i18n="navHome">Home</a>
+      <span class="sep">&gt;</span>
+      <span class="curr" aria-current="page" data-i18n="aboutTitle">About JapiKit</span>
+    </nav>
+
+    <header class="tool-hero-header">
+      <div>
+        <span class="tool-hero-kicker" data-i18n="aboutKicker">🏢 Built for Clarity, Speed &amp; Privacy</span>
+        <h1 data-i18n="aboutTitle">About JapiKit</h1>
+        <p data-i18n="aboutSub">JapiKit is a standalone, 100% client-side browser utility hub offering 49+ tools across business documents, calculators, PDF/image utilities, text tools, QR/barcodes, and education—with zero server uploads and 14 languages.</p>
+      </div>
+      <div class="tool-hero-badges">
+        <span class="tool-trust-badge">✓ 49+ Browser Tools</span>
+        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
+        <span class="tool-trust-badge">✓ 14 Languages</span>
+      </div>
+    </header>
+
+    <nav class="about-toc" aria-label="About Sections">
+      <a href="#sec-what-is">1. What JapiKit Is</a>
+      <a href="#sec-privacy-arch">2. Privacy-First Architecture</a>
+      <a href="#sec-free-pro">3. Free &amp; One-Time Pro Tiers</a>
+      <a href="#sec-languages-links">4. 14 Languages &amp; Key Links</a>
+    </nav>
+
+    <!-- Section 1: What JapiKit Is -->
+    <section class="about-section" id="sec-what-is" aria-labelledby="aboutHeading1">
+      <div class="about-section-card">
+        <h2 id="aboutHeading1" data-i18n="aboutSec1">1. What JapiKit Is</h2>
+        <p class="about-lead">JapiKit is an independent, browser-based utility platform built for freelancers, agencies, small businesses, students, and everyday professionals. Instead of juggling dozens of ad-heavy or login-walled sites, you can generate print-ready business documents, run financial/academic calculations, convert PDFs and images, format text, and create static QR codes or Deal Summary Cards with Auto-QR from one fast workspace.</p>
+        <div class="tools-grid">
+          <a href="/invoice-generator" class="tool-card">
+            <div>
+              <div class="tool-card-top"><span class="tool-card-ico" aria-hidden="true">🧾</span><span class="tool-card-badge live">10 Tools + Builder</span></div>
+              <h3 style="margin-top:12px;">Business Documents &amp; Deal Cards</h3>
+              <p>Invoices, Proforma Invoices, Quotations, Payment Receipts, Estimates, Purchase Orders, Delivery Challans, Salary Slips, Contracts, Rent Receipts, and the homepage Deal/Receipt/Quotation/Handover Card Builder with Auto-QR.</p>
+            </div>
+            <span class="tool-card-cta">Explore Business Tools →</span>
+          </a>
+          <a href="/gst-calculator" class="tool-card">
+            <div>
+              <div class="tool-card-top"><span class="tool-card-ico" aria-hidden="true">🧮</span><span class="tool-card-badge live">10 Free Tools</span></div>
+              <h3 style="margin-top:12px;">Financial &amp; Tax Calculators</h3>
+              <p>100% free GST (CGST/SGST &amp; IGST), EMI, Percentage, Profit Margin, Discount, CTC-to-In-Hand Salary, Age, Loan Prepayment, Compound Interest, and Income Tax Regime calculators.</p>
+            </div>
+            <span class="tool-card-cta">Explore Calculators →</span>
+          </a>
+          <a href="/passport-photo-maker" class="tool-card">
+            <div>
+              <div class="tool-card-top"><span class="tool-card-ico" aria-hidden="true">📄</span><span class="tool-card-badge live">9 Tools</span></div>
+              <h3 style="margin-top:12px;">Private PDF &amp; Image Utilities</h3>
+              <p>JPG to PDF, PDF Merger, PDF Compressor, PDF Splitter, Image Compressor, Image Resizer, Passport Photo Maker (A4 &amp; 4×6 sheets), and PNG/Image to JPG converters running locally in your browser.</p>
+            </div>
+            <span class="tool-card-cta">Explore PDF &amp; Image →</span>
+          </a>
+          <a href="/upi-qr-generator" class="tool-card">
+            <div>
+              <div class="tool-card-top"><span class="tool-card-ico" aria-hidden="true">📱</span><span class="tool-card-badge live">19+ Tools</span></div>
+              <h3 style="margin-top:12px;">QR, Barcode, Text &amp; Education</h3>
+              <p>Static QR, UPI Payment QR, WiFi QR, Code128/EAN-13 Barcodes, Password/RNG/UUID generators, 8 Text Utilities, and 4 Education Calculators (CGPA, GPA, Marks, Study Time).</p>
+            </div>
+            <span class="tool-card-cta">Explore All Tools →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Privacy-First Browser Architecture -->
+    <section class="about-section" id="sec-privacy-arch" aria-labelledby="aboutHeading2">
+      <div class="about-section-card">
+        <h2 id="aboutHeading2" data-i18n="aboutSec2">2. Privacy-First Browser Architecture</h2>
+        <p class="about-lead">Every JapiKit utility executes 100% client-side in your web browser—meaning your PDFs, photos, invoices, client names, salaries, passwords, and calculator entries are processed directly on your device with zero server file uploads and zero mandatory account logins.</p>
+        <div class="tool-steps-grid">
+          <div class="tool-step-card">
+            <div class="tool-step-num">1</div>
+            <h3>Zero Server File Uploads</h3>
+            <p>All document rendering, PDF merging/splitting, image compression, QR encoding, and calculations happen inside local browser memory—nothing is sent to a JapiKit backend.</p>
+          </div>
+          <div class="tool-step-card">
+            <div class="tool-step-num">2</div>
+            <h3>Transparent Browser localStorage</h3>
+            <p>Preferences and saved workspaces stay strictly on your device: language (<code>japikit_lang</code>), tier state (<code>japikit_pro_tier_v1</code>), up to 15 Agency brands (<code>japikit_agency_brands_v1</code>), and saved clients (<code>japikit_clients_v1</code>).</p>
+          </div>
+          <div class="tool-step-card">
+            <div class="tool-step-num">3</div>
+            <h3>1-Click .json Workspace Backups</h3>
+            <p>Because browser storage is local, you control your own portability—export your complete Agency brand profiles, client directory, and numbering presets as a <code>.json</code> file and import them on another device anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Free Tools & One-Time Pro Tiers -->
+    <section class="about-section" id="sec-free-pro" aria-labelledby="aboutHeading3">
+      <div class="about-section-card">
+        <h2 id="aboutHeading3" data-i18n="aboutSec3">3. Free Tools &amp; One-Time Pro Tiers</h2>
+        <p class="about-lead">JapiKit keeps all everyday Calculators, Education Tools, Text Tools, and Random/Code Generators 100% free forever with zero paywalls, while offering two simple one-time digital upgrades (never recurring subscriptions) for white-label business exports, multi-brand agency workflows, and larger batch queues.</p>
+        <div class="about-tier-grid">
+          <div class="about-tier-card">
+            <span class="about-tier-badge">Free Forever</span>
+            <div class="about-tier-price">$0 / ₹0</div>
+            <ul>
+              <li>All 10 Financial &amp; Tax Calculators 100% free</li>
+              <li>All 4 Education Tools &amp; 8 Text Tools 100% free</li>
+              <li>Password, Random Number &amp; UUID Generators 100% free</li>
+              <li>Free previews &amp; standard exports across Business, Deal Cards, QR &amp; PDF/Image (up to 3-file batch)</li>
+            </ul>
+          </div>
+          <div class="about-tier-card">
+            <span class="about-tier-badge">Solo Pro</span>
+            <div class="about-tier-price">$7 / ₹499 One-Time</div>
+            <ul>
+              <li>1 Custom Brand Profile (Logo, Signature/Stamp &amp; Accent)</li>
+              <li>Watermark-free 1-page Print PDF &amp; PNG exports</li>
+              <li>High-Res QR with Logo &amp; printable standees</li>
+              <li>A4/4×6 Passport sheets, exact Target-KB/300 DPI, 25-file batch &amp; ad-free UI</li>
+            </ul>
+          </div>
+          <div class="about-tier-card featured">
+            <span class="about-tier-badge">Agency / Team Pack</span>
+            <div class="about-tier-price">$19 / ₹1,299 One-Time</div>
+            <ul>
+              <li>Everything in Solo Pro ($12 / ₹800 upgrade from Solo Pro)</li>
+              <li>Multi-Brand Switcher for up to 15 business/client profiles</li>
+              <li>Saved Client &amp; Vendor Directory (up to 200 reusable contacts)</li>
+              <li>Custom numbering/terms presets, 1-click <code>.json</code> workspace export/import &amp; 50-file batch queue</li>
+            </ul>
+          </div>
+        </div>
+        <div class="about-notice-box">
+          <strong>Non-Advisory Notice:</strong> JapiKit provides browser-based templates, calculators, and utility tools for general informational and operational convenience only. Outputs do not constitute legal, tax, accounting, financial, or official academic advice—always verify statutory figures, tax rules, and contracts independently before use.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 14-Language Experience & Key Platform Links -->
+    <section class="about-section" id="sec-languages-links" aria-labelledby="aboutHeading4">
+      <div class="about-section-card">
+        <h2 id="aboutHeading4" data-i18n="aboutSec4">4. 14-Language Experience &amp; Key Platform Links</h2>
+        <p class="about-lead">JapiKit supports 14 global and regional languages with instant header switching and automatic English (<code>EN</code>) fallback whenever a specific string is unavailable, keeping navigation, forms, and disclaimers clear across devices.</p>
+        <div class="about-lang-pills" aria-label="14 Supported Languages">
+          <span class="about-lang-pill">EN · English</span>
+          <span class="about-lang-pill">HI · हिन्दी</span>
+          <span class="about-lang-pill">ES · Español</span>
+          <span class="about-lang-pill">FR · Français</span>
+          <span class="about-lang-pill">DE · Deutsch</span>
+          <span class="about-lang-pill">PT · Português</span>
+          <span class="about-lang-pill">JA · 日本語</span>
+          <span class="about-lang-pill">RU · Русский</span>
+          <span class="about-lang-pill">IT · Italiano</span>
+          <span class="about-lang-pill">ID · Bahasa Indonesia</span>
+          <span class="about-lang-pill">ZH · 简体中文</span>
+          <span class="about-lang-pill">KO · 한국어</span>
+          <span class="about-lang-pill">BN · বাংলা</span>
+          <span class="about-lang-pill">TA · தமிழ்</span>
+        </div>
+        <div class="about-links-grid">
+          <a href="/" class="about-link-card"><span>🏠 JapiKit Home &amp; Builder</span><span aria-hidden="true">→</span></a>
+          <a href="/faq" class="about-link-card"><span>❓ Platform FAQ</span><span aria-hidden="true">→</span></a>
+          <a href="/blog" class="about-link-card"><span>📚 Guides &amp; Blog</span><span aria-hidden="true">→</span></a>
+          <a href="/privacy" class="about-link-card"><span>🔒 Privacy Policy</span><span aria-hidden="true">→</span></a>
+          <a href="/terms" class="about-link-card"><span>📜 Terms of Service</span><span aria-hidden="true">→</span></a>
+          <a href="/refund-policy" class="about-link-card"><span>💳 Refund Policy</span><span aria-hidden="true">→</span></a>
+          <a href="/contact" class="about-link-card"><span>✉️ Contact Support</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sc-footer">
+    <div class="sc-footer-inner" style="max-width:1240px; margin:0 auto;">
+      <div class="sc-footer-platform-grid">
+        <div>
+          <a href="/" class="ag-brand"><span class="ag-brand-mark">JK</span><span>JapiKit</span></a>
+          <p class="sc-footer-tagline">All-in-one free browser tools for business, calculators, PDFs, images, text, QR codes &amp; education — 100% client-side with zero uploads.</p>
+        </div>
+        <div>
+          <div class="sc-footer-col-title" data-i18n="footerColPlatform">Platform</div>
+          <ul class="sc-footer-col-links">
+            <li><a href="/" data-i18n="navHome">Home</a></li>
+            <li><a href="/#popular-tools" data-i18n="secPopularTitle">Popular Tools</a></li>
+            <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
+            <li><a href="/faq" data-i18n="navFaq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="sc-footer-col-title" data-i18n="footerColBusiness">Business &amp; Calculators</div>
+          <ul class="sc-footer-col-links">
+            <li><a href="/invoice-generator">Invoice Generator</a></li>
+            <li><a href="/gst-calculator">GST Calculator</a></li>
+            <li><a href="/emi-calculator">EMI Calculator</a></li>
+            <li><a href="/income-tax-calculator">Income Tax Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="sc-footer-col-title" data-i18n="footerColUtility">PDF, Image &amp; QR Tools</div>
+          <ul class="sc-footer-col-links">
+            <li><a href="/jpg-to-pdf-converter">JPG to PDF Converter</a></li>
+            <li><a href="/pdf-merger">PDF Merger</a></li>
+            <li><a href="/qr-code-generator">QR Code Generator</a></li>
+            <li><a href="/upi-qr-generator">UPI QR Generator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="sc-footer-col-title" data-i18n="footerColLegal">Info &amp; Legal</div>
+          <ul class="sc-footer-col-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/refund-policy">Refund Policy</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sc-footer-safety" style="padding:14px 0;">
+        <p class="sc-footer-disclaimer" data-i18n="footerDisclaimer" style="font-size:12.5px; line-height:1.58;">JapiKit provides client-side estimation and formatting utilities. Please verify all generated invoices, tax figures, and calculations before official or commercial use.</p>
+      </div>
+      <div class="sc-footer-bottom" style="padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px;">
+        <span>&copy; 2026 JapiKit. All rights reserved.</span>
+        <span>14 Languages • 100% Private Local Processing</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sc-modal-backdrop" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalHeading">
+    <div class="sc-modal-card">
+      <button type="button" class="sc-modal-close" id="closeProModalBtn" aria-label="Close">&times;</button>
+      <span style="background:#eef6e6; color:#163300; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">ONE-TIME LIFETIME ACCESS</span>
+      <h3 id="proModalHeading" style="color:#0e0f0c; font-size:1.3rem; margin-top:10px;">Choose Your One-Time Pro Plan</h3>
+      <p style="color:#454745; font-size:13.5px; margin-top:4px;">Pay once. No subscriptions. Calculators, Education, Text &amp; Code Generators stay 100% free forever.</p>
+      <ul class="sc-modal-list">
+        <li><strong>Solo Pro ($7 / ₹499)</strong> — 1 Brand Profile, Watermark Removal, Logo &amp; Signature, High-Res QR, 25-File Batch</li>
+        <li><strong>Agency / Team Pack ($19 / ₹1,299)</strong> — Up to 15 Brands, Client Directory, .json Team Transfer &amp; 50-File Batch</li>
+      </ul>
+      <button type="button" id="confirmUnlockProBtn" class="sc-checkout-btn" style="width:100%; padding:12px; border-radius:100px; font-weight:700; cursor:pointer;">⚡ Unlock Solo Pro ($7 / ₹499)</button>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(14,15,12,0.12);">
+        <label for="proKeyInput" style="display:block; font-size:12.5px; font-weight:700; color:#0e0f0c; margin-bottom:6px;">Already paid? Enter Solo or Agency Unlock Key:</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="proKeyInput" placeholder="JAPIKITPRO2026 / JAPIKITAGENCY2026" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          <button type="button" id="verifyProKeyBtn" style="background:#163300; color:#9fe870; border:none; padding:8px 14px; border-radius:100px; font-weight:700; cursor:pointer;">Activate</button>
+        </div>
+        <div id="proKeyStatus" style="margin-top:6px; font-size:12.5px; font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/i18n-14.js"></script>
+  <script src="../assets/platform-shell.js"></script>
+  <script src="../assets/pro-manager.js"></script>
+  <script src="../assets/seo-analytics.js"></script>
+  <script>
+    (function () {
+      var sel = document.getElementById("headerLangSelect");
+      if (sel && typeof window.applyPlatformI18n === "function") {
+        sel.addEventListener("change", function () { window.applyPlatformI18n(sel.value); });
+      }
+      var mt = document.getElementById("mobileNavToggle");
+      var md = document.getElementById("mobileNavDrawer");
+      if (mt && md) {
+        mt.addEventListener("click", function () {
+          var o = !md.classList.contains("open");
+          md.classList.toggle("open", o);
+          mt.setAttribute("aria-expanded", o ? "true" : "false");
+          md.setAttribute("aria-hidden", o ? "false" : "true");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

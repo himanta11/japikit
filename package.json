@@ -1,0 +1,29 @@
+{
+  "name": "japikit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JapiKit — Standalone 100% client-side browser utility hub with 49+ business document, calculator, PDF/image, text, QR/barcode, and education tools in 14 languages.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js",
+    "check": "node scripts/verify-repo.js",
+    "test": "node scripts/verify-repo.js",
+    "set-domain": "node scripts/set-domain.js"
+  },
+  "keywords": [
+    "japikit",
+    "browser-tools",
+    "client-side",
+    "invoice-generator",
+    "gst-calculator",
+    "upi-qr-generator",
+    "pdf-tools",
+    "image-compressor",
+    "static-site",
+    "i18n"
+  ],
+  "license": "MIT"
+}
