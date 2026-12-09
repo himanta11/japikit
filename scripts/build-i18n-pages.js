@@ -95,7 +95,7 @@ function loadPlatformDictionaries() {
   const noop = () => {};
   const fakeDoc = {
     documentElement: { lang: "en", dir: "ltr", getAttribute: () => "" },
-    body: { classList: { toggle: noop, add: noop, remove: noop }, insertBefore: noop, firstChild: null },
+    body: { dataset: {}, classList: { toggle: noop, add: noop, remove: noop }, insertBefore: noop, firstChild: null },
     head: { appendChild: noop },
     readyState: "loading",
     addEventListener: noop,
@@ -196,10 +196,12 @@ function generateLocalizedHome(baseHtml, lang, dict) {
 
   // 4. Depth-match relative root asset paths (1 level deep: ../assets/..., ../favicon.svg, etc.)
   html = html
-    .replace(/href="favicon\.svg"/g, 'href="../favicon.svg"')
-    .replace(/href="favicon-32x32\.png"/g, 'href="../favicon-32x32.png"')
-    .replace(/href="apple-touch-icon\.png"/g, 'href="../apple-touch-icon.png"')
-    .replace(/href="site\.webmanifest"/g, 'href="../site.webmanifest"')
+    .replace(/href="(favicon\.ico(?:\?[^"]*)?)"/g, 'href="../$1"')
+    .replace(/href="(favicon\.svg(?:\?[^"]*)?)"/g, 'href="../$1"')
+    .replace(/href="(favicon-32x32\.png(?:\?[^"]*)?)"/g, 'href="../$1"')
+    .replace(/href="(favicon-16x16\.png(?:\?[^"]*)?)"/g, 'href="../$1"')
+    .replace(/href="(apple-touch-icon\.png(?:\?[^"]*)?)"/g, 'href="../$1"')
+    .replace(/href="(site\.webmanifest(?:\?[^"]*)?)"/g, 'href="../$1"')
     .replace(/(href|src)="assets\//g, '$1="../assets/');
 
   // 5. Mark active language in header <select> and footer crawlable switcher
