@@ -178,12 +178,15 @@ function generateLocalizedHome(baseHtml, lang, dict) {
         const parsed = JSON.parse(rawJson);
         if (parsed && Array.isArray(parsed["@graph"])) {
           parsed["@graph"].forEach((node) => {
-            if (node["@type"] === "Organization" || node["@type"] === "WebSite" || node["@type"] === "WebApplication") {
+            if (node["@type"] === "Organization" || node["@type"] === "WebSite" || node["@type"] === "WebApplication" || node["@type"] === "SoftwareApplication") {
               node.description = meta.description;
             }
-            if (node["@type"] === "WebApplication") {
+            if (node["@type"] === "WebApplication" || node["@type"] === "SoftwareApplication") {
               node.url = canonical;
               node.inLanguage = lang;
+            }
+            if (node["@type"] === "BreadcrumbList" && Array.isArray(node.itemListElement) && node.itemListElement[0]) {
+              node.itemListElement[0].item = canonical;
             }
           });
         }

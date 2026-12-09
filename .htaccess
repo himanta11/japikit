@@ -6,6 +6,12 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
+  # Ensure robots.txt and llms.txt are served cleanly as UTF-8 plain text without HTML redirects
+  <FilesMatch "^(robots|llms)\.txt$">
+    ForceType "text/plain; charset=utf-8"
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+
   # Keep HTML fresh so updated tool/navigation markup and versioned assets load immediately
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, must-revalidate"
