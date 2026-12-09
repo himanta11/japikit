@@ -11,6 +11,7 @@
     "dev": "node scripts/dev-server.js",
     "check": "node scripts/verify-repo.js",
     "test": "node scripts/verify-repo.js",
+    "build:i18n": "node scripts/build-i18n-pages.js",
     "set-domain": "node scripts/set-domain.js"
   },
   "keywords": [
