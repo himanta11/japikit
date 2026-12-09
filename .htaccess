@@ -9,6 +9,7 @@
   # Ensure robots.txt and llms.txt are served cleanly as UTF-8 plain text without HTML redirects
   <FilesMatch "^(robots|llms)\.txt$">
     ForceType "text/plain; charset=utf-8"
+    Header set Content-Type "text/plain; charset=utf-8"
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
 

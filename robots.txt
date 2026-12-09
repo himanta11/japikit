@@ -1,4 +1,4 @@
-# robots.txt for JapiKit — 100% Client-Side Privacy-First Browser Tools
+# robots.txt for JapiKit - 100% Client-Side Privacy-First Browser Tools
 # https://japikit.com
 
 User-agent: *

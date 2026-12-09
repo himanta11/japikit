@@ -223,6 +223,59 @@ function generateLocalizedHome(baseHtml, lang, dict) {
   const mergedDict = Object.assign({}, dict);
   html = preTranslateHtml(html, mergedDict);
 
+  // 7. Localized Quick Tools links on /hi/, /de/, and /es/ homepages
+  if (lang === "hi" || lang === "de" || lang === "es") {
+    const LOCAL_QUICK_MAP = {
+      hi: {
+        "/compress-image-under-50kb": ["/hi/compress-image-under-50kb", "50KB से कम इमेज कंप्रेस"],
+        "/compress-image-under-20kb": ["/hi/compress-image-under-20kb", "20KB से कम सिग्नेचर कंप्रेस"],
+        "/jpg-to-webp-converter-offline": ["/hi/jpg-to-webp-converter-offline", "JPG से WebP कन्वर्टर"],
+        "/resize-image-without-upload": ["/hi/resize-image-without-upload", "बिना अपलोड इमेज रीसाइज़"],
+        "/jpg-to-pdf-without-upload": ["/hi/jpg-to-pdf-without-upload", "बिना अपलोड JPG से PDF"],
+        "/split-pdf-pages-offline": ["/hi/split-pdf-pages-offline", "ऑफलाइन PDF पेज स्प्लिट"],
+        "/free-quotation-maker-pdf": ["/hi/free-quotation-maker-pdf", "मुफ़्त कोटेशन मेकर PDF"],
+        "/proforma-invoice-generator-free": ["/hi/proforma-invoice-generator-free", "प्रोफ़ॉर्मा इनवॉइस मेकर"],
+        "/wifi-qr-code-generator-free": ["/hi/wifi-qr-code-generator-free", "मुफ़्त Wi-Fi QR कोड"],
+        "/whatsapp-qr-code-generator": ["/hi/whatsapp-qr-code-generator", "WhatsApp QR कोड मेकर"],
+        "/profit-margin-calculator-online": ["/hi/profit-margin-calculator-online", "प्रॉफिट मार्जिन कैलकुलेटर"],
+        "/emi-loan-calculator-india": ["/hi/emi-loan-calculator-india", "EMI लोन कैलकुलेटर (INR)"]
+      },
+      de: {
+        "/compress-image-under-50kb": ["/de/bild-unter-50kb-komprimieren", "Bild unter 50 KB komprimieren"],
+        "/compress-image-under-20kb": ["/de/bild-unter-20kb-komprimieren", "Bild unter 20 KB komprimieren"],
+        "/jpg-to-webp-converter-offline": ["/de/jpg-in-webp-umwandeln-offline", "JPG in WebP umwandeln"],
+        "/resize-image-without-upload": ["/de/bild-groesse-aendern-ohne-upload", "Bildgröße ändern ohne Upload"],
+        "/jpg-to-pdf-without-upload": ["/de/jpg-in-pdf-umwandeln-ohne-upload", "JPG in PDF umwandeln"],
+        "/split-pdf-pages-offline": ["/de/pdf-seiten-trennen-offline", "PDF-Seiten trennen offline"],
+        "/free-quotation-maker-pdf": ["/de/angebot-erstellen-kostenlos-pdf", "Angebot kostenlos erstellen"],
+        "/proforma-invoice-generator-free": ["/de/proforma-rechnung-erstellen", "Proforma-Rechnung erstellen"],
+        "/wifi-qr-code-generator-free": ["/de/wlan-qr-code-erstellen-kostenlos", "WLAN-QR-Code erstellen"],
+        "/whatsapp-qr-code-generator": ["/de/whatsapp-qr-code-erstellen", "WhatsApp-QR-Code erstellen"],
+        "/profit-margin-calculator-online": ["/de/gewinnmarge-berechnen", "Gewinnmarge berechnen"],
+        "/emi-loan-calculator-india": ["/de/kreditrechner-raten-berechnen", "Kreditrechner Raten"]
+      },
+      es: {
+        "/compress-image-under-50kb": ["/es/comprimir-imagen-menos-de-50kb", "Comprimir imagen menos de 50KB"],
+        "/compress-image-under-20kb": ["/es/comprimir-imagen-menos-de-20kb", "Comprimir imagen menos de 20KB"],
+        "/jpg-to-webp-converter-offline": ["/es/convertir-jpg-a-webp-sin-subir", "Convertir JPG a WebP offline"],
+        "/resize-image-without-upload": ["/es/redimensionar-imagen-sin-subir", "Redimensionar imagen sin subir"],
+        "/jpg-to-pdf-without-upload": ["/es/convertir-jpg-a-pdf-sin-subir", "Convertir JPG a PDF sin subir"],
+        "/split-pdf-pages-offline": ["/es/dividir-pdf-sin-subir-archivos", "Dividir PDF sin subir archivos"],
+        "/free-quotation-maker-pdf": ["/es/creador-de-presupuestos-gratis", "Creador de presupuestos gratis"],
+        "/proforma-invoice-generator-free": ["/es/generador-factura-proforma-gratis", "Generador factura proforma"],
+        "/wifi-qr-code-generator-free": ["/es/generador-qr-wifi-gratis", "Generador QR Wi-Fi gratis"],
+        "/whatsapp-qr-code-generator": ["/es/generador-qr-whatsapp-gratis", "Generador QR WhatsApp"],
+        "/profit-margin-calculator-online": ["/es/calculadora-margen-de-beneficio", "Calculadora margen beneficio"],
+        "/emi-loan-calculator-india": ["/es/calculadora-cuota-prestamo", "Calculadora cuota préstamo"]
+      }
+    }[lang];
+
+    for (const [enHref, [locHref, locLabel]] of Object.entries(LOCAL_QUICK_MAP)) {
+      const linkRe = new RegExp(`<a href="${enHref}" class="quick-guide-chip"><span>[^<]*<\\/span>`, "g");
+      html = html.replace(linkRe, `<a href="${locHref}" class="quick-guide-chip"><span>${escHtml(locLabel)}</span>`);
+    }
+  }
+
   return html;
 }
 
