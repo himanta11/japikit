@@ -139,19 +139,81 @@
     }
   }
 
+  const CONSENT_STORAGE_KEY = "japikit_cookie_consent_v1";
+
+  function readConsent() {
+    try {
+      const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || typeof parsed.analyticsAds !== "boolean") return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeConsent(analyticsAds) {
+    const record = {
+      essential: true,
+      analyticsAds: Boolean(analyticsAds),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
+    } catch {}
+    return record;
+  }
+
+  function ensureGtagStub() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    }
+  }
+
+  function applyGoogleConsentDefault() {
+    ensureGtagStub();
+    const saved = readConsent();
+    const state = saved && saved.analyticsAds ? "granted" : "denied";
+    window.gtag("consent", "default", {
+      analytics_storage: state,
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      functionality_storage: "granted",
+      security_storage: "granted",
+      wait_for_update: 500
+    });
+  }
+
+  function updateGoogleConsent(analyticsAds) {
+    ensureGtagStub();
+    const state = analyticsAds ? "granted" : "denied";
+    window.gtag("consent", "update", {
+      analytics_storage: state,
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state
+    });
+  }
+
   function isValidGa4Id(raw) {
     const id = String(raw || "").trim().toUpperCase();
     if (!id || id === "G-XXXXXXXXXX" || /^G-X+$/.test(id)) return false;
     return /^G-[A-Z0-9]{6,}$/.test(id);
   }
 
+  let ga4Initialized = false;
+
   // Non-blocking, privacy-first GA4 loader (only runs when a real G-... ID is configured)
   function initPrivacySafeGA4() {
+    if (ga4Initialized) return;
     const id = String(CFG.ga4MeasurementId || "").trim();
     if (!isValidGa4Id(id)) return;
+    ga4Initialized = true;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    ensureGtagStub();
     window.gtag("js", new Date());
     window.gtag("config", id, {
       anonymize_ip: true,
@@ -215,11 +277,192 @@
     }
   }
 
-  window.SC_SEO = { updateMeta, trackEvent, initAdSlots, isValidGa4Id, config: CFG };
+  function openCookieSettings(showPrefs = false) {
+    let banner = document.getElementById("scCookieBanner");
+    if (!banner) banner = buildCookieBanner();
+    if (!banner) return;
+    const saved = readConsent();
+    const toggle = document.getElementById("scCookieAnalyticsToggle");
+    if (toggle) toggle.checked = Boolean(saved && saved.analyticsAds);
+    const prefs = document.getElementById("scCookiePrefsPanel");
+    if (prefs) {
+      if (showPrefs) prefs.removeAttribute("hidden");
+      else prefs.setAttribute("hidden", "");
+    }
+    banner.removeAttribute("hidden");
+  }
 
+  function buildCookieBanner() {
+    if (!document.body || document.getElementById("scCookieBanner")) return document.getElementById("scCookieBanner");
+    const banner = document.createElement("aside");
+    banner.id = "scCookieBanner";
+    banner.className = "sc-cookie-banner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-label", "Cookie and Privacy Consent");
+    banner.setAttribute("hidden", "");
+
+    const mainRow = document.createElement("div");
+    mainRow.className = "sc-cookie-main";
+
+    const copy = document.createElement("div");
+    copy.className = "sc-cookie-copy";
+    const title = document.createElement("div");
+    title.className = "sc-cookie-title";
+    title.textContent = "Your Privacy & Cookie Choices";
+    const desc = document.createElement("p");
+    desc.className = "sc-cookie-desc";
+    desc.append(
+      document.createTextNode("All JapiKit tools run 100% locally in your browser with zero file uploads. Optional cookies support privacy-safe analytics and ads. "),
+      (() => {
+        const a = document.createElement("a");
+        a.href = "/privacy";
+        a.textContent = "Privacy Policy";
+        return a;
+      })()
+    );
+    copy.append(title, desc);
+
+    const actions = document.createElement("div");
+    actions.className = "sc-cookie-actions";
+
+    const btnReject = document.createElement("button");
+    btnReject.type = "button";
+    btnReject.className = "sc-cookie-btn";
+    btnReject.textContent = "Reject Non-Essential";
+
+    const btnPrefs = document.createElement("button");
+    btnPrefs.type = "button";
+    btnPrefs.className = "sc-cookie-btn";
+    btnPrefs.textContent = "Preferences";
+
+    const btnAccept = document.createElement("button");
+    btnAccept.type = "button";
+    btnAccept.className = "sc-cookie-btn primary";
+    btnAccept.textContent = "Accept All";
+
+    actions.append(btnReject, btnPrefs, btnAccept);
+    mainRow.append(copy, actions);
+
+    const prefsPanel = document.createElement("div");
+    prefsPanel.id = "scCookiePrefsPanel";
+    prefsPanel.className = "sc-cookie-prefs";
+    prefsPanel.setAttribute("hidden", "");
+
+    const rowEss = document.createElement("div");
+    rowEss.className = "sc-cookie-pref-row";
+    const essInfo = document.createElement("div");
+    essInfo.className = "sc-cookie-pref-info";
+    const essStrong = document.createElement("strong");
+    essStrong.textContent = "Essential Local Storage (Always Active)";
+    const essSpan = document.createElement("span");
+    essSpan.textContent = "Required for language preference, local drafts, and Pro/Agency unlock state.";
+    essInfo.append(essStrong, essSpan);
+    const essState = document.createElement("span");
+    essState.style.fontSize = "12px";
+    essState.style.fontWeight = "700";
+    essState.style.color = "#0369a1";
+    essState.textContent = "Active";
+    rowEss.append(essInfo, essState);
+
+    const rowAna = document.createElement("label");
+    rowAna.className = "sc-cookie-pref-row";
+    rowAna.style.cursor = "pointer";
+    const anaInfo = document.createElement("div");
+    anaInfo.className = "sc-cookie-pref-info";
+    const anaStrong = document.createElement("strong");
+    anaStrong.textContent = "Analytics & Advertising";
+    const anaSpan = document.createElement("span");
+    anaSpan.textContent = "Privacy-safe GA4 usage metrics and Google AdSense support for free tools.";
+    anaInfo.append(anaStrong, anaSpan);
+    const anaInput = document.createElement("input");
+    anaInput.type = "checkbox";
+    anaInput.id = "scCookieAnalyticsToggle";
+    anaInput.style.width = "18px";
+    anaInput.style.height = "18px";
+    anaInput.style.accentColor = "#0284c7";
+    rowAna.append(anaInfo, anaInput);
+
+    const prefFooter = document.createElement("div");
+    prefFooter.className = "sc-cookie-pref-footer";
+    const btnSavePrefs = document.createElement("button");
+    btnSavePrefs.type = "button";
+    btnSavePrefs.className = "sc-cookie-btn primary";
+    btnSavePrefs.textContent = "Save Preferences";
+    prefFooter.appendChild(btnSavePrefs);
+
+    prefsPanel.append(rowEss, rowAna, prefFooter);
+    banner.append(mainRow, prefsPanel);
+    document.body.appendChild(banner);
+
+    function commitChoice(allowAnalyticsAds) {
+      writeConsent(allowAnalyticsAds);
+      updateGoogleConsent(allowAnalyticsAds);
+      banner.setAttribute("hidden", "");
+      if (allowAnalyticsAds) initPrivacySafeGA4();
+      initAdSlots();
+    }
+
+    btnAccept.addEventListener("click", () => commitChoice(true));
+    btnReject.addEventListener("click", () => commitChoice(false));
+    btnPrefs.addEventListener("click", () => {
+      if (prefsPanel.hasAttribute("hidden")) prefsPanel.removeAttribute("hidden");
+      else prefsPanel.setAttribute("hidden", "");
+    });
+    btnSavePrefs.addEventListener("click", () => commitChoice(Boolean(anaInput.checked)));
+
+    return banner;
+  }
+
+  function injectFooterCookieTrigger() {
+    const targets = document.querySelectorAll(".sc-footer-bottom, .footer-bottom");
+    targets.forEach((bar) => {
+      if (bar.querySelector("[data-cookie-settings-trigger]")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sc-cookie-footer-btn";
+      btn.setAttribute("data-cookie-settings-trigger", "true");
+      btn.textContent = "Cookie Settings";
+      btn.addEventListener("click", () => openCookieSettings(true));
+      bar.appendChild(btn);
+    });
+    document.querySelectorAll("[data-open-cookie-settings]").forEach((el) => {
+      if (el.dataset.cookieBound) return;
+      el.dataset.cookieBound = "1";
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openCookieSettings(true);
+      });
+    });
+  }
+
+  function initCookieConsent() {
+    injectFooterCookieTrigger();
+    const saved = readConsent();
+    if (!saved) {
+      const banner = buildCookieBanner();
+      if (banner) banner.removeAttribute("hidden");
+    }
+  }
+
+  window.SC_SEO = {
+    updateMeta,
+    trackEvent,
+    initAdSlots,
+    isValidGa4Id,
+    openCookieSettings,
+    readCookieConsent: readConsent,
+    config: CFG
+  };
+
+  applyGoogleConsentDefault();
   syncDynamicRouteMeta();
   ensureBreadcrumbJsonLd();
   applyGscVerification();
   initPrivacySafeGA4();
   initAdSlots();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCookieConsent);
+  } else {
+    initCookieConsent();
+  }
 })();
