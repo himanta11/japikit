@@ -65,6 +65,11 @@ for (const htmlFile of htmlFiles) {
   const content = fs.readFileSync(htmlFile, "utf8");
   const lower = content.toLowerCase();
 
+  // Exempt Google Search Console HTML verification files (e.g., googleXXXX.html)
+  if (/^google[a-z0-9]+\.html$/i.test(rel) && content.trim().startsWith("google-site-verification:")) {
+    continue;
+  }
+
   for (const brand of FORBIDDEN_BRANDS) {
     if (lower.includes(brand)) {
       errors.push(`Forbidden brand "${brand}" found in ${rel}`);

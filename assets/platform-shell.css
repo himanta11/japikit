@@ -236,6 +236,7 @@ body {
 
 /* Desktop Dropdown Panel */
 .sc-dropdown-panel {
+  display: block;
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -251,7 +252,7 @@ body {
   transform: translateY(6px);
   pointer-events: none;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
-  z-index: 120;
+  z-index: 260;
 }
 
 .sc-dropdown-panel.two-col {
@@ -265,10 +266,22 @@ body {
 }
 
 .sc-nav-item.open > .sc-dropdown-panel {
+  display: block !important;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+@media (min-width: 1181px) {
+  .sc-nav-item.has-dropdown:hover > .sc-dropdown-panel,
+  .sc-nav-item.has-dropdown:focus-within > .sc-dropdown-panel {
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
 }
 
 /* Invisible hover bridge so cursor moving from trigger to dropdown never drops hover */
@@ -1777,10 +1790,21 @@ h1, h2, h3, h4 {
 }
 
 .sc-dropdown-panel {
+  display: block !important;
   background: #ffffff !important;
   border: 1px solid rgba(14, 15, 12, 0.12) !important;
   border-radius: 20px !important;
-  box-shadow: 0 20px 44px -16px rgba(14, 15, 12, 0.16) !important;
+  box-shadow: 0 20px 44px -16px rgba(14, 15, 12, 0.18) !important;
+}
+
+.sc-dropdown-ico {
+  background: #eef6e6 !important;
+  color: #163300 !important;
+}
+
+.ag-nav,
+.ag-nav-inner {
+  overflow: visible !important;
 }
 
 .sc-dropdown-link:hover {
