@@ -19,7 +19,7 @@
   const HAS_TARGET_PRESETS = ["image-compressor", "image-resizer", "passport-photo-maker", "pdf-compressor"].includes(TOOL_ID);
   const IS_BATCH_TOOL = ["jpg-to-pdf-converter", "pdf-merger", "image-compressor", "image-resizer", "png-to-jpg-converter", "image-to-jpg-converter"].includes(TOOL_ID);
 
-  let activeTargetPreset = "off"; // off | 20 | 50 | 100 | 200 | 300dpi
+  let activeTargetPreset = String(window.SC_DEFAULT_TARGET_PRESET || "off"); // off | 20 | 50 | 100 | 200 | 300dpi
   let lastFreeFallbackBlob = null;
   let lastFreeFallbackName = "";
   let renderSeq = 0;
@@ -655,12 +655,12 @@
         <div class="t-field">
           <label>Exam / Portal Exact Target Presets (Pro)</label>
           <div class="pro-preset-pills" id="scTargetPresetPills">
-            <button type="button" class="pro-preset-pill active" data-target-preset="off">Manual (Free)</button>
-            <button type="button" class="pro-preset-pill" data-target-preset="20">≤ 20 KB</button>
-            <button type="button" class="pro-preset-pill" data-target-preset="50">≤ 50 KB</button>
-            <button type="button" class="pro-preset-pill" data-target-preset="100">≤ 100 KB</button>
-            <button type="button" class="pro-preset-pill" data-target-preset="200">≤ 200 KB</button>
-            ${TOOL_ID !== "pdf-compressor" ? `<button type="button" class="pro-preset-pill" data-target-preset="300dpi">300 DPI</button>` : ""}
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "off" ? " active" : ""}" data-target-preset="off">Manual (Free)</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "20" ? " active" : ""}" data-target-preset="20">≤ 20 KB</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "50" ? " active" : ""}" data-target-preset="50">≤ 50 KB</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "100" ? " active" : ""}" data-target-preset="100">≤ 100 KB</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "200" ? " active" : ""}" data-target-preset="200">≤ 200 KB</button>
+            ${TOOL_ID !== "pdf-compressor" ? `<button type="button" class="pro-preset-pill${activeTargetPreset === "300dpi" ? " active" : ""}" data-target-preset="300dpi">300 DPI</button>` : ""}
           </div>
         </div>
       `
@@ -1302,9 +1302,12 @@
       return;
     }
 
-    // ---- 8 & 9. PNG TO JPG & IMAGE TO JPG CONVERTERS ----
+    // ---- 8 & 9. PNG TO JPG & IMAGE TO JPG/WEBP CONVERTERS ----
     if (TOOL_ID === "png-to-jpg-converter" || TOOL_ID === "image-to-jpg-converter") {
       const f = uploadedFiles[0];
+      const outMime = window.SC_IMAGE_OUTPUT_FORMAT === "image/webp" ? "image/webp" : "image/jpeg";
+      const outExt = outMime === "image/webp" ? "webp" : "jpg";
+      const outLabel = outExt.toUpperCase();
       const fill = valOf("jpgFillColor", "#ffffff");
       const qual = Math.min(1, Math.max(0.2, num(valOf("jpgQuality", "90"), 90) / 100));
 
@@ -1312,30 +1315,32 @@
       c.width = f.width;
       c.height = f.height;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = fill;
-      ctx.fillRect(0, 0, c.width, c.height);
+      if (outMime === "image/jpeg" || fill) {
+        ctx.fillStyle = fill;
+        ctx.fillRect(0, 0, c.width, c.height);
+      }
       ctx.drawImage(f.img, 0, 0);
 
-      activeOutputBlob = await canvasToBlob(c, "image/jpeg", qual);
-      activeOutputName = f.name.replace(/\.[^.]+$/, "") + ".jpg";
+      activeOutputBlob = await canvasToBlob(c, outMime, qual);
+      activeOutputName = f.name.replace(/\.[^.]+$/, "") + `.${outExt}`;
       activePreviewUrl = URL.createObjectURL(activeOutputBlob);
 
       card.innerHTML = `
         <div class="doc-card-header">
           <div>
-            <div class="doc-type-kicker">CONVERTED JPG PREVIEW</div>
+            <div class="doc-type-kicker">CONVERTED ${outLabel} PREVIEW</div>
             <div class="doc-brand-name">${esc(activeOutputName)}</div>
-            <div class="doc-brand-sub">${f.width}×${f.height}px • JPG Quality ${Math.round(qual * 100)}% • Fill ${fill.toUpperCase()}</div>
+            <div class="doc-brand-sub">${f.width}×${f.height}px • ${outLabel} Quality ${Math.round(qual * 100)}% • Fill ${fill.toUpperCase()}</div>
           </div>
           <div class="doc-meta-box">
             <div>Original: <strong>${fmtBytes(f.size)}</strong></div>
-            <div>JPG Size: <strong>${fmtBytes(activeOutputBlob.size)}</strong></div>
+            <div>${outLabel} Size: <strong>${fmtBytes(activeOutputBlob.size)}</strong></div>
           </div>
         </div>
         <div class="doc-card-body">
           <div class="doc-summary-highlight">
             <div class="doc-kpi-box"><div class="doc-kpi-label">Source Format</div><div class="doc-kpi-val" style="font-size:0.95rem;">${esc((f.type || "image").replace("image/", "").toUpperCase())}</div></div>
-            <div class="doc-kpi-box net"><div class="doc-kpi-label">Converted JPG</div><div class="doc-kpi-val">${fmtBytes(activeOutputBlob.size)}</div></div>
+            <div class="doc-kpi-box net"><div class="doc-kpi-label">Converted ${outLabel}</div><div class="doc-kpi-val">${fmtBytes(activeOutputBlob.size)}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Files Ready</div><div class="doc-kpi-val">${uploadedFiles.length}</div></div>
           </div>
           <div class="sc-before-after-grid">
@@ -1549,6 +1554,8 @@
 
       // Extended Batch Download for multi-image tools
       if (["png-to-jpg-converter", "image-to-jpg-converter"].includes(TOOL_ID) && filesToExport.length > 1) {
+        const outMime = window.SC_IMAGE_OUTPUT_FORMAT === "image/webp" ? "image/webp" : "image/jpeg";
+        const outExt = outMime === "image/webp" ? "webp" : "jpg";
         const fill = valOf("jpgFillColor", "#ffffff");
         const qual = Math.min(1, Math.max(0.2, num(valOf("jpgQuality", "90"), 90) / 100));
         for (const f of filesToExport) {
@@ -1558,10 +1565,10 @@
           ctx.fillStyle = fill;
           ctx.fillRect(0, 0, c.width, c.height);
           ctx.drawImage(f.img, 0, 0);
-          const b = await canvasToBlob(c, "image/jpeg", qual);
-          triggerBlobDownload(b, f.name.replace(/\.[^.]+$/, "") + ".jpg");
+          const b = await canvasToBlob(c, outMime, qual);
+          triggerBlobDownload(b, f.name.replace(/\.[^.]+$/, "") + `.${outExt}`);
         }
-        showToast(`✓ Downloaded ${filesToExport.length} JPG files!`);
+        showToast(`✓ Downloaded ${filesToExport.length} ${outExt.toUpperCase()} files!`);
         return;
       }
 
