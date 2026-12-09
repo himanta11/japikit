@@ -1,0 +1,23 @@
+# JapiKit — Hostinger / Apache / LiteSpeed Caching & Security Headers
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Keep HTML fresh so updated tool/navigation markup and versioned assets load immediately
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Short revalidation window for CSS/JS (cache-busted via ?v=... query strings on deploys)
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+
+  # Longer cache for immutable images/icons/fonts
+  <FilesMatch "\.(svg|png|jpg|jpeg|webp|ico|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

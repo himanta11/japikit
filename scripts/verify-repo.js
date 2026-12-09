@@ -99,8 +99,8 @@ for (const htmlFile of htmlFiles) {
     }
   }
 
-  // Check relative asset paths resolve on disk
-  const assetRefs = [...content.matchAll(/(?:href|src)="((?:\.\.\/)*assets\/[^"?#]+)"/g)].map((m) => m[1]);
+  // Check relative asset paths resolve on disk (supports cache-busting ?v=... query strings)
+  const assetRefs = [...content.matchAll(/(?:href|src)="((?:\.\.\/)*assets\/[^"?#]+)(?:\?[^"#]*)?"/g)].map((m) => m[1]);
   for (const ref of assetRefs) {
     const resolved = path.resolve(path.dirname(htmlFile), ref);
     if (!fs.existsSync(resolved)) {
