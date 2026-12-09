@@ -160,15 +160,15 @@ function generateLocalizedHome(baseHtml, lang, dict) {
   // 2. Update <title>, <meta description>, canonical, OG, Twitter
   const tEsc = escHtml(meta.title);
   const dEsc = escHtml(meta.description);
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${tEsc}</title>`);
-  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${dEsc}" />`);
-  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonical}" />`);
-  html = html.replace(/<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:locale" content="${meta.locale}" />`);
-  html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${tEsc}" />`);
-  html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${dEsc}" />`);
-  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonical}" />`);
-  html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${tEsc}" />`);
-  html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${dEsc}" />`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${tEsc}</title>`);
+  html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${dEsc}" />`);
+  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${canonical}" />`);
+  html = html.replace(/<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:locale" content="${meta.locale}" />`);
+  html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${tEsc}" />`);
+  html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${dEsc}" />`);
+  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${canonical}" />`);
+  html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${tEsc}" />`);
+  html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${dEsc}" />`);
 
   // 3. Localize JSON-LD description & URL for the WebSite / WebApplication entries
   html = html.replace(
@@ -272,7 +272,7 @@ function generateLocalizedHome(baseHtml, lang, dict) {
 
     for (const [enHref, [locHref, locLabel]] of Object.entries(LOCAL_QUICK_MAP)) {
       const linkRe = new RegExp(`<a href="${enHref}" class="quick-guide-chip"><span>[^<]*<\\/span>`, "g");
-      html = html.replace(linkRe, `<a href="${locHref}" class="quick-guide-chip"><span>${escHtml(locLabel)}</span>`);
+      html = html.replace(linkRe, () => `<a href="${locHref}" class="quick-guide-chip"><span>${escHtml(locLabel)}</span>`);
     }
   }
 

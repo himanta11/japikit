@@ -82,6 +82,10 @@ for (const htmlFile of htmlFiles) {
   if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(content)) {
     errors.push(`Missing meta description in ${rel}`);
   }
+  const headHtml = (content.match(/<head[^>]*>([\s\S]*?)<\/head>/i) || [])[1] || "";
+  if (/<meta\b[^>]*<(?:meta|link)\b/i.test(headHtml) || /(?:^|[^\d$])9\s*\/\s*₹\s*1,?299/i.test(headHtml)) {
+    errors.push(`Malformed or nested <meta> tag in ${rel}`);
+  }
   if (rel !== "404.html" && !/<link\s+rel="canonical"\s+href="https?:\/\/[^"]+"/i.test(content)) {
     errors.push(`Missing canonical link in ${rel}`);
   }
