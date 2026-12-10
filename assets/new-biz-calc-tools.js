@@ -720,9 +720,11 @@
 
     function compute() {
       const amount = Math.max(500, Number(invEl ? invEl.value : 10000) || 10000);
-      const annualRate = Math.max(1, Math.min(40, Number(rateEl ? rateEl.value : 12) || 12));
+      const rateParsed = Number(rateEl ? rateEl.value : 12);
+      const annualRate = Number.isFinite(rateParsed) ? Math.max(0, Math.min(40, rateParsed)) : 12;
       const years = Math.max(1, Math.min(45, Math.round(Number(yearsEl ? yearsEl.value : 10) || 10)));
-      const stepPct = mode === "sip" ? Math.max(0, Math.min(50, Number(stepEl ? stepEl.value : 0) || 0)) : 0;
+      const stepParsed = Number(stepEl ? stepEl.value : 0);
+      const stepPct = mode === "sip" && Number.isFinite(stepParsed) ? Math.max(0, Math.min(50, stepParsed)) : 0;
 
       const monthlyRate = annualRate / 12 / 100;
       let totalInvested = 0;

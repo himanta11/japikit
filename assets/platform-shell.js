@@ -1478,10 +1478,59 @@
     });
   }
 
+  function injectAccuracyCallout() {
+    const id = window.SC_TOOL_ID || "";
+    const slug = window.location && window.location.pathname ? window.location.pathname.replace(/^\/+|\/+$/g, "") : "";
+    const key = id || slug;
+    if (!key) return;
+
+    const TAX_IDS = new Set(["income-tax-calculator", "salary-calculator", "rent-receipt-generator"]);
+    const GST_IDS = new Set([
+      "gst-calculator", "gst-inclusive-exclusive-calculator", "gstin-validator",
+      "invoice-generator", "proforma-invoice-generator", "proforma-invoice-generator-free",
+      "quotation-generator", "free-quotation-maker-pdf", "estimate-generator",
+      "purchase-order-generator", "freelance-invoice-generator-india", "gst-bill-format-with-upi-qr"
+    ]);
+    const FIN_IDS = new Set([
+      "emi-calculator", "emi-loan-calculator-india", "loan-calculator",
+      "sip-calculator", "compound-interest-calculator", "profit-margin-calculator",
+      "profit-margin-calculator-online", "discount-calculator"
+    ]);
+
+    let title = "";
+    let body = "";
+    if (TAX_IDS.has(key)) {
+      title = "FY 2026–27 / Tax Year 2026–27 Estimation Notice";
+      body = "Calculations follow standard Indian slab assumptions (excluding special-rate capital gains or surcharges on specific incomes) and run 100% locally in your browser with zero server uploads. Please verify final tax liability with a Chartered Accountant or the official Income Tax e-Filing portal before filing.";
+    } else if (GST_IDS.has(key)) {
+      title = "GST & Billing Accuracy Disclaimer";
+      body = "Supports 2026 Indian GST slab presets (0%, 3%, 5%, 18%, 40%) and custom rates with exact 2-decimal rounding. You are responsible for verifying HSN/SAC codes, place-of-supply rules, and active GSTIN status on gst.gov.in before issuing invoices or filing GSTR-1/3B.";
+    } else if (FIN_IDS.has(key)) {
+      title = "Financial Estimation Notice";
+      body = "Results are mathematical projections based solely on your entered rates and tenure. Actual bank EMIs, processing fees, floating interest rate resets, and mutual fund market returns may vary.";
+    } else {
+      return;
+    }
+
+    const sticky = document.querySelector(".tool-preview-sticky");
+    if (!sticky || document.getElementById("scAccuracyCallout")) return;
+    const box = document.createElement("div");
+    box.id = "scAccuracyCallout";
+    box.className = "sc-accuracy-callout";
+    box.innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    const existingMicro = sticky.querySelector(".sc-tool-micro-disclaimer");
+    if (existingMicro) {
+      existingMicro.replaceWith(box);
+    } else {
+      sticky.appendChild(box);
+    }
+  }
+
   function bootPlatformShell() {
     syncToolRegistryCount();
     initThemeToggle();
     normalizeStaticIcons();
+    injectAccuracyCallout();
     initUniversalLocalLinkResolver();
     initPlatformSections();
     renderPersonalWorkspaceBar();

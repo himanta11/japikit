@@ -1683,18 +1683,19 @@
 
     // ---- 1, 2, 3, 5, 6: Itemized Billing Documents ----
     if (["invoice-generator", "proforma-invoice-generator", "quotation-generator", "estimate-generator", "purchase-order-generator"].includes(TOOL_ID)) {
-      const subtotal = lineItems.reduce((s, r) => s + nonNeg(r.qty) * nonNeg(r.rate), 0);
+      const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+      const subtotal = round2(lineItems.reduce((s, r) => s + nonNeg(r.qty) * nonNeg(r.rate), 0));
       const discPct = clamp(valOf("discountPct", "0"), 0, 100);
       const taxPct = clamp(valOf("taxPct", "0"), 0, 100);
-      const shipping = nonNeg(valOf("shippingAmt", "0"));
+      const shipping = round2(nonNeg(valOf("shippingAmt", "0")));
       const contPct = clamp(valOf("contingencyPct", "0"), 0, 100);
 
-      const discAmt = subtotal * (discPct / 100);
-      const afterDisc = Math.max(0, subtotal - discAmt);
-      const contAmt = afterDisc * (contPct / 100);
-      const taxable = afterDisc + contAmt;
-      const taxAmt = taxable * (taxPct / 100);
-      const grandTotal = taxable + taxAmt + shipping;
+      const discAmt = round2(subtotal * (discPct / 100));
+      const afterDisc = round2(Math.max(0, subtotal - discAmt));
+      const contAmt = round2(afterDisc * (contPct / 100));
+      const taxable = round2(afterDisc + contAmt);
+      const taxAmt = round2(taxable * (taxPct / 100));
+      const grandTotal = round2(taxable + taxAmt + shipping);
 
       const fromName = valOf("fromName", "Studio North");
       const fromInfo = valOf("fromInfo", "");
@@ -2157,6 +2158,7 @@
           <div class="doc-notes-box doc-prose-box" style="margin-top:0; font-size:13.8px; color:#0f172a; background:#f0f9ff; border-color:#bae6fd; line-height:1.65;">
             Received a sum of <strong>${esc(fmtMoney(rent, cur))}</strong> from <strong>${esc(tenant)}</strong> towards house rent for the property located at <strong>${esc(prop)}</strong> for the period from <strong>${esc(fromDate)}</strong> to <strong>${esc(toDate)}</strong> via <strong>${esc(payMode)}</strong>.
           </div>
+          ${rent * 12 > 100000 && !pan ? `<div class="sc-hra-alert">⚠ Annual rent (${esc(fmtMoney(rent * 12, cur))}/yr) exceeds ₹1,00,000 — Landlord PAN is mandatory for claiming HRA tax exemption.</div>` : ""}
 
           <div class="doc-parties-grid" style="margin-top:16px;">
             <div>

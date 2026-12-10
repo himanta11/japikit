@@ -424,6 +424,135 @@
     return Number.isFinite(n) ? n : fallback;
   }
 
+  function round2(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.round((n + Number.EPSILON) * 100) / 100 : 0;
+  }
+
+  function calcGstMath(amountRaw, rateRaw, mode = "exclusive") {
+    const amount = Math.min(1e12, Math.max(0, num(amountRaw, 0)));
+    const rate = Math.min(100, Math.max(0, num(rateRaw, 0)));
+    let base = 0, gstAmt = 0, finalAmt = 0;
+    if (mode === "exclusive") {
+      base = round2(amount);
+      gstAmt = round2(base * (rate / 100));
+      finalAmt = round2(base + gstAmt);
+    } else {
+      finalAmt = round2(amount);
+      base = round2((finalAmt * 100) / (100 + rate));
+      gstAmt = round2(finalAmt - base);
+    }
+    const cgst = round2(gstAmt / 2);
+    const sgst = round2(gstAmt - cgst);
+    return { base, gstAmt, finalAmt, cgst, sgst, igst: gstAmt, rate };
+  }
+
+  function calcEmiMath(principalRaw, annualRateRaw, monthsRaw) {
+    const P = Math.min(1e12, Math.max(0, num(principalRaw, 0)));
+    const annualRate = Math.min(100, Math.max(0, num(annualRateRaw, 0)));
+    const n = Math.min(600, Math.max(1, Math.round(num(monthsRaw, 1))));
+    const r = annualRate / 12 / 100;
+    const pow = Math.pow(1 + r, n);
+    const rawEmi = (r === 0 || !Number.isFinite(pow) || pow === 1)
+      ? (r === 0 ? P / n : P * r)
+      : (P * r * pow) / (pow - 1);
+    const emi = Number.isFinite(rawEmi) ? rawEmi : 0;
+    const totalPay = emi * n;
+    const totalInt = Math.max(0, totalPay - P);
+    return { P, annualRate, n, r, emi, totalPay, totalInt };
+  }
+
+  function calcSurcharge(taxAmount, taxableIncome, isNewRegime) {
+    if (taxAmount <= 0 || taxableIncome <= 5000000) return 0;
+    const tiers = isNewRegime
+      ? [
+          { limit: 5000000, rate: 0 },
+          { limit: 10000000, rate: 0.10 },
+          { limit: 20000000, rate: 0.15 },
+          { limit: Infinity, rate: 0.25 }
+        ]
+      : [
+          { limit: 5000000, rate: 0 },
+          { limit: 10000000, rate: 0.10 },
+          { limit: 20000000, rate: 0.15 },
+          { limit: 50000000, rate: 0.25 },
+          { limit: Infinity, rate: 0.37 }
+        ];
+    let rate = 0;
+    for (const t of tiers) {
+      if (taxableIncome <= t.limit) { rate = t.rate; break; }
+    }
+    return Math.round(taxAmount * rate);
+  }
+
+  function calcIncomeTaxMath({ fy = "2026-27", taxpayerType = "salaried", gross = 1500000, ageGroup = "below60", d80c = 150000, d80d = 25000, dHra = 120000, dNps = 50000 }) {
+    const cleanGross = Math.min(1e11, Math.max(0, num(gross, 0)));
+    const isSalaried = taxpayerType !== "business";
+    const isModernNew = fy === "2026-27" || fy === "2025-26";
+
+    // NEW REGIME
+    const newStdDed = isSalaried ? Math.min(75000, cleanGross) : 0;
+    const newTaxable = Math.max(0, cleanGross - newStdDed);
+    const newSlabs = isModernNew
+      ? [
+          { upto: 400000, rate: 0 },
+          { upto: 800000, rate: 5 },
+          { upto: 1200000, rate: 10 },
+          { upto: 1600000, rate: 15 },
+          { upto: 2000000, rate: 20 },
+          { upto: 2400000, rate: 25 },
+          { upto: Infinity, rate: 30 }
+        ]
+      : [
+          { upto: 300000, rate: 0 },
+          { upto: 700000, rate: 5 },
+          { upto: 1000000, rate: 10 },
+          { upto: 1200000, rate: 15 },
+          { upto: 1500000, rate: 20 },
+          { upto: Infinity, rate: 30 }
+        ];
+    const newCalc = calcSlabBreakdown(newTaxable, newSlabs);
+    let newTaxAfterRebate = newCalc.totalTax;
+    const newRebateLimit = isModernNew ? 1200000 : 700000;
+    const newMaxRebate = isModernNew ? 60000 : 25000;
+    if (newTaxable <= newRebateLimit) {
+      newTaxAfterRebate = Math.max(0, newTaxAfterRebate - newMaxRebate);
+    } else {
+      const excess = newTaxable - newRebateLimit;
+      if (newTaxAfterRebate > excess) newTaxAfterRebate = excess;
+    }
+    const newSurcharge = calcSurcharge(newTaxAfterRebate, newTaxable, true);
+    const newCess = Math.round((newTaxAfterRebate + newSurcharge) * 0.04);
+    const newNetTax = Math.round(newTaxAfterRebate + newSurcharge + newCess);
+
+    // OLD REGIME
+    const oldStdDed = isSalaried ? Math.min(50000, cleanGross) : 0;
+    const clean80c = Math.min(150000, Math.max(0, num(d80c, 0)));
+    const clean80d = Math.max(0, num(d80d, 0));
+    const cleanHra = Math.max(0, num(dHra, 0));
+    const cleanNps = Math.min(50000, Math.max(0, num(dNps, 0)));
+    const oldTotalDed = oldStdDed + clean80c + clean80d + cleanHra + cleanNps;
+    const oldTaxable = Math.max(0, cleanGross - oldTotalDed);
+    const oldExempt = ageGroup === "super" ? 500000 : (ageGroup === "senior" ? 300000 : 250000);
+    const oldSlabs = ageGroup === "super"
+      ? [{ upto: 500000, rate: 0 }, { upto: 1000000, rate: 20 }, { upto: Infinity, rate: 30 }]
+      : [{ upto: oldExempt, rate: 0 }, { upto: 500000, rate: 5 }, { upto: 1000000, rate: 20 }, { upto: Infinity, rate: 30 }];
+    const oldCalc = calcSlabBreakdown(oldTaxable, oldSlabs);
+    let oldTaxAfterRebate = oldCalc.totalTax;
+    if (oldTaxable <= 500000) oldTaxAfterRebate = Math.max(0, oldTaxAfterRebate - 12500);
+    const oldSurcharge = calcSurcharge(oldTaxAfterRebate, oldTaxable, false);
+    const oldCess = Math.round((oldTaxAfterRebate + oldSurcharge) * 0.04);
+    const oldNetTax = Math.round(oldTaxAfterRebate + oldSurcharge + oldCess);
+
+    return {
+      fy, taxpayerType, cleanGross,
+      newStdDed, newTaxable, newCalc, newTaxAfterRebate, newSurcharge, newCess, newNetTax,
+      oldStdDed, oldTotalDed, oldTaxable, oldCalc, oldTaxAfterRebate, oldSurcharge, oldCess, oldNetTax
+    };
+  }
+
+  window.JAPIKIT_CALC_MATH = { calcGstMath, calcEmiMath, calcIncomeTaxMath, round2 };
+
   function valOf(id, fallback = "") {
     const el = document.getElementById(id);
     return el ? el.value : fallback;
@@ -578,41 +707,33 @@
 
     // ---- 1. GST CALCULATOR ----
     if (TOOL_ID === "gst-calculator") {
-      const amount = Math.max(0, num(valOf("gstAmount", "10000")));
-      const rate = Math.max(0, num(valOf("gstRate", "18")));
       const mode = valOf("gstMode", "exclusive"); // exclusive | inclusive
       const supply = valOf("gstSupply", "intra"); // intra | inter
+      const g = calcGstMath(valOf("gstAmount", "10000"), valOf("gstRate", "18"), mode);
+      const { base, gstAmt, finalAmt, cgst, sgst, rate } = g;
 
-      let base = 0, gstAmt = 0, finalAmt = 0;
       const steps = [];
       if (mode === "exclusive") {
-        base = amount;
-        gstAmt = base * (rate / 100);
-        finalAmt = base + gstAmt;
         steps.push(`GST Exclusive Formula: <code>GST = Base × (Rate ÷ 100)</code>`);
         steps.push(`Total GST = <code>${fmtMoney(base, cur)} × ${rate}% = ${fmtMoney(gstAmt, cur)}</code>`);
         steps.push(`Final Net Amount = <code>${fmtMoney(base, cur)} + ${fmtMoney(gstAmt, cur)} = ${fmtMoney(finalAmt, cur)}</code>`);
       } else {
-        finalAmt = amount;
-        base = finalAmt * 100 / (100 + rate);
-        gstAmt = finalAmt - base;
         steps.push(`GST Inclusive Formula: <code>Base = Total × 100 ÷ (100 + Rate)</code>`);
         steps.push(`Base Price = <code>${fmtMoney(finalAmt, cur)} × 100 ÷ ${100 + rate} = ${fmtMoney(base, cur)}</code>`);
         steps.push(`Extracted GST = <code>${fmtMoney(finalAmt, cur)} − ${fmtMoney(base, cur)} = ${fmtMoney(gstAmt, cur)}</code>`);
       }
 
-      const halfGst = gstAmt / 2;
       const halfRate = rate / 2;
       if (supply === "intra") {
-        steps.push(`Intra-State 50/50 Split: <code>CGST (${fmtNum(halfRate, 2)}%) = ${fmtMoney(halfGst, cur)}</code> &amp; <code>SGST (${fmtNum(halfRate, 2)}%) = ${fmtMoney(halfGst, cur)}</code>`);
+        steps.push(`Intra-State 50/50 Split: <code>CGST (${fmtNum(halfRate, 2)}%) = ${fmtMoney(cgst, cur)}</code> &amp; <code>SGST (${fmtNum(halfRate, 2)}%) = ${fmtMoney(sgst, cur)}</code>`);
       } else {
         steps.push(`Inter-State Supply: <code>IGST (${fmtNum(rate, 2)}%) = ${fmtMoney(gstAmt, cur)}</code>`);
       }
 
       const taxRows = supply === "intra"
         ? `
-          <tr><td>${esc(L.cgst)} (${fmtNum(halfRate, 2)}%)</td><td class="num"><strong>${esc(fmtMoney(halfGst, cur))}</strong></td></tr>
-          <tr><td>${esc(L.sgst)} (${fmtNum(halfRate, 2)}%)</td><td class="num"><strong>${esc(fmtMoney(halfGst, cur))}</strong></td></tr>
+          <tr><td>${esc(L.cgst)} (${fmtNum(halfRate, 2)}%)</td><td class="num"><strong>${esc(fmtMoney(cgst, cur))}</strong></td></tr>
+          <tr><td>${esc(L.sgst)} (${fmtNum(halfRate, 2)}%)</td><td class="num"><strong>${esc(fmtMoney(sgst, cur))}</strong></td></tr>
         `
         : `<tr><td>${esc(L.igst)} (${fmtNum(rate, 2)}%)</td><td class="num"><strong>${esc(fmtMoney(gstAmt, cur))}</strong></td></tr>`;
 
@@ -652,7 +773,7 @@
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
 
-      lastPlainText = `*${heading} (${fmtNum(rate, 2)}% ${mode === "exclusive" ? "Exclusive" : "Inclusive"})*\n${L.baseAmount}: ${fmtMoney(base, cur)}\n${supply === "intra" ? `${L.cgst} (${fmtNum(halfRate, 2)}%): ${fmtMoney(halfGst, cur)}\n${L.sgst} (${fmtNum(halfRate, 2)}%): ${fmtMoney(halfGst, cur)}` : `${L.igst} (${fmtNum(rate, 2)}%): ${fmtMoney(gstAmt, cur)}`}\n${L.totalGst}: ${fmtMoney(gstAmt, cur)}\n${L.finalAmount}: ${fmtMoney(finalAmt, cur)}`;
+      lastPlainText = `*${heading} (${fmtNum(rate, 2)}% ${mode === "exclusive" ? "Exclusive" : "Inclusive"})*\n${L.baseAmount}: ${fmtMoney(base, cur)}\n${supply === "intra" ? `${L.cgst} (${fmtNum(halfRate, 2)}%): ${fmtMoney(cgst, cur)}\n${L.sgst} (${fmtNum(halfRate, 2)}%): ${fmtMoney(sgst, cur)}` : `${L.igst} (${fmtNum(rate, 2)}%): ${fmtMoney(gstAmt, cur)}`}\n${L.totalGst}: ${fmtMoney(gstAmt, cur)}\n${L.finalAmount}: ${fmtMoney(finalAmt, cur)}`;
       syncWhatsAppHref();
       return;
     }
@@ -1366,78 +1487,28 @@
 
     // ---- 10. INCOME TAX CALCULATOR (NEW VS OLD REGIME) ----
     if (TOOL_ID === "income-tax-calculator") {
-      const fy = valOf("taxFy", "2025-26"); // 2025-26 | 2024-25
+      const fy = valOf("taxFy", "2026-27");
+      const taxpayerType = valOf("taxpayerType", "salaried");
       const gross = Math.max(0, num(valOf("grossIncome", "1500000")));
-      const ageGroup = valOf("ageGroup", "below60"); // below60 | senior | super
+      const ageGroup = valOf("ageGroup", "below60");
       const d80c = Math.min(150000, Math.max(0, num(valOf("ded80c", "150000"))));
       const d80d = Math.max(0, num(valOf("ded80d", "25000")));
       const dHra = Math.max(0, num(valOf("dedHra", "120000")));
       const dNps = Math.min(50000, Math.max(0, num(valOf("dedNps", "50000"))));
 
-      // NEW REGIME
-      const newStdDed = 75000;
-      const newTaxable = Math.max(0, gross - newStdDed);
-      const newSlabs = fy === "2025-26"
-        ? [
-            { upto: 400000, rate: 0 },
-            { upto: 800000, rate: 5 },
-            { upto: 1200000, rate: 10 },
-            { upto: 1600000, rate: 15 },
-            { upto: 2000000, rate: 20 },
-            { upto: 2400000, rate: 25 },
-            { upto: Infinity, rate: 30 }
-          ]
-        : [
-            { upto: 300000, rate: 0 },
-            { upto: 700000, rate: 5 },
-            { upto: 1000000, rate: 10 },
-            { upto: 1200000, rate: 15 },
-            { upto: 1500000, rate: 20 },
-            { upto: Infinity, rate: 30 }
-          ];
-      const newCalc = calcSlabBreakdown(newTaxable, newSlabs);
-      let newTaxAfterRebate = newCalc.totalTax;
-      const newRebateLimit = fy === "2025-26" ? 1200000 : 700000;
-      if (newTaxable <= newRebateLimit) {
-        newTaxAfterRebate = 0;
-      } else {
-        // Marginal relief near Section 87A threshold
-        const excess = newTaxable - newRebateLimit;
-        if (newTaxAfterRebate > excess) newTaxAfterRebate = excess;
-      }
-      const newCess = newTaxAfterRebate * 0.04;
-      const newNetTax = newTaxAfterRebate + newCess;
-
-      // OLD REGIME
-      const oldStdDed = 50000;
-      const oldTotalDed = oldStdDed + d80c + d80d + dHra + dNps;
-      const oldTaxable = Math.max(0, gross - oldTotalDed);
-      const oldExempt = ageGroup === "super" ? 500000 : (ageGroup === "senior" ? 300000 : 250000);
-      const oldSlabs = ageGroup === "super"
-        ? [
-            { upto: 500000, rate: 0 },
-            { upto: 1000000, rate: 20 },
-            { upto: Infinity, rate: 30 }
-          ]
-        : [
-            { upto: oldExempt, rate: 0 },
-            { upto: 500000, rate: 5 },
-            { upto: 1000000, rate: 20 },
-            { upto: Infinity, rate: 30 }
-          ];
-      const oldCalc = calcSlabBreakdown(oldTaxable, oldSlabs);
-      let oldTaxAfterRebate = oldCalc.totalTax;
-      if (oldTaxable <= 500000) oldTaxAfterRebate = 0;
-      const oldCess = oldTaxAfterRebate * 0.04;
-      const oldNetTax = oldTaxAfterRebate + oldCess;
+      const res = calcIncomeTaxMath({ fy, taxpayerType, gross, ageGroup, d80c, d80d, dHra, dNps });
+      const {
+        newStdDed, newTaxable, newCalc, newTaxAfterRebate, newSurcharge, newCess, newNetTax,
+        oldTotalDed, oldTaxable, oldCalc, oldTaxAfterRebate, oldSurcharge, oldCess, oldNetTax
+      } = res;
 
       const diff = Math.abs(newNetTax - oldNetTax);
       const winner = newNetTax <= oldNetTax ? "new" : "old";
       const winnerName = winner === "new" ? L.newRegime : L.oldRegime;
 
       const steps = [
-        `New Regime (FY ${fy}): Gross <code>${fmtMoney(gross, "₹")}</code> − Standard Ded. <code>₹75,000</code> = Taxable <code>${fmtMoney(newTaxable, "₹")}</code> → Tax + 4% Cess = <code>${fmtMoney(newNetTax, "₹")}</code>`,
-        `Old Regime: Gross <code>${fmtMoney(gross, "₹")}</code> − Total Deductions <code>${fmtMoney(oldTotalDed, "₹")}</code> = Taxable <code>${fmtMoney(oldTaxable, "₹")}</code> → Tax + 4% Cess = <code>${fmtMoney(oldNetTax, "₹")}</code>`,
+        `New Regime (FY ${fy}): Gross <code>${fmtMoney(gross, "₹")}</code> − Standard Ded. <code>${fmtMoney(newStdDed, "₹")}</code> = Taxable <code>${fmtMoney(newTaxable, "₹")}</code> → Tax + Surcharge + 4% Cess = <code>${fmtMoney(newNetTax, "₹")}</code>`,
+        `Old Regime: Gross <code>${fmtMoney(gross, "₹")}</code> − Total Deductions <code>${fmtMoney(oldTotalDed, "₹")}</code> = Taxable <code>${fmtMoney(oldTaxable, "₹")}</code> → Tax + Surcharge + 4% Cess = <code>${fmtMoney(oldNetTax, "₹")}</code>`,
         diff > 0
           ? `Verdict: <strong>${esc(winnerName)}</strong> saves you <strong>${fmtMoney(diff, "₹")}</strong> annually.`
           : `Verdict: Both regimes result in the exact same tax liability (${fmtMoney(newNetTax, "₹")}).`
@@ -1473,6 +1544,7 @@
               <div class="calc-regime-row"><span>Deductions (Std.)</span><strong>${esc(fmtMoney(newStdDed, "₹"))}</strong></div>
               <div class="calc-regime-row"><span>${esc(L.taxableIncome)}</span><strong>${esc(fmtMoney(newTaxable, "₹"))}</strong></div>
               <div class="calc-regime-row"><span>${esc(L.slabTax)}</span><strong>${esc(fmtMoney(newTaxAfterRebate, "₹"))}</strong></div>
+              ${newSurcharge > 0 ? `<div class="calc-regime-row"><span>Surcharge</span><strong>${esc(fmtMoney(newSurcharge, "₹"))}</strong></div>` : ""}
               <div class="calc-regime-row"><span>${esc(L.cess)}</span><strong>${esc(fmtMoney(newCess, "₹"))}</strong></div>
             </div>
 
@@ -1485,6 +1557,7 @@
               <div class="calc-regime-row"><span>Total Deductions</span><strong>${esc(fmtMoney(oldTotalDed, "₹"))}</strong></div>
               <div class="calc-regime-row"><span>${esc(L.taxableIncome)}</span><strong>${esc(fmtMoney(oldTaxable, "₹"))}</strong></div>
               <div class="calc-regime-row"><span>${esc(L.slabTax)}</span><strong>${esc(fmtMoney(oldTaxAfterRebate, "₹"))}</strong></div>
+              ${oldSurcharge > 0 ? `<div class="calc-regime-row"><span>Surcharge</span><strong>${esc(fmtMoney(oldSurcharge, "₹"))}</strong></div>` : ""}
               <div class="calc-regime-row"><span>${esc(L.cess)}</span><strong>${esc(fmtMoney(oldCess, "₹"))}</strong></div>
             </div>
           </div>

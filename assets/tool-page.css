@@ -2772,6 +2772,57 @@ body.pro-unlocked .pro-pill-badge {
   border-radius: 14px !important;
 }
 
+.sc-accuracy-callout {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #eef7e8;
+  border: 1px solid #cce3be;
+  color: #163309;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.sc-accuracy-callout strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12.8px;
+  color: #163309;
+}
+.sc-accuracy-callout a {
+  color: #163309;
+  font-weight: 700;
+  text-decoration: underline;
+}
+html[data-theme="dark"] .sc-accuracy-callout,
+html.dark .sc-accuracy-callout,
+.dark-mode .sc-accuracy-callout {
+  background: #131f17 !important;
+  border-color: #2e4536 !important;
+  color: #b7c7bc !important;
+}
+html[data-theme="dark"] .sc-accuracy-callout strong,
+html.dark .sc-accuracy-callout strong,
+.dark-mode .sc-accuracy-callout strong {
+  color: #f4f8f5 !important;
+}
+html[data-theme="dark"] .sc-accuracy-callout a,
+html.dark .sc-accuracy-callout a,
+.dark-mode .sc-accuracy-callout a {
+  color: #9ae63b !important;
+}
+
+.sc-hra-alert {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 @media print {
   body {
     background: #ffffff !important;
