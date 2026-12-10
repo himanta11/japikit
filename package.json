@@ -12,6 +12,8 @@
     "check": "node scripts/verify-repo.js",
     "test": "node scripts/verify-repo.js",
     "build:i18n": "node scripts/build-i18n-pages.js",
+    "generate:sitemap": "node scripts/generate-sitemap.js",
+    "build": "node scripts/build-i18n-pages.js && node scripts/generate-sitemap.js && node scripts/verify-repo.js",
     "set-domain": "node scripts/set-domain.js"
   },
   "keywords": [

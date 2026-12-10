@@ -135,6 +135,7 @@
   const PLATFORM_I18N = {
     en: {
       navHome: "Home",
+      navAllTools: "All Tools",
       navBusiness: "Business & GST",
       navCalculators: "Calculators",
       navPdfImage: "PDF & Image",
@@ -211,6 +212,7 @@
     },
     hi: {
       navHome: "होम",
+      navAllTools: "सभी टूल्स",
       navBusiness: "बिज़नेस टूल्स",
       navCalculators: "कैलकुलेटर",
       navPdfImage: "PDF और इमेज टूल्स",
@@ -287,6 +289,7 @@
     },
     es: {
       navHome: "Inicio",
+      navAllTools: "Todas",
       navBusiness: "Negocios",
       navCalculators: "Calculadoras",
       navPdfImage: "PDF e Imagen",
@@ -363,6 +366,7 @@
     },
     fr: {
       navHome: "Accueil",
+      navAllTools: "Tous les Outils",
       navBusiness: "Outils Business",
       navCalculators: "Calculatrices",
       navPdfImage: "Outils PDF & Image",
@@ -439,6 +443,7 @@
     },
     de: {
       navHome: "Startseite",
+      navAllTools: "Alle Tools",
       navBusiness: "Business-Tools",
       navCalculators: "Rechner",
       navPdfImage: "PDF- & Bild-Tools",

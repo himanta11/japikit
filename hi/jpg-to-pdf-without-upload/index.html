@@ -47,7 +47,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261210a" />
+  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261210c" />
   <link rel="stylesheet" href="../../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","alternateName":"बिना अपलोड JPG से PDF बनाएं","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/hi/jpg-to-pdf-without-upload","description":"मार्कशीट, रसीद और ID फोटो को बिना सर्वर अपलोड के सीधे अपने ब्राउज़र में साफ A4 PDF में बदलें—100% प्राइवेट और तेज़।","inLanguage":"hi","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro India (One-Time Lifetime)","price":"499","priceCurrency":"INR","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack (One-Time Lifetime)","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack India (One-Time Lifetime)","price":"1299","priceCurrency":"INR","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/","logo":"https://japikit.com/assets/japikit-logo.png"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"बिना अपलोड किए JPG से PDF कैसे बनता है?","acceptedAnswer":{"@type":"Answer","text":"JapiKit ब्राउज़र के भीतर ही JavaScript से इमेज को सीधे A4 PDF पेजों में पैक करता है।"}},{"@type":"Question","name":"क्या कई फोटो को एक PDF में जोड़ सकते हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ—मुफ़्त में 3 फोटो, Solo Pro (₹499) में 25 और Agency (₹1,299) में 50 फोटो तक।"}},{"@type":"Question","name":"क्या Portrait और Landscape दोनों विकल्प हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ, डाउनलोड से पहले पेज ओरिएंटेशन और मार्जिन बदल सकते हैं।"}},{"@type":"Question","name":"क्या यह मोबाइल फोन पर भी काम करता है?","acceptedAnswer":{"@type":"Answer","text":"हाँ, फोन गैलरी से सीधे फोटो चुनकर तुरंत PDF बना सकते हैं।"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/hi/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://japikit.com/tool.html"},{"@type":"ListItem","position":3,"name":"बिना अपलोड JPG से PDF","item":"https://japikit.com/hi/jpg-to-pdf-without-upload"}]}]}</script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
@@ -61,127 +61,94 @@
         <span>JapiKit</span>
       </a>
 
-      <ul class="sc-nav-menu" role="menubar" aria-label="Tool Categories">
-        <li class="sc-nav-item" role="none"><a href="/" class="sc-nav-link" role="menuitem" data-i18n="navHome">Home</a></li>
-
+      <ul class="sc-nav-menu" role="menubar" aria-label="Primary Tool Categories">
+        <!-- 1. All Tools -->
         <li class="sc-nav-item has-dropdown" role="none">
           <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="navBusiness">Business Tools</span>
+            <span data-i18n="navAllTools">All Tools</span>
             <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div class="sc-dropdown-panel two-col" role="menu">
             <ul class="sc-dropdown-list">
-              <li><a href="/invoice-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧾</span><span>Invoice Generator</span></a></li>
-              <li><a href="/proforma-invoice-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📄</span><span>Proforma Invoice Generator</span></a></li>
-              <li><a href="/quotation-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💼</span><span>Quotation Generator</span></a></li>
-              <li><a href="/payment-receipt-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✅</span><span>Payment Receipt Generator</span></a></li>
-              <li><a href="/estimate-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📊</span><span>Estimate Generator</span></a></li>
-              <li><a href="/purchase-order-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📦</span><span>Purchase Order Generator</span></a></li>
-              <li><a href="/delivery-challan-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🚚</span><span>Delivery Challan Generator</span></a></li>
-              <li><a href="/salary-slip-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💳</span><span>Salary Slip Generator</span></a></li>
-              <li><a href="/freelance-contract-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🤝</span><span>Freelance Contract Generator</span></a></li>
-              <li><a href="/rent-receipt-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏠</span><span>Rent Receipt Generator</span></a></li>
+              <li><a href="/all-tools/" class="sc-dropdown-link"><span class="sc-dropdown-ico"></span><span>All 49+ Tools Directory</span></a></li>
+              <li><a href="/deal-builder/" class="sc-dropdown-link"><span class="sc-dropdown-ico"></span><span>Scope &amp; Deal Builder</span></a></li>
+              <li><a href="/qr-code-generator" class="sc-dropdown-link" data-tool-id="qr-code-generator"><span class="sc-dropdown-ico"></span><span>QR Code Generator</span></a></li>
+              <li><a href="/upi-qr-generator" class="sc-dropdown-link" data-tool-id="upi-qr-generator"><span class="sc-dropdown-ico"></span><span>UPI QR Generator</span></a></li>
+              <li><a href="/wifi-qr-generator" class="sc-dropdown-link" data-tool-id="wifi-qr-generator"><span class="sc-dropdown-ico"></span><span>WiFi QR Generator</span></a></li>
+              <li><a href="/password-generator" class="sc-dropdown-link" data-tool-id="password-generator"><span class="sc-dropdown-ico"></span><span>Password Generator</span></a></li>
+              <li><a href="/word-counter" class="sc-dropdown-link" data-tool-id="word-counter"><span class="sc-dropdown-ico"></span><span>Word Counter</span></a></li>
+              <li><a href="/case-converter" class="sc-dropdown-link" data-tool-id="case-converter"><span class="sc-dropdown-ico"></span><span>Case Converter</span></a></li>
+              <li><a href="/cgpa-calculator" class="sc-dropdown-link" data-tool-id="cgpa-calculator"><span class="sc-dropdown-ico"></span><span>CGPA Calculator</span></a></li>
+              <li><a href="/marks-calculator" class="sc-dropdown-link" data-tool-id="marks-calculator"><span class="sc-dropdown-ico"></span><span>Marks Calculator</span></a></li>
             </ul>
           </div>
         </li>
 
+        <!-- 2. PDF & Image (9) -->
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="navPdfImage">PDF &amp; Image</span>
+            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-dropdown-panel two-col" role="menu">
+            <ul class="sc-dropdown-list">
+              <li><a href="/jpg-to-pdf-converter" class="sc-dropdown-link" data-tool-id="jpg-to-pdf-converter"><span class="sc-dropdown-ico"></span><span>JPG to PDF Converter</span></a></li>
+              <li><a href="/pdf-merger" class="sc-dropdown-link" data-tool-id="pdf-merger"><span class="sc-dropdown-ico"></span><span>PDF Merger</span></a></li>
+              <li><a href="/pdf-compressor" class="sc-dropdown-link" data-tool-id="pdf-compressor"><span class="sc-dropdown-ico"></span><span>PDF Compressor</span></a></li>
+              <li><a href="/pdf-splitter" class="sc-dropdown-link" data-tool-id="pdf-splitter"><span class="sc-dropdown-ico"></span><span>PDF Splitter</span></a></li>
+              <li><a href="/image-compressor" class="sc-dropdown-link" data-tool-id="image-compressor"><span class="sc-dropdown-ico"></span><span>Image Compressor</span></a></li>
+              <li><a href="/image-resizer" class="sc-dropdown-link" data-tool-id="image-resizer"><span class="sc-dropdown-ico"></span><span>Image Resizer</span></a></li>
+              <li><a href="/passport-photo-maker" class="sc-dropdown-link" data-tool-id="passport-photo-maker"><span class="sc-dropdown-ico"></span><span>Passport Photo Maker</span></a></li>
+              <li><a href="/png-to-jpg-converter" class="sc-dropdown-link" data-tool-id="png-to-jpg-converter"><span class="sc-dropdown-ico"></span><span>PNG to JPG Converter</span></a></li>
+              <li><a href="/image-to-jpg-converter" class="sc-dropdown-link" data-tool-id="image-to-jpg-converter"><span class="sc-dropdown-ico"></span><span>Image to JPG Converter</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- 3. Business & GST (10+) -->
+        <li class="sc-nav-item has-dropdown" role="none">
+          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="navBusiness">Business &amp; GST</span>
+            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-dropdown-panel two-col" role="menu">
+            <ul class="sc-dropdown-list">
+              <li><a href="/invoice-generator" class="sc-dropdown-link" data-tool-id="invoice-generator"><span class="sc-dropdown-ico"></span><span>Invoice Generator</span></a></li>
+              <li><a href="/proforma-invoice-generator" class="sc-dropdown-link" data-tool-id="proforma-invoice-generator"><span class="sc-dropdown-ico"></span><span>Proforma Invoice Generator</span></a></li>
+              <li><a href="/quotation-generator" class="sc-dropdown-link" data-tool-id="quotation-generator"><span class="sc-dropdown-ico"></span><span>Quotation Generator</span></a></li>
+              <li><a href="/payment-receipt-generator" class="sc-dropdown-link" data-tool-id="payment-receipt-generator"><span class="sc-dropdown-ico"></span><span>Payment Receipt Generator</span></a></li>
+              <li><a href="/estimate-generator" class="sc-dropdown-link" data-tool-id="estimate-generator"><span class="sc-dropdown-ico"></span><span>Estimate Generator</span></a></li>
+              <li><a href="/purchase-order-generator" class="sc-dropdown-link" data-tool-id="purchase-order-generator"><span class="sc-dropdown-ico"></span><span>Purchase Order Generator</span></a></li>
+              <li><a href="/delivery-challan-generator" class="sc-dropdown-link" data-tool-id="delivery-challan-generator"><span class="sc-dropdown-ico"></span><span>Delivery Challan Generator</span></a></li>
+              <li><a href="/salary-slip-generator" class="sc-dropdown-link" data-tool-id="salary-slip-generator"><span class="sc-dropdown-ico"></span><span>Salary Slip Generator</span></a></li>
+              <li><a href="/freelance-contract-generator" class="sc-dropdown-link" data-tool-id="freelance-contract-generator"><span class="sc-dropdown-ico"></span><span>Freelance Contract Generator</span></a></li>
+              <li><a href="/rent-receipt-generator" class="sc-dropdown-link" data-tool-id="rent-receipt-generator"><span class="sc-dropdown-ico"></span><span>Rent Receipt Generator</span></a></li>
+              <li><a href="/deal-builder/" class="sc-dropdown-link"><span class="sc-dropdown-ico"></span><span>Scope &amp; Deal Builder</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- 4. Calculators (10) -->
         <li class="sc-nav-item has-dropdown" role="none">
           <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
             <span data-i18n="navCalculators">Calculators</span>
             <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
-          <div class="sc-dropdown-panel two-col" role="menu">
-            <ul class="sc-dropdown-list">
-              <li><a href="/gst-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧮</span><span>GST Calculator</span></a></li>
-              <li><a href="/emi-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏦</span><span>EMI Calculator</span></a></li>
-              <li><a href="/percentage-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">％</span><span>Percentage Calculator</span></a></li>
-              <li><a href="/profit-margin-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📈</span><span>Profit Margin Calculator</span></a></li>
-              <li><a href="/discount-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏷️</span><span>Discount Calculator</span></a></li>
-              <li><a href="/salary-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">💰</span><span>Salary Calculator</span></a></li>
-              <li><a href="/age-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎂</span><span>Age Calculator</span></a></li>
-              <li><a href="/loan-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📋</span><span>Loan Calculator</span></a></li>
-              <li><a href="/compound-interest-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🌱</span><span>Compound Interest Calculator</span></a></li>
-              <li><a href="/income-tax-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🏛️</span><span>Income Tax Calculator</span></a></li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="sc-nav-item has-dropdown" role="none">
-          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="navPdfImage">PDF &amp; Image Tools</span>
-            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="sc-dropdown-panel two-col" role="menu">
-            <ul class="sc-dropdown-list">
-              <li><a href="/jpg-to-pdf-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🖼️</span><span>JPG to PDF Converter</span></a></li>
-              <li><a href="/pdf-merger" class="sc-dropdown-link"><span class="sc-dropdown-ico">📎</span><span>PDF Merger</span></a></li>
-              <li><a href="/pdf-compressor" class="sc-dropdown-link"><span class="sc-dropdown-ico">🗜️</span><span>PDF Compressor</span></a></li>
-              <li><a href="/pdf-splitter" class="sc-dropdown-link"><span class="sc-dropdown-ico">✂️</span><span>PDF Splitter</span></a></li>
-              <li><a href="/image-compressor" class="sc-dropdown-link"><span class="sc-dropdown-ico">⚡</span><span>Image Compressor</span></a></li>
-              <li><a href="/image-resizer" class="sc-dropdown-link"><span class="sc-dropdown-ico">📐</span><span>Image Resizer</span></a></li>
-              <li><a href="/passport-photo-maker" class="sc-dropdown-link"><span class="sc-dropdown-ico">🪪</span><span>Passport Photo Maker</span></a></li>
-              <li><a href="/png-to-jpg-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔄</span><span>PNG to JPG Converter</span></a></li>
-              <li><a href="/image-to-jpg-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🖼️</span><span>Image to JPG Converter</span></a></li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="sc-nav-item has-dropdown" role="none">
-          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="navText">Text Tools</span>
-            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
           <div class="sc-dropdown-panel two-col align-right" role="menu">
             <ul class="sc-dropdown-list">
-              <li><a href="/word-counter" class="sc-dropdown-link"><span class="sc-dropdown-ico">📝</span><span>Word Counter</span></a></li>
-              <li><a href="/character-counter" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔤</span><span>Character Counter</span></a></li>
-              <li><a href="/case-converter" class="sc-dropdown-link"><span class="sc-dropdown-ico">Aa</span><span>Case Converter</span></a></li>
-              <li><a href="/text-repeater" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔁</span><span>Text Repeater</span></a></li>
-              <li><a href="/duplicate-line-remover" class="sc-dropdown-link"><span class="sc-dropdown-ico">🧹</span><span>Duplicate Line Remover</span></a></li>
-              <li><a href="/fancy-text-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✨</span><span>Fancy Text Generator</span></a></li>
-              <li><a href="/lorem-ipsum-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">¶</span><span>Lorem Ipsum Generator</span></a></li>
-              <li><a href="/text-sorter" class="sc-dropdown-link"><span class="sc-dropdown-ico">⇅</span><span>Text Sorter</span></a></li>
+              <li><a href="/gst-calculator" class="sc-dropdown-link" data-tool-id="gst-calculator"><span class="sc-dropdown-ico"></span><span>GST Calculator</span></a></li>
+              <li><a href="/emi-calculator" class="sc-dropdown-link" data-tool-id="emi-calculator"><span class="sc-dropdown-ico"></span><span>EMI Calculator</span></a></li>
+              <li><a href="/percentage-calculator" class="sc-dropdown-link" data-tool-id="percentage-calculator"><span class="sc-dropdown-ico"></span><span>Percentage Calculator</span></a></li>
+              <li><a href="/profit-margin-calculator" class="sc-dropdown-link" data-tool-id="profit-margin-calculator"><span class="sc-dropdown-ico"></span><span>Profit Margin Calculator</span></a></li>
+              <li><a href="/discount-calculator" class="sc-dropdown-link" data-tool-id="discount-calculator"><span class="sc-dropdown-ico"></span><span>Discount Calculator</span></a></li>
+              <li><a href="/salary-calculator" class="sc-dropdown-link" data-tool-id="salary-calculator"><span class="sc-dropdown-ico"></span><span>Salary Calculator</span></a></li>
+              <li><a href="/age-calculator" class="sc-dropdown-link" data-tool-id="age-calculator"><span class="sc-dropdown-ico"></span><span>Age Calculator</span></a></li>
+              <li><a href="/loan-calculator" class="sc-dropdown-link" data-tool-id="loan-calculator"><span class="sc-dropdown-ico"></span><span>Loan Calculator</span></a></li>
+              <li><a href="/compound-interest-calculator" class="sc-dropdown-link" data-tool-id="compound-interest-calculator"><span class="sc-dropdown-ico"></span><span>Compound Interest Calculator</span></a></li>
+              <li><a href="/income-tax-calculator" class="sc-dropdown-link" data-tool-id="income-tax-calculator"><span class="sc-dropdown-ico"></span><span>Income Tax Calculator</span></a></li>
             </ul>
           </div>
-        </li>
-
-        <li class="sc-nav-item has-dropdown" role="none">
-          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="navQrUtility">QR &amp; Utility Tools</span>
-            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="sc-dropdown-panel align-right" role="menu">
-            <ul class="sc-dropdown-list">
-              <li><a href="/qr-code-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📱</span><span>QR Code Generator</span></a></li>
-              <li><a href="/upi-qr-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🇮🇳</span><span>UPI QR Generator</span></a></li>
-              <li><a href="/wifi-qr-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📶</span><span>WiFi QR Generator</span></a></li>
-              <li><a href="/barcode-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">║</span><span>Barcode Generator</span></a></li>
-              <li><a href="/password-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🔐</span><span>Password Generator</span></a></li>
-              <li><a href="/random-number-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎲</span><span>Random Number Generator</span></a></li>
-              <li><a href="/uuid-generator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🆔</span><span>UUID Generator</span></a></li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="sc-nav-item has-dropdown" role="none">
-          <button type="button" class="sc-nav-trigger" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="navEducation">Education Tools</span>
-            <svg class="sc-nav-caret" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="sc-dropdown-panel align-right" role="menu">
-            <ul class="sc-dropdown-list">
-              <li><a href="/cgpa-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">🎓</span><span>CGPA Calculator</span></a></li>
-              <li><a href="/gpa-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📚</span><span>GPA Calculator</span></a></li>
-              <li><a href="/marks-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">✏️</span><span>Marks Calculator</span></a></li>
-              <li><a href="/study-time-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">⏱️</span><span>Study Time Calculator</span></a></li>
-              <li><a href="/percentage-calculator" class="sc-dropdown-link"><span class="sc-dropdown-ico">📊</span><span>Percentage Calculator</span></a></li>
-            </ul>
-          </div>
-        </li>
-
-        <li class="sc-nav-item" role="none"><a href="/blog" class="sc-nav-link" role="menuitem" data-i18n="navBlog">Blog</a></li>
-        <li class="sc-nav-item" role="none"><a href="/faq" class="sc-nav-link" role="menuitem" data-i18n="navFaq">FAQ</a></li>
-      </ul>
+        </li></ul>
 
       <div class="ag-nav-right">
         <select id="headerLangSelect" class="nav-lang-select" aria-label="Select Language"><option value="en">EN · English</option><option value="hi" selected>HI · हिन्दी</option><option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="de">DE · Deutsch</option><option value="pt">PT · Português</option><option value="ja">JA · 日本語</option><option value="ru">RU · Русский</option><option value="it">IT · Italiano</option><option value="id">ID · Bahasa Indonesia</option><option value="zh">ZH · 简体中文</option><option value="ko">KO · 한국어</option><option value="bn">BN · বাংলা</option><option value="ta">TA · தமிழ்</option></select>
@@ -201,53 +168,59 @@
 
     <div class="ag-mobile-drawer" id="mobileNavDrawer" aria-hidden="true">
       <div class="ag-mobile-drawer-inner">
-        <a href="/" class="mobile-direct-link" data-i18n="navHome">Home</a>
-        <details class="mobile-cat-group" open>
-          <summary><span data-i18n="navPdfImage">PDF &amp; Image Tools</span><span aria-hidden="true">▾</span></summary>
-          <div class="mobile-cat-links">
-            <a href="/jpg-to-pdf-converter">JPG to PDF Converter</a><a href="/pdf-merger">PDF Merger</a><a href="/pdf-compressor">PDF Compressor</a><a href="/pdf-splitter">PDF Splitter</a><a href="/image-compressor">Image Compressor</a><a href="/image-resizer">Image Resizer</a><a href="/passport-photo-maker">Passport Photo Maker</a><a href="/png-to-jpg-converter">PNG to JPG Converter</a><a href="/image-to-jpg-converter">Image to JPG Converter</a>
-          </div>
-        </details>
-        <details class="mobile-cat-group" >
-          <summary><span data-i18n="navQrUtility">QR &amp; Utility Tools</span><span aria-hidden="true">▾</span></summary>
-          <div class="mobile-cat-links">
-            <a href="/qr-code-generator">QR Code Generator</a><a href="/upi-qr-generator">UPI QR Generator</a><a href="/wifi-qr-generator">WiFi QR Generator</a><a href="/barcode-generator">Barcode Generator</a><a href="/password-generator">Password Generator</a><a href="/random-number-generator">Random Number Generator</a><a href="/uuid-generator">UUID Generator</a>
-          </div>
-        </details>
+        <a href="/all-tools/" class="mobile-direct-link">All 49+ Tools</a>
+        <a href="/deal-builder/" class="mobile-direct-link">Scope &amp; Deal Builder</a>
+
         <details class="mobile-cat-group">
-          <summary><span data-i18n="navBusiness">Business Tools</span><span aria-hidden="true">▾</span></summary>
+          <summary><span data-i18n="navPdfImage">PDF &amp; Image</span><span aria-hidden="true">▾</span></summary>
           <div class="mobile-cat-links">
-            <a href="/invoice-generator">Invoice Generator</a>
-            <a href="/proforma-invoice-generator">Proforma Invoice Generator</a>
-            <a href="/quotation-generator">Quotation Generator</a>
-            <a href="/payment-receipt-generator">Payment Receipt Generator</a>
-            <a href="/estimate-generator">Estimate Generator</a>
-            <a href="/purchase-order-generator">Purchase Order Generator</a>
-            <a href="/delivery-challan-generator">Delivery Challan Generator</a>
-            <a href="/salary-slip-generator">Salary Slip Generator</a>
-            <a href="/freelance-contract-generator">Freelance Contract Generator</a>
-            <a href="/rent-receipt-generator">Rent Receipt Generator</a>
+            <a href="/jpg-to-pdf-converter" data-tool-id="jpg-to-pdf-converter">JPG to PDF Converter</a>
+            <a href="/pdf-merger" data-tool-id="pdf-merger">PDF Merger</a>
+            <a href="/pdf-compressor" data-tool-id="pdf-compressor">PDF Compressor</a>
+            <a href="/pdf-splitter" data-tool-id="pdf-splitter">PDF Splitter</a>
+            <a href="/image-compressor" data-tool-id="image-compressor">Image Compressor</a>
+            <a href="/image-resizer" data-tool-id="image-resizer">Image Resizer</a>
+            <a href="/passport-photo-maker" data-tool-id="passport-photo-maker">Passport Photo Maker</a>
+            <a href="/png-to-jpg-converter" data-tool-id="png-to-jpg-converter">PNG to JPG Converter</a>
+            <a href="/image-to-jpg-converter" data-tool-id="image-to-jpg-converter">Image to JPG Converter</a>
           </div>
         </details>
+
+        <details class="mobile-cat-group">
+          <summary><span data-i18n="navBusiness">Business &amp; GST</span><span aria-hidden="true">▾</span></summary>
+          <div class="mobile-cat-links">
+            <a href="/invoice-generator" data-tool-id="invoice-generator">Invoice Generator</a>
+            <a href="/proforma-invoice-generator" data-tool-id="proforma-invoice-generator">Proforma Invoice Generator</a>
+            <a href="/quotation-generator" data-tool-id="quotation-generator">Quotation Generator</a>
+            <a href="/payment-receipt-generator" data-tool-id="payment-receipt-generator">Payment Receipt Generator</a>
+            <a href="/estimate-generator" data-tool-id="estimate-generator">Estimate Generator</a>
+            <a href="/purchase-order-generator" data-tool-id="purchase-order-generator">Purchase Order Generator</a>
+            <a href="/delivery-challan-generator" data-tool-id="delivery-challan-generator">Delivery Challan Generator</a>
+            <a href="/salary-slip-generator" data-tool-id="salary-slip-generator">Salary Slip Generator</a>
+            <a href="/freelance-contract-generator" data-tool-id="freelance-contract-generator">Freelance Contract Generator</a>
+            <a href="/rent-receipt-generator" data-tool-id="rent-receipt-generator">Rent Receipt Generator</a>
+          </div>
+        </details>
+
         <details class="mobile-cat-group">
           <summary><span data-i18n="navCalculators">Calculators</span><span aria-hidden="true">▾</span></summary>
           <div class="mobile-cat-links">
-            <a href="/gst-calculator">GST Calculator</a>
-            <a href="/emi-calculator">EMI Calculator</a>
-            <a href="/percentage-calculator">Percentage Calculator</a>
-            <a href="/profit-margin-calculator">Profit Margin Calculator</a>
-            <a href="/discount-calculator">Discount Calculator</a>
-            <a href="/salary-calculator">Salary Calculator</a>
-            <a href="/age-calculator">Age Calculator</a>
-            <a href="/loan-calculator">Loan Calculator</a>
-            <a href="/compound-interest-calculator">Compound Interest Calculator</a>
-            <a href="/income-tax-calculator">Income Tax Calculator</a>
+            <a href="/gst-calculator" data-tool-id="gst-calculator">GST Calculator</a>
+            <a href="/emi-calculator" data-tool-id="emi-calculator">EMI Calculator</a>
+            <a href="/percentage-calculator" data-tool-id="percentage-calculator">Percentage Calculator</a>
+            <a href="/profit-margin-calculator" data-tool-id="profit-margin-calculator">Profit Margin Calculator</a>
+            <a href="/discount-calculator" data-tool-id="discount-calculator">Discount Calculator</a>
+            <a href="/salary-calculator" data-tool-id="salary-calculator">Salary Calculator</a>
+            <a href="/age-calculator" data-tool-id="age-calculator">Age Calculator</a>
+            <a href="/loan-calculator" data-tool-id="loan-calculator">Loan Calculator</a>
+            <a href="/compound-interest-calculator" data-tool-id="compound-interest-calculator">Compound Interest Calculator</a>
+            <a href="/income-tax-calculator" data-tool-id="income-tax-calculator">Income Tax Calculator</a>
           </div>
         </details>
+
         <a href="/blog" class="mobile-direct-link" data-i18n="navBlog">Blog</a>
         <a href="/faq" class="mobile-direct-link" data-i18n="navFaq">FAQ</a>
-      </div>
-    </div>
+      </div>    </div>
   </nav>
 
   <main class="tool-page-main">
@@ -569,7 +542,7 @@
 
   <script>window.SC_TOOL_ID = "jpg-to-pdf-converter";</script>
   <script src="../../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../../assets/platform-shell.js?v=20261210a"></script>
+  <script src="../../assets/platform-shell.js?v=20261210c"></script>
   <script src="../../assets/pro-manager.js?v=20261209b"></script>
   <script src="../../assets/seo-analytics.js?v=20261209e"></script>
   <script src="../../assets/pdf-image-tools-engine.js"></script>
