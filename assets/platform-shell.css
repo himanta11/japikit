@@ -3468,17 +3468,46 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   border-color: #163300;
 }
 
-/* Professional Dark Mode (keeps printable cards crisp paper-white for PDF/PNG exports) */
+/* Standardized Light & Dark Mode Tokens (keeps printable document & QR canvases paper-white) */
+:root {
+  --bg-page: #f0f9ff;
+  --bg-card: #ffffff;
+  --border-card: #e2e8de;
+  --text-primary: #163309;
+  --text-secondary: #475569;
+  --bg-input: #ffffff;
+  --border-input: #cbd5e1;
+}
+
 html[data-theme="dark"],
-html[data-theme="dark"] body {
-  background: #0b1220 !important;
-  color: #e2e8f0 !important;
+html.dark,
+.dark-mode {
+  --bg-page: #0b120d;
+  --bg-card: #131f17;
+  --border-card: #24362a;
+  --text-primary: #f4f8f5;
+  --text-secondary: #b7c7bc;
+  --bg-input: #19281e;
+  --border-input: #2e4536;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html.dark,
+html.dark body,
+body.dark-mode {
+  background: #0b120d !important;
+  color: #f4f8f5 !important;
 }
 
 html[data-theme="dark"] .ag-nav.scrolled,
-html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-nav {
-  background: rgba(15, 23, 42, 0.94) !important;
-  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-nav,
+html.dark .ag-nav.scrolled,
+html.dark body:not(.sc-hero-dark-nav) .ag-nav,
+.dark-mode .ag-nav.scrolled,
+.dark-mode body:not(.sc-hero-dark-nav) .ag-nav {
+  background: rgba(11, 18, 13, 0.96) !important;
+  border-bottom-color: #24362a !important;
 }
 
 html[data-theme="dark"] body:not(.sc-hero-dark-nav) .sc-nav-link,
@@ -3486,16 +3515,67 @@ html[data-theme="dark"] body:not(.sc-hero-dark-nav) .sc-nav-trigger,
 html[data-theme="dark"] .ag-nav.scrolled .sc-nav-link,
 html[data-theme="dark"] .ag-nav.scrolled .sc-nav-trigger,
 html[data-theme="dark"] .ag-nav.scrolled .ag-brand,
-html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-brand {
-  color: #f1f5f9 !important;
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-brand,
+html.dark body:not(.sc-hero-dark-nav) .sc-nav-link,
+html.dark body:not(.sc-hero-dark-nav) .sc-nav-trigger,
+html.dark .ag-nav.scrolled .sc-nav-link,
+html.dark .ag-nav.scrolled .sc-nav-trigger,
+html.dark .ag-nav.scrolled .ag-brand,
+html.dark body:not(.sc-hero-dark-nav) .ag-brand,
+.dark-mode body:not(.sc-hero-dark-nav) .sc-nav-link,
+.dark-mode body:not(.sc-hero-dark-nav) .sc-nav-trigger,
+.dark-mode .ag-nav.scrolled .ag-brand,
+.dark-mode body:not(.sc-hero-dark-nav) .ag-brand {
+  color: #f4f8f5 !important;
 }
 
+html[data-theme="dark"] .ag-mobile-drawer,
+html.dark .ag-mobile-drawer,
+.dark-mode .ag-mobile-drawer {
+  background: #0b120d !important;
+  border-top-color: #24362a !important;
+}
+
+html[data-theme="dark"] .mobile-direct-link,
+html[data-theme="dark"] .mobile-cat-group summary,
+html[data-theme="dark"] .mobile-cat-links a,
+html.dark .mobile-direct-link,
+html.dark .mobile-cat-group summary,
+html.dark .mobile-cat-links a {
+  color: #f4f8f5 !important;
+  border-color: #24362a !important;
+}
+
+html[data-theme="dark"] .dp-sage-band,
+html.dark .dp-sage-band,
+.dark-mode .dp-sage-band {
+  background: #0e1811 !important;
+}
+
+html[data-theme="dark"] .dp-trust-strip,
+html.dark .dp-trust-strip,
+.dark-mode .dp-trust-strip {
+  background: #131f17 !important;
+  border-bottom-color: #24362a !important;
+  color: #b7c7bc !important;
+}
+
+html[data-theme="dark"] .dp-trust-label,
+html[data-theme="dark"] .dp-trust-item,
+html.dark .dp-trust-label,
+html.dark .dp-trust-item {
+  color: #b7c7bc !important;
+}
+
+/* All UI Cards, Tool Hero Headers, Left Panels, Accordions, Modals */
+html[data-theme="dark"] .tool-hero-header,
 html[data-theme="dark"] .sc-dropdown-panel,
 html[data-theme="dark"] .sc-lang-dropdown-panel,
 html[data-theme="dark"] .tool-card,
 html[data-theme="dark"] .tool-editor-card,
 html[data-theme="dark"] .tool-step-card,
 html[data-theme="dark"] .tool-faq-item,
+html[data-theme="dark"] .tool-info-section,
 html[data-theme="dark"] .sc-ai-seo-block,
 html[data-theme="dark"] .sc-ai-example-card,
 html[data-theme="dark"] .article-body-card,
@@ -3506,52 +3586,261 @@ html[data-theme="dark"] .sc-review-slide,
 html[data-theme="dark"] .sample-card,
 html[data-theme="dark"] .ag-faq-item,
 html[data-theme="dark"] .quick-guide-chip,
-html[data-theme="dark"] .sc-cookie-banner {
-  background: #111b2e !important;
-  border-color: rgba(148, 163, 184, 0.22) !important;
-  color: #e2e8f0 !important;
+html[data-theme="dark"] .sc-cookie-banner,
+html[data-theme="dark"] .sc-modal-card,
+html[data-theme="dark"] .sc-pro-panel,
+html[data-theme="dark"] .why-card,
+html[data-theme="dark"] .dp-pricing-card,
+html[data-theme="dark"] .doc-preview-card.result-panel-mode,
+html[data-theme="dark"] .bg-white,
+html.dark .tool-hero-header,
+html.dark .sc-dropdown-panel,
+html.dark .sc-lang-dropdown-panel,
+html.dark .tool-card,
+html.dark .tool-editor-card,
+html.dark .tool-step-card,
+html.dark .tool-faq-item,
+html.dark .tool-info-section,
+html.dark .sc-ai-seo-block,
+html.dark .sc-ai-example-card,
+html.dark .article-body-card,
+html.dark .article-sidebar-card,
+html.dark .sc-workspace-strip,
+html.dark .sc-feedback-bar,
+html.dark .ag-faq-item,
+html.dark .quick-guide-chip,
+html.dark .sc-cookie-banner,
+html.dark .sc-modal-card,
+html.dark .sc-pro-panel,
+html.dark .why-card,
+html.dark .dp-pricing-card,
+html.dark .doc-preview-card.result-panel-mode,
+html.dark .bg-white {
+  background: #131f17 !important;
+  border-color: #24362a !important;
+  color: #f4f8f5 !important;
 }
 
+/* Main Headings */
 html[data-theme="dark"] .tool-card h3,
 html[data-theme="dark"] .tool-hero-header h1,
+html[data-theme="dark"] .tool-editor-card h1,
+html[data-theme="dark"] .tool-editor-card h2,
+html[data-theme="dark"] .tool-editor-card h3,
+html[data-theme="dark"] .tool-editor-card h4,
 html[data-theme="dark"] .ag-section-head h2,
+html[data-theme="dark"] .platform-section-title,
 html[data-theme="dark"] .sc-ai-seo-head h2,
 html[data-theme="dark"] .tool-info-section h2,
+html[data-theme="dark"] .tool-info-section h3,
+html[data-theme="dark"] .article-body-card h1,
 html[data-theme="dark"] .article-body-card h2,
+html[data-theme="dark"] .article-body-card h3,
+html[data-theme="dark"] .article-sidebar-card h2,
+html[data-theme="dark"] .article-sidebar-card h3,
+html[data-theme="dark"] .why-card h3,
+html[data-theme="dark"] .dp-pricing-head h2,
+html[data-theme="dark"] .dp-pricing-card h3,
+html[data-theme="dark"] .dp-price-num,
+html[data-theme="dark"] .sc-modal-card h3,
+html[data-theme="dark"] .tool-step-card h3,
+html[data-theme="dark"] .tool-faq-item summary,
+html[data-theme="dark"] .ag-faq-item summary,
 html[data-theme="dark"] .sc-workspace-strip-title,
 html[data-theme="dark"] .sc-cookie-title,
-html[data-theme="dark"] .sc-dropdown-link {
-  color: #f8fafc !important;
+html[data-theme="dark"] .sc-dropdown-link,
+html[data-theme="dark"] .sc-lang-option,
+html.dark .tool-card h3,
+html.dark .tool-hero-header h1,
+html.dark .tool-editor-card h2,
+html.dark .tool-editor-card h3,
+html.dark .ag-section-head h2,
+html.dark .platform-section-title,
+html.dark .sc-ai-seo-head h2,
+html.dark .tool-info-section h2,
+html.dark .article-body-card h2,
+html.dark .why-card h3,
+html.dark .dp-pricing-head h2,
+html.dark .dp-pricing-card h3,
+html.dark .sc-modal-card h3,
+html.dark .tool-faq-item summary,
+html.dark .ag-faq-item summary,
+html.dark .sc-dropdown-link {
+  color: #f4f8f5 !important;
 }
 
+/* Subtitles, Descriptions, Labels, Helper Text, Breadcrumbs */
 html[data-theme="dark"] .tool-card p,
 html[data-theme="dark"] .tool-hero-header p,
 html[data-theme="dark"] .ag-section-head p,
+html[data-theme="dark"] .platform-section-sub,
 html[data-theme="dark"] .sc-ai-def,
 html[data-theme="dark"] .sc-cookie-desc,
 html[data-theme="dark"] .article-body-card p,
-html[data-theme="dark"] .article-body-card li {
-  color: #cbd5e1 !important;
+html[data-theme="dark"] .article-body-card li,
+html[data-theme="dark"] .tool-info-section p,
+html[data-theme="dark"] .tool-info-section li,
+html[data-theme="dark"] .tool-step-card p,
+html[data-theme="dark"] .tool-faq-item p,
+html[data-theme="dark"] .ag-faq-item p,
+html[data-theme="dark"] .why-card p,
+html[data-theme="dark"] .dp-pricing-head p,
+html[data-theme="dark"] .dp-pricing-card p,
+html[data-theme="dark"] .dp-pricing-list li,
+html[data-theme="dark"] .sc-modal-card p,
+html[data-theme="dark"] .sc-modal-card label,
+html[data-theme="dark"] .sc-modal-list li,
+html[data-theme="dark"] .t-field label,
+html[data-theme="dark"] .t-section-title,
+html[data-theme="dark"] .tool-breadcrumb,
+html[data-theme="dark"] .tool-breadcrumb .curr,
+html[data-theme="dark"] .tool-breadcrumb a,
+html[data-theme="dark"] .sc-dropzone-sub,
+html[data-theme="dark"] .sc-tool-micro-disclaimer,
+html.dark .tool-card p,
+html.dark .tool-hero-header p,
+html.dark .ag-section-head p,
+html.dark .platform-section-sub,
+html.dark .sc-ai-def,
+html.dark .sc-cookie-desc,
+html.dark .article-body-card p,
+html.dark .article-body-card li,
+html.dark .tool-faq-item p,
+html.dark .ag-faq-item p,
+html.dark .why-card p,
+html.dark .t-field label,
+html.dark .t-section-title,
+html.dark .tool-breadcrumb,
+html.dark .tool-breadcrumb a,
+html.dark .sc-dropzone-sub,
+html.dark .sc-tool-micro-disclaimer {
+  color: #b7c7bc !important;
 }
 
+html[data-theme="dark"] .tool-breadcrumb a:hover,
+html[data-theme="dark"] .tool-info-section a:hover,
+html[data-theme="dark"] .sc-ai-seo-block a:hover,
+html[data-theme="dark"] .sc-dropdown-link:hover,
+html.dark .tool-breadcrumb a:hover,
+html.dark .sc-dropdown-link:hover {
+  color: #9ae63b !important;
+}
+
+html[data-theme="dark"] .tool-hero-kicker,
+html[data-theme="dark"] .tool-trust-badge,
+html[data-theme="dark"] .platform-section-kicker,
+html.dark .tool-hero-kicker,
+html.dark .tool-trust-badge,
+html.dark .platform-section-kicker {
+  background: #19281e !important;
+  border-color: #2e4536 !important;
+  color: #9fe870 !important;
+}
+
+/* Form Inputs, Selects, Textareas & Secondary Preset Pills */
 html[data-theme="dark"] .t-field input,
 html[data-theme="dark"] .t-field select,
-html[data-theme="dark"] .t-field textarea {
-  background: #0f172a !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
+html[data-theme="dark"] .t-field textarea,
+html[data-theme="dark"] #proKeyInput,
+html[data-theme="dark"] .calc-slab-pill,
+html[data-theme="dark"] .pro-preset-pill:not(.active),
+html[data-theme="dark"] .sc-ai-guide-pill:not([style*="background:#163300"]),
+html[data-theme="dark"] .sc-workspace-pill,
+html.dark .t-field input,
+html.dark .t-field select,
+html.dark .t-field textarea,
+html.dark #proKeyInput,
+html.dark .calc-slab-pill,
+html.dark .pro-preset-pill:not(.active) {
+  background: #19281e !important;
+  border-color: #2e4536 !important;
+  color: #f4f8f5 !important;
 }
 
+html[data-theme="dark"] .pro-preset-pill.active,
+html[data-theme="dark"] .calc-slab-pill.active,
+html.dark .pro-preset-pill.active,
+html.dark .calc-slab-pill.active {
+  background: #9fe870 !important;
+  border-color: #9fe870 !important;
+  color: #163300 !important;
+}
+
+/* File Upload Dropzones */
+html[data-theme="dark"] .sc-dropzone,
+html.dark .sc-dropzone,
+.dark-mode .sc-dropzone {
+  background: #16241c !important;
+  border: 1.5px dashed #385442 !important;
+  color: #e8f0eb !important;
+}
+
+html[data-theme="dark"] .sc-dropzone:hover,
+html[data-theme="dark"] .sc-dropzone.drag-over,
+html.dark .sc-dropzone:hover,
+html.dark .sc-dropzone.drag-over {
+  background: #1b2d22 !important;
+  border-color: #9ae63b !important;
+}
+
+html[data-theme="dark"] .sc-dropzone-title,
+html.dark .sc-dropzone-title {
+  color: #e8f0eb !important;
+}
+
+/* Theme & Language Header Controls */
 html[data-theme="dark"] .sc-theme-toggle,
-html[data-theme="dark"] .sc-lang-trigger {
-  background: #1e293b !important;
-  border-color: #334155 !important;
-  color: #f8fafc !important;
+html[data-theme="dark"] .sc-lang-trigger,
+html.dark .sc-theme-toggle,
+html.dark .sc-lang-trigger {
+  background: #19281e !important;
+  border-color: #2e4536 !important;
+  color: #f4f8f5 !important;
 }
 
+/* Keep Printable Documents & QR Canvases Paper-White */
 html[data-theme="dark"] #printableCard,
-html[data-theme="dark"] #toolPreviewCard {
+html[data-theme="dark"] #toolPreviewCard:not(.result-panel-mode),
+html.dark #printableCard,
+html.dark #toolPreviewCard:not(.result-panel-mode) {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Empty Preview Stage (No file loaded yet) -> Subtle Dark Checkerboard */
+.sc-empty-stage-title {
+  font-weight: 700;
   color: #0f172a;
+  font-size: 14.5px;
+}
+.sc-empty-stage-sub {
+  font-size: 12.8px;
+  color: #64748b;
+  max-width: 340px;
+}
+
+html[data-theme="dark"] .sc-canvas-stage:has(.sc-empty-stage-title),
+html.dark .sc-canvas-stage:has(.sc-empty-stage-title) {
+  background-color: #15221a !important;
+  background-image:
+    linear-gradient(45deg, #1b2b21 25%, transparent 25%),
+    linear-gradient(-45deg, #1b2b21 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b2b21 75%),
+    linear-gradient(-45deg, transparent 75%, #1b2b21 75%) !important;
+  background-size: 20px 20px !important;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0 !important;
+  border-color: #2e4536 !important;
+  color: #e8f0eb !important;
+}
+
+html[data-theme="dark"] .sc-empty-stage-title,
+html.dark .sc-empty-stage-title {
+  color: #e8f0eb !important;
+}
+
+html[data-theme="dark"] .sc-empty-stage-sub,
+html.dark .sc-empty-stage-sub {
+  color: #b7c7bc !important;
 }
 
 /* Monochrome Inline SVG Icon Alignment & Unified Explore Tabs */

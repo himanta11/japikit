@@ -760,8 +760,8 @@
         <div class="doc-card-body">
           <div class="sc-canvas-stage">
             <div style="font-size:38px;">📂</div>
-            <div style="font-weight:700; color:#0f172a; font-size:14.5px;">No file loaded yet</div>
-            <div style="font-size:12.8px; color:#64748b; max-width:340px;">Your files stay 100% private inside your browser memory—nothing is ever uploaded to a server.</div>
+            <div class="sc-empty-stage-title">No file loaded yet</div>
+            <div class="sc-empty-stage-sub">Your files stay 100% private inside your browser memory—nothing is ever uploaded to a server.</div>
           </div>
         </div>
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>

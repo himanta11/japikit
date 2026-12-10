@@ -42,7 +42,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210c" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210d" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/pdf-merger","description":"Merge multiple PDF files into one single PDF directly in your browser. Drag and drop PDFs, reorder files with one click, and download merged PDF with zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro India (One-Time Lifetime)","price":"499","priceCurrency":"INR","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack (One-Time Lifetime)","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack India (One-Time Lifetime)","price":"1299","priceCurrency":"INR","availability":"https://schema.org/InStock"}],"inLanguage":["en","hi","es","fr","de","pt","ja","ru","it","id","zh","ko","bn","ta"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"JapiKit PDF Merger"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is merging PDFs on JapiKit safe for confidential contracts?","acceptedAnswer":{"@type":"Answer","text":"Yes. All PDF bytes are read and merged locally inside your browser using client-side JavaScript—nothing is uploaded to any server."}},{"@type":"Question","name":"Will merging reduce the quality of my PDF pages?","acceptedAnswer":{"@type":"Answer","text":"No. Pages are copied losslessly into the new PDF document, preserving vector text and embedded images."}},{"@type":"Question","name":"Can I reorder PDFs before downloading?","acceptedAnswer":{"@type":"Answer","text":"Yes. Reorder any uploaded PDF using the ↑ / ↓ controls or remove unwanted files before exporting."}},{"@type":"Question","name":"How many PDF files can I merge at once?","acceptedAnswer":{"@type":"Answer","text":"You can merge multiple PDFs in one session without daily caps or account signups."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"PDF & Image Tools","item":"https://japikit.com/#pdf-image-tools"},{"@type":"ListItem","position":3,"name":"PDF Merger","item":"https://japikit.com/pdf-merger"}]}]}</script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
@@ -257,7 +257,7 @@
       <div class="sc-file-queue" id="fileQueueList"></div>
       
       <div class="tool-section-label"><span>2. Merge Order Instructions</span></div>
-      <p style="font-size:13px; color:#475569; line-height:1.55;">Use the <strong>↑ / ↓</strong> buttons beside each queued PDF above to control the exact page sequence in your final merged PDF.</p>
+      <p style="font-size:13px; color:var(--text-secondary, #475569); line-height:1.55;">Use the <strong>↑ / ↓</strong> buttons beside each queued PDF above to control the exact page sequence in your final merged PDF.</p>
     
     
       </div>
@@ -436,8 +436,8 @@
     <div class="sc-modal-card">
       <button type="button" class="sc-modal-close" id="closeProModalBtn" aria-label="Close">&times;</button>
       <span style="background:#e0f2fe; color:#14532d; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">ONE-TIME LIFETIME ACCESS</span>
-      <h3 id="proModalHeading" style="color:#0f172a; font-size:1.3rem; margin-top:10px;">JapiKit Pro Unlock</h3>
-      <p style="color:#64748b; font-size:13.5px; margin-top:4px;">Pay once ($7 / ₹499). No recurring subscriptions.</p>
+      <h3 id="proModalHeading" style="color:var(--text-primary, #0f172a); font-size:1.3rem; margin-top:10px;">JapiKit Pro Unlock</h3>
+      <p style="color:var(--text-secondary, #475569); font-size:13.5px; margin-top:4px;">Pay once ($7 / ₹499). No recurring subscriptions.</p>
       <ul class="sc-modal-list">
         <li><strong>White-Label PDF &amp; PNG Exports</strong> — removes website watermark across all tools</li>
         <li><strong>Custom Brand Logo &amp; Digital Stamp</strong> — saved automatically in your browser</li>
@@ -446,9 +446,9 @@
       </ul>
       <button type="button" id="confirmUnlockProBtn" class="sc-checkout-btn" style="width:100%; padding:12px; border-radius:12px; font-weight:700; cursor:pointer;">⚡ Unlock Pro ($7 / ₹499)</button>
       <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0;">
-        <label for="proKeyInput" style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Already paid? Enter Pro Unlock Key:</label>
+        <label for="proKeyInput" style="display:block; font-size:12.5px; font-weight:700; color:var(--text-primary, #0f172a); margin-bottom:6px;">Already paid? Enter Pro Unlock Key:</label>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="proKeyInput" placeholder="e.g., JAPIKITPRO2026" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          <input type="text" id="proKeyInput" placeholder="e.g., JAPIKITPRO2026" style="flex:1; padding:8px 10px; border:1px solid var(--border-input, #cbd5e1); border-radius:8px; font-size:13.5px;" />
           <button type="button" id="verifyProKeyBtn" style="background:#163300; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Activate</button>
         </div>
         <div id="proKeyStatus" style="margin-top:6px; font-size:12.5px; font-weight:600;"></div>
@@ -522,9 +522,9 @@
 
   <script>window.SC_TOOL_ID = "pdf-merger";</script>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210c"></script>
+  <script src="../assets/platform-shell.js?v=20261210d"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
-  <script src="../assets/pdf-image-tools-engine.js"></script>
+  <script src="../assets/pdf-image-tools-engine.js?v=20261210d"></script>
 </body>
 </html>

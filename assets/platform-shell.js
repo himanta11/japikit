@@ -693,8 +693,15 @@
 
   function applyTheme(theme) {
     const t = theme === "dark" ? "dark" : "light";
-    if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
-    else document.documentElement.removeAttribute("data-theme");
+    if (t === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (document.documentElement.classList) document.documentElement.classList.add("dark");
+      if (document.body && document.body.classList) document.body.classList.add("dark-mode");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (document.documentElement.classList) document.documentElement.classList.remove("dark");
+      if (document.body && document.body.classList) document.body.classList.remove("dark-mode");
+    }
     try { localStorage.setItem(THEME_KEY, t); } catch {}
     const btn = document.getElementById("scThemeToggle");
     if (btn) {
