@@ -153,7 +153,7 @@
       navFaq: "FAQ",
       heroTitle: "Your All-in-One Privacy-First Browser Toolkit",
       heroDesc: "Fast, client-side PDF, image, document, and calculator utilities with zero sign-ups, zero server uploads, and seamless support for 14 global languages.",
-      searchPlaceholder: "Search 56+ free tools (PDF, Invoice, GST, QR)...",
+      searchPlaceholder: "Search 56+ free tools (PDF, Invoice, GST, SIP, QR)...",
       secPopularTitle: "Popular Tools",
       secPopularSub: "Most-used free browser tools for freelancers, small businesses, and daily tasks.",
       secBusinessTitle: "Business Tools",
@@ -662,7 +662,7 @@
   }
 
   function isToolProOptional(tool) {
-    if (!tool) return false;
+    if (!tool || tool.id === "gstin-validator") return false;
     return ["business", "pdf-image"].includes(tool.catKey) ||
       ["qr-code-generator", "upi-qr-generator", "wifi-qr-generator", "barcode-generator"].includes(tool.id);
   }
