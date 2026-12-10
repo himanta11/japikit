@@ -794,7 +794,7 @@
     card.classList.toggle("media-panel-mode", IS_QR_OR_BARCODE);
     card.classList.toggle("result-panel-mode", !IS_QR_OR_BARCODE);
     const d = tDict();
-    const wmHtml = IS_QR_OR_BARCODE ? `<span class="doc-wm-text">Created with JapiKit (japikit.com)</span>` : "";
+    const wmHtml = IS_QR_OR_BARCODE ? ` <span class="doc-wm-text">• Created with JapiKit (japikit.com)</span>` : "";
     activeCanvas = null;
     lastExportBuilder = null;
     if (IS_QR_OR_BARCODE) updateContrastBanner();

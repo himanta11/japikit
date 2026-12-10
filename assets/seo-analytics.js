@@ -269,7 +269,9 @@
     const shouldShow = (adsCfg.enabled || previewOn) && !isPro;
     document.body.classList.toggle("ads-enabled", shouldShow);
     document.querySelectorAll(".sc-ad-slot").forEach((slot) => {
-      if (shouldShow) slot.removeAttribute("hidden");
+      const hasLiveAd = Boolean(slot.querySelector("ins.adsbygoogle"));
+      slot.classList.toggle("has-live-ad", shouldShow && hasLiveAd);
+      if (shouldShow && hasLiveAd) slot.removeAttribute("hidden");
       else slot.setAttribute("hidden", "");
     });
     if (isPro) {

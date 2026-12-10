@@ -1679,7 +1679,7 @@
     const sigImgHtml = allowProVisuals && brandStampDataUrl
       ? `<img src="${brandStampDataUrl}" alt="Authorized Signature" class="doc-sig-img" />`
       : "";
-    const wmHtml = `<span class="doc-wm-text">Created with JapiKit (japikit.com)</span>`;
+    const wmHtml = ` <span class="doc-wm-text">• Created with JapiKit (japikit.com)</span>`;
 
     // ---- 1, 2, 3, 5, 6: Itemized Billing Documents ----
     if (["invoice-generator", "proforma-invoice-generator", "quotation-generator", "estimate-generator", "purchase-order-generator"].includes(TOOL_ID)) {

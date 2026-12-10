@@ -739,7 +739,7 @@
     if (!card) return;
     card.classList.add("media-panel-mode");
     const d = tDict();
-    const wmHtml = `<span class="doc-wm-text">Processed with JapiKit • japikit.com</span>`;
+    const wmHtml = ` <span class="doc-wm-text">• Processed with JapiKit • japikit.com</span>`;
 
     if (activePreviewUrl) {
       try { URL.revokeObjectURL(activePreviewUrl); } catch {}

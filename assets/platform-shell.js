@@ -79,6 +79,9 @@
     { id: "salary-slip-generator", name: "Salary Slip Generator", category: "Business Tools", catKey: "business", icon: "💳", desc: "Produce monthly payslips with Gross, Deductions & Net Pay.", href: "/salary-slip-generator", isLive: true, keywords: "salary slip payslip payroll hr employee wage", recent: true },
     { id: "freelance-contract-generator", name: "Freelance Contract Generator", category: "Business Tools", catKey: "business", icon: "🤝", desc: "Lock deliverables, revisions, IP & NDA clauses cleanly.", href: "/freelance-contract-generator", isLive: true, keywords: "freelance contract scope agreement deliverables revisions nda ip", featured: true },
     { id: "rent-receipt-generator", name: "Rent Receipt Generator", category: "Business Tools", catKey: "business", icon: "🏠", desc: "Generate HRA rent receipts with revenue stamp box.", href: "/rent-receipt-generator", isLive: true, keywords: "rent receipt hra landlord tenant house pan stamp" },
+    { id: "letterhead-offer-letter-maker", name: "Letterhead & Offer Letter Maker", category: "Business Tools", catKey: "business", icon: "📄", desc: "Create Offer Letters, Experience Certs & Letterheads in A4 PDF.", href: "/letterhead-offer-letter-maker/", isLive: true, keywords: "letterhead offer letter experience certificate relieving hr" },
+    { id: "visiting-card-maker", name: "Visiting Card & ID Card Maker", category: "Business Tools", catKey: "business", icon: "🪪", desc: "Design 3.5×2in business cards with QR & 10-up A4 sheet PDF.", href: "/visiting-card-maker/", isLive: true, keywords: "visiting card business card id badge a4 sheet qr" },
+    { id: "gstin-validator", name: "GSTIN Validator & State Codes", category: "Business Tools", catKey: "business", icon: "🏛️", desc: "Validate 15-digit Indian GSTIN checksum & 38 state codes.", href: "/gstin-validator/", isLive: true, keywords: "gstin validator checksum indian state code pan" },
 
     // ---- 2. Calculators (10 Dedicated Live Pages) ----
     { id: "gst-calculator", name: "GST Calculator", category: "Calculators", catKey: "calculators", icon: "🧮", desc: "Add or remove GST (5%, 12%, 18%, 28%) with CGST/SGST & IGST.", href: "/gst-calculator", isLive: true, keywords: "gst tax cgst sgst igst india billing calculator", popular: true, featured: true },
@@ -91,6 +94,7 @@
     { id: "loan-calculator", name: "Loan Calculator", category: "Calculators", catKey: "calculators", icon: "📋", desc: "Compare loan schedules & extra monthly prepayment savings.", href: "/loan-calculator", isLive: true, keywords: "loan personal business interest amortization prepayment" },
     { id: "compound-interest-calculator", name: "Compound Interest Calculator", category: "Calculators", catKey: "calculators", icon: "🌱", desc: "Project compound growth with frequency, SIP & yearly table.", href: "/compound-interest-calculator", isLive: true, keywords: "compound interest sip investment wealth growth", recent: true },
     { id: "income-tax-calculator", name: "Income Tax Calculator", category: "Calculators", catKey: "calculators", icon: "🏛️", desc: "Compare New vs. Old Tax Regime with slabs, 80C/HRA & 4% cess.", href: "/income-tax-calculator", isLive: true, keywords: "income tax slab deduction regime fy 80c hra nps" },
+    { id: "sip-calculator", name: "SIP & Mutual Fund Calculator", category: "Calculators", catKey: "calculators", icon: "📈", desc: "Calculate Monthly SIP, Step-Up SIP & Lumpsum wealth growth.", href: "/sip-calculator/", isLive: true, keywords: "sip mutual fund step up lumpsum return calculator india" },
 
     // ---- 3. PDF & Image Tools (9 Dedicated Live Pages) ----
     { id: "jpg-to-pdf-converter", name: "JPG to PDF Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🖼️", desc: "Combine JPG images into a clean A4 PDF locally in browser.", href: "/jpg-to-pdf-converter", isLive: true, keywords: "jpg jpeg image to pdf convert document", popular: true },
@@ -102,6 +106,9 @@
     { id: "passport-photo-maker", name: "Passport Photo Maker", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🪪", desc: "Format 35×45mm & 2×2in passport photos + 4×6 sheets.", href: "/passport-photo-maker", isLive: true, keywords: "passport photo visa id print sheet", recent: true },
     { id: "png-to-jpg-converter", name: "PNG to JPG Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🔄", desc: "Convert transparent PNGs to JPG with custom fill color.", href: "/png-to-jpg-converter", isLive: true, keywords: "png to jpg jpeg convert image" },
     { id: "image-to-jpg-converter", name: "Image to JPG Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🖼️", desc: "Turn WebP, PNG, BMP or GIF images into standard JPG.", href: "/image-to-jpg-converter", isLive: true, keywords: "image to jpg webp bmp convert" },
+    { id: "pdf-to-jpg-converter", name: "PDF to JPG / PNG Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🖼️", desc: "Render PDF pages to JPG or PNG locally at 150 or 300 DPI.", href: "/pdf-to-jpg-converter/", isLive: true, keywords: "pdf to jpg png image converter offline 150 300 dpi" },
+    { id: "exam-photo-signature-resizer", name: "Exam Photo & Signature Resizer", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🪪", desc: "Resize photos (20KB/50KB) & signatures (10-20KB) for SSC/UPSC.", href: "/exam-photo-signature-resizer/", isLive: true, keywords: "exam photo signature resizer 20kb 50kb ssc upsc banking" },
+    { id: "pdf-page-organizer", name: "PDF Page Organizer", category: "PDF & Image Tools", catKey: "pdf-image", icon: "📑", desc: "Rotate, delete, reorder & stamp page numbers on PDFs locally.", href: "/pdf-page-organizer/", isLive: true, keywords: "pdf rotate delete reorder page numbers organizer offline" },
 
     // ---- 4. Text Tools (8 Dedicated Live Pages) ----
     { id: "word-counter", name: "Word Counter", category: "Text Tools", catKey: "text", icon: "📝", desc: "Count words, sentences, paragraphs & reading time.", href: "/word-counter", isLive: true, keywords: "word counter words count essay seo reading time", popular: true },
@@ -146,7 +153,7 @@
       navFaq: "FAQ",
       heroTitle: "Your All-in-One Privacy-First Browser Toolkit",
       heroDesc: "Fast, client-side PDF, image, document, and calculator utilities with zero sign-ups, zero server uploads, and seamless support for 14 global languages.",
-      searchPlaceholder: "Search 49+ free tools (PDF, Invoice, GST, QR)...",
+      searchPlaceholder: "Search 56+ free tools (PDF, Invoice, GST, QR)...",
       secPopularTitle: "Popular Tools",
       secPopularSub: "Most-used free browser tools for freelancers, small businesses, and daily tasks.",
       secBusinessTitle: "Business Tools",
@@ -223,7 +230,7 @@
       navFaq: "सवाल-जवाब",
       heroTitle: "बिज़नेस और रोज़मर्रा के काम के लिए मुफ़्त ऑनलाइन टूल्स",
       heroDesc: "इनवॉइस बनाएं, GST कैलकुलेट करें, QR कोड जनरेट करें, PDF कन्वर्ट करें और अपना दैनिक काम आसान बनाएं। सभी टूल्स एक जगह — बिना लॉगिन।",
-      searchPlaceholder: "49+ मुफ़्त टूल्स खोजें (जैसे Invoice, GST, UPI QR, PDF, Word Counter)...",
+      searchPlaceholder: "56+ मुफ़्त टूल्स खोजें (जैसे Invoice, GST, UPI QR, PDF, Word Counter)...",
       secPopularTitle: "लोकप्रिय टूल्स",
       secPopularSub: "फ़्रीलांसरों, छोटे बिज़नेस और रोज़ाना के काम के लिए सबसे ज़्यादा उपयोग किए जाने वाले टूल्स।",
       secBusinessTitle: "बिज़नेस टूल्स",
@@ -300,7 +307,7 @@
       navFaq: "FAQ",
       heroTitle: "Herramientas Online Gratis para Negocios y Trabajo Diario",
       heroDesc: "Crea facturas, calcula impuestos, genera códigos QR, convierte PDFs y simplifica tu trabajo diario. Todo en un solo lugar. Sin registro.",
-      searchPlaceholder: "Buscar más de 49 herramientas (Factura, GST, QR UPI, PDF, Contador)...",
+      searchPlaceholder: "Buscar más de 56 herramientas (Factura, GST, QR UPI, PDF, Contador)...",
       secPopularTitle: "Herramientas Populares",
       secPopularSub: "Las herramientas gratuitas más usadas por freelancers, negocios y equipos diarios.",
       secBusinessTitle: "Herramientas de Negocio",
@@ -377,7 +384,7 @@
       navFaq: "FAQ",
       heroTitle: "Outils en Ligne Gratuits pour le Business et le Quotidien",
       heroDesc: "Créez des factures, calculez la TVA, générez des codes QR, convertissez vos PDF et simplifiez votre travail quotidien. Tout au même endroit. Sans inscription.",
-      searchPlaceholder: "Rechercher 49+ outils gratuits (Facture, GST, QR UPI, PDF, Mots)...",
+      searchPlaceholder: "Rechercher 56+ outils gratuits (Facture, GST, QR UPI, PDF, Mots)...",
       secPopularTitle: "Outils Populaires",
       secPopularSub: "Les outils gratuits les plus utilisés par les freelances et petites entreprises.",
       secBusinessTitle: "Outils Business",
@@ -454,7 +461,7 @@
       navFaq: "FAQ",
       heroTitle: "Kostenlose Online-Tools für Business & Alltag",
       heroDesc: "Erstellen Sie Rechnungen, berechnen Sie Steuern, generieren Sie QR-Codes, konvertieren Sie PDFs und vereinfachen Sie Ihren Alltag. Alles an einem Ort. Ohne Anmeldung.",
-      searchPlaceholder: "49+ kostenlose Tools suchen (Rechnung, GST, UPI QR, PDF, Wörter)...",
+      searchPlaceholder: "56+ kostenlose Tools suchen (Rechnung, GST, UPI QR, PDF, Wörter)...",
       secPopularTitle: "Beliebte Tools",
       secPopularSub: "Die meistgenutzten kostenlosen Browser-Tools für Freelancer und kleine Unternehmen.",
       secBusinessTitle: "Business-Tools",

@@ -1584,7 +1584,7 @@ body.agency-unlocked #proUnlockBtn {
   }
 }
 
-body.ads-enabled:not(.pro-unlocked):not(.clean-card-view) .sc-ad-slot {
+body.ads-enabled:not(.pro-unlocked):not(.clean-card-view) .sc-ad-slot.has-live-ad {
   display: block;
 }
 
