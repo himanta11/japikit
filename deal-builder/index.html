@@ -5151,11 +5151,6 @@ Unapproved late returns incur ₹500/hour deduction from deposit</textarea>
 
       <div class="sc-footer-bottom">
         <span>&copy; 2026 JapiKit. All rights reserved.</span>
-        <div class="hero-views-pill" style="margin-bottom:0;">
-          <span class="live-dot"></span>
-          <span>Total Website Views:</span>
-          <strong class="tabular" id="footerLiveViews">1,234,567</strong>
-        </div>
       </div>
     </div>
   </footer>
@@ -9511,35 +9506,6 @@ Unapproved late returns incur ₹500/hour deduction from deposit</textarea>
       reviewsTrack?.scrollBy({ left: 360, behavior: "smooth" });
       setTimeout(() => { isMarqueePaused = false; }, 2000);
     });
-
-    // Public Live Views Counter
-    (function initLiveViews() {
-      const ns = "your-japikit-domain";
-      const key = "total-views";
-      const flag = "japikit_view_counted";
-      let alreadyCounted = false;
-      try { alreadyCounted = sessionStorage.getItem(flag) === "1"; } catch (e) {}
-      const endpoint = alreadyCounted
-        ? `https://abacus.jasoncameron.dev/get/${encodeURIComponent(ns)}/${encodeURIComponent(key)}`
-        : `https://abacus.jasoncameron.dev/hit/${encodeURIComponent(ns)}/${encodeURIComponent(key)}`;
-
-      fetch(endpoint)
-        .then(r => r.json())
-        .then(d => {
-          const val = (d && typeof d.value === "number") ? d.value.toLocaleString() : "1,234,567";
-          try { sessionStorage.setItem(flag, "1"); } catch (e) {}
-          ["heroLiveViews", "footerLiveViews"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = val;
-          });
-        })
-        .catch(() => {
-          ["heroLiveViews", "footerLiveViews"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = "1,234,567";
-          });
-        });
-    })();
 
     // Initialize Application from Query Parameters or Defaults
     function initScopeApp() {

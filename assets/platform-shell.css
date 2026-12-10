@@ -1,6 +1,6 @@
 /* ==========================================================================
    JapiKit Phase 1 — Shared Ultra-Soft Ice Blue Platform Shell Styles
-   Palette: #F0F9FF canvas, #E0F2FE sky wash, #FFFFFF cards, #0284C7 / #2563EB accents
+   Palette: #F0F9FF canvas, #E0F2FE sky wash, #FFFFFF cards, #163300 / #214a00 accents
    ========================================================================== */
 
 :root {
@@ -12,8 +12,8 @@
   --ice-ink: #0f172a;
   --ice-ink-body: #334155;
   --ice-ink-muted: #64748b;
-  --ice-sky: #0284c7;
-  --ice-blue: #2563eb;
+  --ice-sky: #163300;
+  --ice-blue: #214a00;
   --ice-blue-dark: #1d4ed8;
   --ice-sky-soft: #e0f2fe;
   --ice-emerald-bg: #ecfdf5;
@@ -29,8 +29,8 @@
   --slate-600: #475569;
   --slate-500: #64748b;
   --border: #bae6fd;
-  --teal: #0284c7;
-  --teal-dark: #0369a1;
+  --teal: #163300;
+  --teal-dark: #14532d;
   --teal-soft: #e0f2fe;
 }
 
@@ -222,7 +222,7 @@ body {
 .sc-nav-trigger:focus-visible,
 .sc-nav-item.open > .sc-nav-trigger {
   background: #e0f2fe;
-  color: #0284c7 !important;
+  color: #163300 !important;
   outline: none;
 }
 
@@ -330,7 +330,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .sc-dropdown-link:hover,
 .sc-dropdown-link:focus-visible {
   background: #f0f9ff;
-  color: #0284c7 !important;
+  color: #163300 !important;
   outline: none;
 }
 
@@ -339,7 +339,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   height: 24px;
   border-radius: 7px;
   background: #e0f2fe;
-  color: #0284c7;
+  color: #163300;
   display: grid;
   place-items: center;
   font-size: 12.5px;
@@ -373,14 +373,14 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .ag-nav .nav-lang-select:hover,
 .ag-nav .nav-lang-select:focus {
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
   background-color: #e0f2fe !important;
 }
 
 .ag-nav .ag-nav-cta {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
-  border: 1px solid #0284c7 !important;
+  border: 1px solid #163300 !important;
   height: 36px !important;
   padding: 0 14px !important;
   border-radius: 10px !important;
@@ -414,7 +414,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .ag-nav .ag-nav-hamburger:hover {
   background: #e0f2fe !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 /* Mobile Collapsible Accordion Drawer */
@@ -452,7 +452,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .mobile-direct-link:hover {
   background: #e0f2fe !important;
   border-color: #bae6fd;
-  color: #0284c7 !important;
+  color: #163300 !important;
 }
 
 .mobile-cat-group {
@@ -481,7 +481,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .mobile-cat-group[open] > summary {
   background: #f0f9ff;
-  color: #0284c7;
+  color: #163300;
   border-bottom: 1px solid #e0f2fe;
 }
 
@@ -502,7 +502,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .mobile-cat-links a:hover {
   background: #f0f9ff !important;
-  color: #0284c7 !important;
+  color: #163300 !important;
 }
 
 /* Collapse 9-item desktop nav cleanly into mobile drawer below 1180px so zero wrapping occurs */
@@ -551,7 +551,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .ag-hero-trust {
   background: #ffffff !important;
   border: 1px solid #bae6fd !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   padding: 7px 16px !important;
@@ -598,14 +598,14 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .hero-search-box:focus-within {
-  border-color: #0284c7;
+  border-color: #163300;
   box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16), 0 14px 32px -8px rgba(2, 132, 199, 0.22);
 }
 
 .hero-search-icon {
   width: 20px;
   height: 20px;
-  stroke: #0284c7;
+  stroke: #163300;
   stroke-width: 2.2;
   fill: none;
   flex-shrink: 0;
@@ -651,13 +651,13 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .hero-search-clear:hover {
   background: #e0f2fe;
-  color: #0284c7;
+  color: #163300;
 }
 
 .hero-search-count {
   font-size: 12px;
   font-weight: 700;
-  color: #0369a1;
+  color: #14532d;
   background: #e0f2fe;
   padding: 5px 11px;
   border-radius: 999px;
@@ -714,7 +714,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   height: 32px;
   border-radius: 9px;
   background: #e0f2fe;
-  color: #0284c7;
+  color: #163300;
   display: grid;
   place-items: center;
   font-size: 15px;
@@ -739,7 +739,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .hero-search-result-cat {
   font-size: 11px;
   font-weight: 700;
-  color: #0369a1;
+  color: #14532d;
   background: #e0f2fe;
   padding: 3px 9px;
   border-radius: 999px;
@@ -778,8 +778,8 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .hero-quick-tag:hover {
   background: #e0f2fe;
-  border-color: #0284c7;
-  color: #0284c7;
+  border-color: #163300;
+  color: #163300;
 }
 
 @media (max-width: 640px) {
@@ -802,14 +802,14 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .mode-tab-btn.active {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
-  border-color: #0284c7 !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
+  border-color: #163300 !important;
   color: #ffffff !important;
 }
 
 .mode-tab-btn:hover:not(.active) {
   background: #f0f9ff !important;
-  color: #0284c7 !important;
+  color: #163300 !important;
 }
 
 .preset-pill,
@@ -823,15 +823,15 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .preset-pill:hover,
 .preset-btn:hover {
   background: #e0f2fe !important;
-  border-color: #0284c7 !important;
-  color: #0369a1 !important;
+  border-color: #163300 !important;
+  color: #14532d !important;
 }
 
 .preset-pill.active,
 .preset-btn.active,
 .preset-btn.highlight.active {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
-  border-color: #0284c7 !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
+  border-color: #163300 !important;
   color: #ffffff !important;
 }
 
@@ -842,11 +842,11 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .sc-form-panel::before {
-  background: linear-gradient(90deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(90deg, #163300 0%, #214a00 100%) !important;
 }
 
 .sc-form-icon-badge {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
 }
 
@@ -858,19 +858,19 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
   box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16) !important;
 }
 
 .lang-btn.active {
-  background: #0284c7 !important;
-  border-color: #0284c7 !important;
+  background: #163300 !important;
+  border-color: #163300 !important;
   color: #ffffff !important;
 }
 
 .remove-wm-link {
   background: #e0f2fe !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
   border-color: #bae6fd !important;
 }
 
@@ -880,9 +880,9 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .btn-share-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .btn-share-primary:hover {
@@ -892,14 +892,14 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .btn-convert-receipt {
   background: #e0f2fe !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
   border-color: #bae6fd !important;
 }
 
 .btn-convert-receipt:hover {
-  background: #0284c7 !important;
+  background: #163300 !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .sc-pro-bar {
@@ -908,27 +908,27 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .sc-pro-bar button {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
 }
 
 .sc-share-kicker,
 .sc-share-ico.copy {
   background: #e0f2fe !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
 }
 
 .sc-share-ico.mail {
-  background: #0284c7 !important;
+  background: #163300 !important;
   color: #ffffff !important;
 }
 
 .sc-share-copy-link-btn,
 .sc-share-native-btn,
 .sc-checkout-btn {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .sc-reviews-marquee-wrap::before {
@@ -946,9 +946,9 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .ag-pro-btn,
 .ba-cta-btn {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%) !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .ba-card.ba-before,
@@ -967,7 +967,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .ba-after .ba-card-head {
   background: #e0f2fe !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
   border-color: #bae6fd !important;
 }
 
@@ -975,14 +975,14 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .sample-load-btn,
 .sc-review-tag {
   background: #e0f2fe !important;
-  color: #0369a1 !important;
+  color: #14532d !important;
   border-color: #bae6fd !important;
 }
 
 .sample-load-btn:hover {
-  background: #0284c7 !important;
+  background: #163300 !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .sc-review-rating {
@@ -996,8 +996,8 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .sc-scroll-btn:hover {
-  background: #0284c7 !important;
-  border-color: #0284c7 !important;
+  background: #163300 !important;
+  border-color: #163300 !important;
   color: #ffffff !important;
 }
 
@@ -1029,7 +1029,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #0284c7;
+  color: #163300;
   background: #e0f2fe;
   border: 1px solid #bae6fd;
   padding: 4px 11px;
@@ -1094,7 +1094,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 
 .tool-card:hover {
   transform: translateY(-2px);
-  border-color: #0284c7;
+  border-color: #163300;
   box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.16);
 }
 
@@ -1110,7 +1110,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   height: 38px;
   border-radius: 11px;
   background: #e0f2fe;
-  color: #0284c7;
+  color: #163300;
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -1126,7 +1126,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   border-radius: 999px;
   background: #f0f9ff;
   border: 1px solid #bae6fd;
-  color: #0369a1;
+  color: #14532d;
 }
 
 .tool-card-badge.live {
@@ -1152,7 +1152,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 .tool-card-cta {
   font-size: 12.5px;
   font-weight: 700;
-  color: #0284c7;
+  color: #163300;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1190,7 +1190,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
   height: 42px;
   border-radius: 12px;
   background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-  color: #0284c7;
+  color: #163300;
   display: grid;
   place-items: center;
   font-size: 19px;
@@ -1270,7 +1270,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .sc-footer-col-links a:hover {
-  color: #0284c7;
+  color: #163300;
   text-decoration: underline;
 }
 
@@ -1301,7 +1301,7 @@ html[dir="rtl"] .sc-dropdown-panel.align-right {
 }
 
 .sc-footer .hero-views-pill strong {
-  color: #0284c7 !important;
+  color: #163300 !important;
 }
 
 /* ==================== 14-LANGUAGE SELECTOR + CJK & INDIC READABILITY ==================== */
@@ -1417,7 +1417,7 @@ html[lang="es"] .sc-nav-trigger {
 
 .sc-tier-card.agency {
   background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
-  border: 2px solid #0284c7;
+  border: 2px solid #163300;
   box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.28);
 }
 
@@ -1431,11 +1431,11 @@ html[lang="es"] .sc-nav-trigger {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   background: #e0f2fe;
-  color: #0369a1;
+  color: #14532d;
 }
 
 .sc-tier-card.agency .sc-tier-badge {
-  background: linear-gradient(135deg, #0284c7, #2563eb);
+  background: linear-gradient(135deg, #163300, #214a00);
   color: #ffffff;
 }
 
@@ -1456,7 +1456,7 @@ html[lang="es"] .sc-nav-trigger {
 .sc-tier-price {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #0284c7;
+  color: #163300;
 }
 
 .sc-tier-list {
@@ -1472,7 +1472,7 @@ html[lang="es"] .sc-nav-trigger {
 
 .sc-tier-list li::before {
   content: "✓ ";
-  color: #0284c7;
+  color: #163300;
   font-weight: 800;
 }
 
@@ -1480,12 +1480,12 @@ html[lang="es"] .sc-nav-trigger {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #0284c7;
+  border: 1px solid #163300;
   font-size: 12.8px;
   font-weight: 800;
   cursor: pointer;
   background: #f0f9ff;
-  color: #0369a1;
+  color: #14532d;
   transition: all 0.15s ease;
 }
 
@@ -1494,9 +1494,9 @@ html[lang="es"] .sc-nav-trigger {
 }
 
 .sc-tier-cta.primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #163300 0%, #214a00 100%);
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: #163300;
 }
 
 .sc-tier-cta.is-active {
@@ -1506,9 +1506,9 @@ html[lang="es"] .sc-nav-trigger {
 }
 
 body.agency-unlocked #proUnlockBtn {
-  background: linear-gradient(135deg, #0369a1 0%, #2563eb 100%) !important;
+  background: linear-gradient(135deg, #14532d 0%, #214a00 100%) !important;
   color: #ffffff !important;
-  border-color: #0284c7 !important;
+  border-color: #163300 !important;
 }
 
 .sc-agency-bar {
@@ -3082,7 +3082,7 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   align-items: center;
   padding: 4px 12px;
   border-radius: 999px;
-  background: #0284c7;
+  background: #163300;
   color: #ffffff !important;
   font-size: 12.5px;
   font-weight: 700;
@@ -3197,7 +3197,7 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
 }
 
 .sc-cookie-desc a {
-  color: #0284c7;
+  color: #163300;
   font-weight: 600;
   text-decoration: underline;
 }
@@ -3228,18 +3228,18 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
 
 .sc-cookie-btn:hover {
   background: #e0f2fe;
-  border-color: #0284c7;
+  border-color: #163300;
 }
 
 .sc-cookie-btn.primary {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: #163300;
+  border-color: #163300;
   color: #ffffff;
 }
 
 .sc-cookie-btn.primary:hover {
-  background: #0369a1;
-  border-color: #0369a1;
+  background: #14532d;
+  border-color: #14532d;
 }
 
 .sc-cookie-prefs {
@@ -3343,7 +3343,7 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   font-weight: 800;
   letter-spacing: 0.02em;
   background: #e0f2fe;
-  color: #0369a1;
+  color: #14532d;
   border: 1px solid #bae6fd;
 }
 
@@ -3415,16 +3415,16 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   border-radius: 999px;
   background: #f0f9ff;
   border: 1px solid #bae6fd;
-  color: #0369a1;
+  color: #14532d;
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .sc-workspace-pill:hover {
-  background: #0284c7;
+  background: #163300;
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: #163300;
 }
 
 .sc-feedback-bar {
@@ -3454,7 +3454,7 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   border-radius: 999px;
   border: 1px solid #bae6fd;
   background: #f0f9ff;
-  color: #0369a1;
+  color: #14532d;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -3463,9 +3463,9 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
 
 .sc-feedback-btn:hover,
 .sc-feedback-btn.voted {
-  background: #0284c7;
+  background: #163300;
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: #163300;
 }
 
 /* Professional Dark Mode (keeps printable cards crisp paper-white for PDF/PNG exports) */
