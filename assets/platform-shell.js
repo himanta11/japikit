@@ -1090,7 +1090,15 @@
     });
   }
 
+  function syncToolRegistryCount() {
+    const count = TOOLS_CATALOG.length;
+    document.querySelectorAll("[data-tool-count]").forEach((el) => {
+      el.textContent = el.getAttribute("data-tool-count") === "plus" ? `${count}+` : String(count);
+    });
+  }
+
   function bootPlatformShell() {
+    syncToolRegistryCount();
     initUniversalLocalLinkResolver();
     initPlatformSections();
     initDropdownNavigation();
