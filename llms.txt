@@ -29,7 +29,8 @@
 
 ## Core Platform & Legal URLs
 - [JapiKit Homepage & Deal Card Builder](https://japikit.com/)
-- [All Tools Directory](https://japikit.com/tool.html)
+- [All Tools Directory](https://japikit.com/all-tools)
+- [Scope & Deal Card Builder](https://japikit.com/deal-builder)
 - [About JapiKit](https://japikit.com/about)
 - [Frequently Asked Questions](https://japikit.com/faq)
 - [Blog & Guides Hub](https://japikit.com/blog)

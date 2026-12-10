@@ -135,9 +135,9 @@
   const PLATFORM_I18N = {
     en: {
       navHome: "Home",
-      navBusiness: "Business Tools",
+      navBusiness: "Business & GST",
       navCalculators: "Calculators",
-      navPdfImage: "PDF & Image Tools",
+      navPdfImage: "PDF & Image",
       navText: "Text Tools",
       navQrUtility: "QR & Utility Tools",
       navEducation: "Education Tools",
@@ -145,7 +145,7 @@
       navFaq: "FAQ",
       heroTitle: "Your All-in-One Privacy-First Browser Toolkit",
       heroDesc: "Fast, client-side PDF, image, document, and calculator utilities with zero sign-ups, zero server uploads, and seamless support for 14 global languages.",
-      searchPlaceholder: "Search 49+ free tools (e.g., Invoice, GST, UPI QR, PDF, Word Counter)...",
+      searchPlaceholder: "Search 49+ free tools (PDF, Invoice, GST, QR)...",
       secPopularTitle: "Popular Tools",
       secPopularSub: "Most-used free browser tools for freelancers, small businesses, and daily tasks.",
       secBusinessTitle: "Business Tools",
@@ -161,7 +161,7 @@
       secWhyTitle: "Why Choose JapiKit?",
       secWhySub: "Built for speed, privacy, and everyday simplicity — zero accounts or bloated subscriptions.",
       why1Title: "100% Browser-Based Privacy",
-      why1Desc: "Your deals, receipts, and tool inputs stay right in your browser with zero mandatory cloud sign-in.",
+      why1Desc: "Your PDFs, invoices, images, and calculations stay 100% inside your browser with zero server uploads.",
       why2Title: "No Login Required",
       why2Desc: "Open any tool and get your output in seconds — no email verification walls or waiting.",
       why3Title: "Instant WhatsApp, QR & PDF",
@@ -627,8 +627,252 @@
   }
   window.applyPlatformI18n = applyPlatformI18n;
 
+  const FAVORITES_KEY = "japikit_favorites_v1";
+  const RECENTS_KEY = "japikit_recents_v1";
+  const RECENT_CATS_KEY = "japikit_recent_cats_v1";
+  const THEME_KEY = "japikit_theme_v1";
+
+  function readJsonArr(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeJsonArr(key, arr) {
+    try {
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 20)));
+    } catch {}
+  }
+
+  function isToolProOptional(tool) {
+    if (!tool) return false;
+    return ["business", "pdf-image"].includes(tool.catKey) ||
+      ["qr-code-generator", "upi-qr-generator", "wifi-qr-generator", "barcode-generator"].includes(tool.id);
+  }
+
+  function getFavorites() { return readJsonArr(FAVORITES_KEY); }
+  function getRecents() { return readJsonArr(RECENTS_KEY); }
+  function getRecentCategories() { return readJsonArr(RECENT_CATS_KEY); }
+
+  function recordToolVisit(toolId) {
+    if (!toolId) return;
+    const tool = TOOLS_CATALOG.find((t) => t.id === toolId);
+    const recents = [toolId, ...getRecents().filter((id) => id !== toolId)].slice(0, 8);
+    writeJsonArr(RECENTS_KEY, recents);
+    if (tool && tool.catKey) {
+      const cats = [tool.catKey, ...getRecentCategories().filter((c) => c !== tool.catKey)].slice(0, 4);
+      writeJsonArr(RECENT_CATS_KEY, cats);
+    }
+  }
+
+  function toggleFavorite(toolId) {
+    if (!toolId) return false;
+    const favs = getFavorites();
+    const exists = favs.includes(toolId);
+    const next = exists ? favs.filter((id) => id !== toolId) : [toolId, ...favs].slice(0, 12);
+    writeJsonArr(FAVORITES_KEY, next);
+    document.querySelectorAll(`.sc-fav-btn[data-fav-id="${toolId}"]`).forEach((btn) => {
+      const active = !exists;
+      btn.classList.toggle("is-fav", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.textContent = active ? "★" : "☆";
+    });
+    renderPersonalWorkspaceBar();
+    return !exists;
+  }
+
+  function applyTheme(theme) {
+    const t = theme === "dark" ? "dark" : "light";
+    if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem(THEME_KEY, t); } catch {}
+    const btn = document.getElementById("scThemeToggle");
+    if (btn) {
+      btn.textContent = t === "dark" ? "☀️" : "🌙";
+      btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      btn.setAttribute("title", t === "dark" ? "Light mode" : "Dark mode");
+    }
+  }
+
+  function initThemeToggle() {
+    let saved = "light";
+    try { saved = localStorage.getItem(THEME_KEY) || "light"; } catch {}
+    applyTheme(saved);
+    const navRight = document.querySelector(".ag-nav-right");
+    if (!navRight || document.getElementById("scThemeToggle")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "scThemeToggle";
+    btn.className = "sc-theme-toggle";
+    btn.textContent = saved === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", saved === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+    const langEl = document.getElementById("scHeaderLangDropdown") || document.getElementById("headerLangSelect");
+    if (langEl && langEl.parentNode === navRight) navRight.insertBefore(btn, langEl);
+    else navRight.prepend(btn);
+  }
+
+  function renderPersonalWorkspaceBar() {
+    const anchor = document.getElementById("explore-tools") || document.getElementById("popular-tools") || document.getElementById("toolDirectory");
+    if (!anchor) return;
+    let bar = document.getElementById("scPersonalWorkspaceBar");
+    const favIds = getFavorites();
+    const recentIds = getRecents().filter((id) => !favIds.includes(id));
+    if (!favIds.length && !recentIds.length) {
+      if (bar) bar.remove();
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement("section");
+      bar.id = "scPersonalWorkspaceBar";
+      bar.className = "sc-workspace-strip";
+      bar.setAttribute("aria-label", "Bookmarked and Recently Used Tools");
+      anchor.parentNode.insertBefore(bar, anchor);
+    }
+    bar.innerHTML = "";
+
+    const head = document.createElement("div");
+    head.className = "sc-workspace-strip-head";
+    const title = document.createElement("div");
+    title.className = "sc-workspace-strip-title";
+    title.textContent = favIds.length ? "★ Bookmarked & Recently Used Tools" : "🕒 Recently Used Tools";
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "sc-cookie-footer-btn";
+    clearBtn.style.fontSize = "12px";
+    clearBtn.style.color = "#475569";
+    clearBtn.textContent = "Clear History";
+    clearBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(RECENTS_KEY);
+        localStorage.removeItem(RECENT_CATS_KEY);
+      } catch {}
+      renderPersonalWorkspaceBar();
+    });
+    head.append(title, clearBtn);
+
+    const pills = document.createElement("div");
+    pills.className = "sc-workspace-pills";
+    const combined = [...favIds.map((id) => ({ id, fav: true })), ...recentIds.map((id) => ({ id, fav: false }))].slice(0, 8);
+    combined.forEach(({ id, fav }) => {
+      const t = TOOLS_CATALOG.find((x) => x.id === id);
+      if (!t) return;
+      const a = document.createElement("a");
+      a.className = "sc-workspace-pill";
+      a.href = t.href || "#builder";
+      a.textContent = `${fav ? "★ " : ""}${t.name}`;
+      a.addEventListener("click", (e) => activateToolLink(t, e));
+      pills.appendChild(a);
+    });
+    bar.append(head, pills);
+  }
+
+  function clearTempData() {
+    try {
+      const keepKeys = new Set([
+        "japikit_pro_tier_v1",
+        "japikit_pro_unlocked",
+        "japikit_pro_active",
+        "japikit_lang",
+        "japikit_cookie_consent_v1",
+        THEME_KEY
+      ]);
+      const toDelete = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && !keepKeys.has(k)) toDelete.push(k);
+      }
+      toDelete.forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    renderPersonalWorkspaceBar();
+    const toast = document.getElementById("toolToast");
+    if (toast) {
+      toast.textContent = "✓ Temporary drafts, recents, and bookmarks cleared.";
+      toast.classList.add("visible");
+    }
+  }
+
+  function injectClearTempAndFeedback() {
+    document.querySelectorAll(".sc-footer-bottom, .footer-bottom").forEach((bar) => {
+      if (bar.querySelector("[data-clear-temp-trigger]")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sc-cookie-footer-btn";
+      btn.setAttribute("data-clear-temp-trigger", "true");
+      btn.textContent = "Clear Temp Data";
+      btn.addEventListener("click", clearTempData);
+      bar.appendChild(btn);
+    });
+
+    if (window.SC_TOOL_ID) {
+      recordToolVisit(window.SC_TOOL_ID);
+      const heroBadges = document.querySelector(".tool-hero-badges");
+      if (heroBadges && !document.querySelector(`.sc-fav-btn[data-fav-id="${window.SC_TOOL_ID}"]`)) {
+        const isFav = getFavorites().includes(window.SC_TOOL_ID);
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = `sc-fav-btn${isFav ? " is-fav" : ""}`;
+        favBtn.setAttribute("data-fav-id", window.SC_TOOL_ID);
+        favBtn.setAttribute("aria-pressed", isFav ? "true" : "false");
+        favBtn.setAttribute("aria-label", "Bookmark this tool");
+        favBtn.textContent = isFav ? "★" : "☆";
+        favBtn.addEventListener("click", () => toggleFavorite(window.SC_TOOL_ID));
+        heroBadges.appendChild(favBtn);
+      }
+
+      const faqSec = document.getElementById("tool-faq");
+      if (faqSec && !document.getElementById("scToolFeedbackBar")) {
+        const fb = document.createElement("div");
+        fb.id = "scToolFeedbackBar";
+        fb.className = "sc-feedback-bar";
+        const msg = document.createElement("span");
+        msg.style.fontSize = "13px";
+        msg.style.fontWeight = "600";
+        msg.textContent = "Was this browser tool helpful?";
+        const acts = document.createElement("div");
+        acts.className = "sc-feedback-actions";
+        const yesBtn = document.createElement("button");
+        yesBtn.type = "button";
+        yesBtn.className = "sc-feedback-btn";
+        yesBtn.textContent = "👍 Yes, helpful";
+        yesBtn.addEventListener("click", () => {
+          yesBtn.classList.add("voted");
+          yesBtn.textContent = "✓ Thanks for your feedback!";
+          if (window.SC_SEO && typeof window.SC_SEO.trackEvent === "function") {
+            window.SC_SEO.trackEvent("tool_feedback_helpful", { tool_id: window.SC_TOOL_ID });
+          }
+        });
+        const reportLink = document.createElement("a");
+        reportLink.className = "sc-feedback-btn";
+        reportLink.href = "/contact";
+        reportLink.textContent = "💬 Report Issue / Suggest Feature";
+        acts.append(yesBtn, reportLink);
+        fb.append(msg, acts);
+        faqSec.parentNode.insertBefore(fb, faqSec);
+      }
+    }
+  }
+
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener("load", () => {
+        const prefix = document.documentElement.getAttribute("data-sc-root-prefix") || "./";
+        navigator.serviceWorker.register(`${prefix}sw.js`).catch(() => {});
+      });
+    }
+  }
+
   function activateToolLink(tool, e) {
     if (!tool) return;
+    recordToolVisit(tool.id);
     if (tool.builderMode && typeof window.switchMode === "function") {
       if (e) e.preventDefault();
       window.switchMode(tool.builderMode);
@@ -640,34 +884,152 @@
     }
   }
 
+  const SVG_SHAPES = {
+    doc: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>',
+    receipt: '<path d="M5 3v18l2.5-1.5L10 21l2.5-1.5L15 21l2.5-1.5L20 21V3l-2.5 1.5L15 3l-2.5 1.5L10 3 7.5 4.5Z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/>',
+    calc: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="9.5" y2="11"/><line x1="12" y1="11" x2="13.5" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="9.5" y2="15"/><line x1="12" y1="15" x2="13.5" y2="15"/><line x1="16" y1="15" x2="16" y2="18.5"/>',
+    pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 14h8"/><path d="M8 18h5"/>',
+    compress: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>',
+    merge: '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8.5" y="13" width="7" height="7" rx="1.5"/>',
+    split: '<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3"/><path d="m15 9 6-6"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 21h2"/><path d="M21 14v2"/>',
+    wifi: '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1"/>',
+    chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    text: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    edu: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    tag: '<path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r="1"/>'
+  };
+
+  function getToolSvg(tool) {
+    const id = (tool && tool.id) || "";
+    const cat = (tool && tool.catKey) || "";
+    let key = "doc";
+    if (id.includes("compress")) key = "compress";
+    else if (id.includes("merge")) key = "merge";
+    else if (id.includes("split")) key = "split";
+    else if (id.includes("wifi")) key = "wifi";
+    else if (id.includes("whatsapp")) key = "chat";
+    else if (id.includes("qr") || id.includes("barcode")) key = "qr";
+    else if (id.includes("password") || id.includes("hash")) key = "lock";
+    else if (id.includes("discount") || id.includes("margin") || id.includes("profit")) key = "chart";
+    else if (id.includes("receipt") || id.includes("challan") || id.includes("slip")) key = "receipt";
+    else if (id.includes("pdf")) key = "pdf";
+    else if (id.includes("image") || id.includes("photo") || id.includes("webp") || id.includes("jpg") || id.includes("png") || id.includes("resize") || id.includes("crop") || id.includes("passport") || id.includes("signature")) key = "image";
+    else if (cat === "calculators") key = "calc";
+    else if (cat === "text") key = "text";
+    else if (cat === "education") key = "edu";
+    else if (cat === "qr-utility") key = "tag";
+    const body = SVG_SHAPES[key] || SVG_SHAPES.doc;
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
+
+  function normalizeStaticIcons() {
+    document.querySelectorAll(".sc-dropdown-ico").forEach((el) => {
+      const link = el.closest("a");
+      const href = (link && link.getAttribute("href")) || "";
+      const txt = (link && link.textContent) || "";
+      let key = "doc";
+      if (/compress/i.test(href) || /compress/i.test(txt)) key = "compress";
+      else if (/merge/i.test(href) || /merge/i.test(txt)) key = "merge";
+      else if (/split/i.test(href) || /split/i.test(txt)) key = "split";
+      else if (/pdf/i.test(href) || /pdf/i.test(txt)) key = "pdf";
+      else if (/image|photo|webp|jpg|resize/i.test(href) || /image|photo/i.test(txt)) key = "image";
+      else if (/qr|barcode/i.test(href) || /qr|barcode/i.test(txt)) key = "qr";
+      else if (/calc|gst|emi|margin|interest/i.test(href) || /calculator|emi|gst/i.test(txt)) key = "calc";
+      else if (/text|word|case/i.test(href) || /word|text/i.test(txt)) key = "text";
+      else if (/cgpa|marks|edu/i.test(href) || /cgpa|education/i.test(txt)) key = "edu";
+      else if (/receipt/i.test(href) || /receipt/i.test(txt)) key = "receipt";
+      el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_SHAPES[key] || SVG_SHAPES.doc}</svg>`;
+    });
+  }
+
+  const POPULAR_8_IDS = [
+    "invoice-generator",
+    "pdf-compressor",
+    "pdf-merger",
+    "jpg-to-pdf-converter",
+    "gst-calculator",
+    "emi-calculator",
+    "upi-qr-generator",
+    "image-compressor"
+  ];
+
+  function initExploreTabs() {
+    const grid = document.getElementById("exploreToolsGrid");
+    const tabsWrap = document.getElementById("exploreToolTabs");
+    if (!grid || !tabsWrap) return;
+
+    function getFilteredList(tabKey) {
+      if (tabKey === "popular") {
+        return POPULAR_8_IDS.map((id) => TOOLS_CATALOG.find((t) => t.id === id)).filter(Boolean);
+      }
+      if (tabKey === "text-edu") {
+        return TOOLS_CATALOG.filter((t) => t.catKey === "text" || t.catKey === "education");
+      }
+      return TOOLS_CATALOG.filter((t) => t.catKey === tabKey);
+    }
+
+    function activateTab(tabKey) {
+      tabsWrap.querySelectorAll(".sc-explore-tab").forEach((btn) => {
+        const active = btn.dataset.tab === tabKey;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderToolCardsInto("exploreToolsGrid", getFilteredList(tabKey));
+    }
+
+    tabsWrap.querySelectorAll(".sc-explore-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateTab(btn.dataset.tab || "popular");
+      });
+    });
+
+    activateTab("popular");
+  }
+
   function renderToolCardsInto(containerId, list) {
     const el = document.getElementById(containerId);
     if (!el) return;
     el.innerHTML = "";
+    const favs = getFavorites();
     list.forEach((tool) => {
       const a = document.createElement("a");
       a.className = "tool-card";
       a.href = tool.href || "#builder";
       a.dataset.toolId = tool.id;
       a.dataset.toolCat = tool.catKey;
-      const isLive = Boolean(tool.isLive || tool.builderMode);
+      const isProOpt = isToolProOptional(tool);
+      const isFav = favs.includes(tool.id);
       a.innerHTML = `
         <div>
           <div class="tool-card-top">
-            <span class="tool-card-ico" aria-hidden="true">${tool.icon}</span>
-            <span class="tool-card-badge ${isLive ? "live" : ""}">${isLive ? "Live Tool" : tool.category.split(" ")[0]}</span>
+            <span class="tool-card-ico" aria-hidden="true">${getToolSvg(tool)}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="sc-tier-tag ${isProOpt ? "pro-opt" : ""}">${isProOpt ? "Free + Pro" : "100% Free"}</span>
+              <button type="button" class="sc-fav-btn${isFav ? " is-fav" : ""}" data-fav-id="${tool.id}" aria-pressed="${isFav ? "true" : "false"}" aria-label="Bookmark ${tool.name}">${isFav ? "★" : "☆"}</button>
+            </div>
           </div>
           <h3 style="margin-top:12px;">${tool.name}</h3>
           <p>${tool.desc}</p>
         </div>
         <span class="tool-card-cta">${tool.isLive ? "Open Tool →" : (tool.builderMode ? "Open Builder →" : "Explore Tool →")}</span>
       `;
+      const favBtn = a.querySelector(".sc-fav-btn");
+      favBtn?.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        toggleFavorite(tool.id);
+      });
       a.addEventListener("click", (e) => activateToolLink(tool, e));
       el.appendChild(a);
     });
   }
 
   function initPlatformSections() {
+    initExploreTabs();
     renderToolCardsInto("popularToolsGrid", TOOLS_CATALOG.filter((t) => t.popular));
     renderToolCardsInto("businessToolsGrid", TOOLS_CATALOG.filter((t) => t.catKey === "business"));
     renderToolCardsInto("calculatorToolsGrid", TOOLS_CATALOG.filter((t) => t.catKey === "calculators"));
@@ -980,7 +1342,7 @@
         a.dataset.idx = String(idx);
         a.innerHTML = `
           <div class="hero-search-result-left">
-            <span class="hero-search-result-ico" aria-hidden="true">${tool.icon}</span>
+            <span class="hero-search-result-ico" aria-hidden="true">${getToolSvg(tool)}</span>
             <div style="min-width:0;">
               <div class="hero-search-result-name">${tool.name}</div>
               <div class="hero-search-result-desc">${tool.desc}</div>
@@ -1099,10 +1461,16 @@
 
   function bootPlatformShell() {
     syncToolRegistryCount();
+    initThemeToggle();
+    normalizeStaticIcons();
     initUniversalLocalLinkResolver();
     initPlatformSections();
+    renderPersonalWorkspaceBar();
+    injectClearTempAndFeedback();
     initDropdownNavigation();
     initLiveSearch();
+    registerServiceWorker();
+    window.SC_UX = { toggleFavorite, getFavorites, getRecents, getRecentCategories, applyTheme, clearTempData };
     const saved = getSavedJapiKitLang();
     const sel = document.getElementById("headerLangSelect");
     if (sel && sel.value !== saved) {

@@ -94,7 +94,7 @@ function escHtml(s) {
 function loadPlatformDictionaries() {
   const noop = () => {};
   const fakeDoc = {
-    documentElement: { lang: "en", dir: "ltr", getAttribute: () => "" },
+    documentElement: { lang: "en", dir: "ltr", getAttribute: () => "", setAttribute: noop, removeAttribute: noop },
     body: { dataset: {}, classList: { toggle: noop, add: noop, remove: noop }, insertBefore: noop, firstChild: null },
     head: { appendChild: noop },
     readyState: "loading",

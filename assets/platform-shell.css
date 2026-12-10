@@ -3301,6 +3301,365 @@ body.sc-drospecta-home.agency-unlocked .ag-nav:not(.scrolled) #proUnlockBtn {
   opacity: 1;
 }
 
+/* SaaS UX: Theme Toggle, Bookmarks, Free/Pro Pills, Favorites/Recents Bar, Feedback & Dark Mode */
+.sc-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 100px;
+  border: 1px solid rgba(14, 15, 12, 0.16);
+  background: #ffffff;
+  color: #0e0f0c;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.sc-theme-toggle:hover {
+  background: #eef6e6;
+  border-color: #163300;
+  transform: translateY(-1px);
+}
+
+.sc-hero-dark-nav .ag-nav:not(.scrolled) .sc-theme-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.sc-hero-dark-nav .ag-nav:not(.scrolled) .sc-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sc-tier-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.sc-tier-tag.pro-opt {
+  background: #eef6e6;
+  color: #163300;
+  border-color: rgba(22, 51, 0, 0.2);
+}
+
+.sc-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  flex-shrink: 0;
+}
+
+.sc-fav-btn:hover,
+.sc-fav-btn.is-fav {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #a16207;
+}
+
+.sc-workspace-strip {
+  max-width: 1240px;
+  margin: 18px auto 6px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.06);
+}
+
+.sc-workspace-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sc-workspace-strip-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.sc-workspace-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sc-workspace-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sc-workspace-pill:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.sc-feedback-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 6px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.sc-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sc-feedback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #bae6fd;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sc-feedback-btn:hover,
+.sc-feedback-btn.voted {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+/* Professional Dark Mode (keeps printable cards crisp paper-white for PDF/PNG exports) */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #0b1220 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .ag-nav.scrolled,
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-nav {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .sc-nav-link,
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .sc-nav-trigger,
+html[data-theme="dark"] .ag-nav.scrolled .sc-nav-link,
+html[data-theme="dark"] .ag-nav.scrolled .sc-nav-trigger,
+html[data-theme="dark"] .ag-nav.scrolled .ag-brand,
+html[data-theme="dark"] body:not(.sc-hero-dark-nav) .ag-brand {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .sc-dropdown-panel,
+html[data-theme="dark"] .sc-lang-dropdown-panel,
+html[data-theme="dark"] .tool-card,
+html[data-theme="dark"] .tool-editor-card,
+html[data-theme="dark"] .tool-step-card,
+html[data-theme="dark"] .tool-faq-item,
+html[data-theme="dark"] .sc-ai-seo-block,
+html[data-theme="dark"] .sc-ai-example-card,
+html[data-theme="dark"] .article-body-card,
+html[data-theme="dark"] .article-sidebar-card,
+html[data-theme="dark"] .sc-workspace-strip,
+html[data-theme="dark"] .sc-feedback-bar,
+html[data-theme="dark"] .sc-review-slide,
+html[data-theme="dark"] .sample-card,
+html[data-theme="dark"] .ag-faq-item,
+html[data-theme="dark"] .quick-guide-chip,
+html[data-theme="dark"] .sc-cookie-banner {
+  background: #111b2e !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .tool-card h3,
+html[data-theme="dark"] .tool-hero-header h1,
+html[data-theme="dark"] .ag-section-head h2,
+html[data-theme="dark"] .sc-ai-seo-head h2,
+html[data-theme="dark"] .tool-info-section h2,
+html[data-theme="dark"] .article-body-card h2,
+html[data-theme="dark"] .sc-workspace-strip-title,
+html[data-theme="dark"] .sc-cookie-title,
+html[data-theme="dark"] .sc-dropdown-link {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .tool-card p,
+html[data-theme="dark"] .tool-hero-header p,
+html[data-theme="dark"] .ag-section-head p,
+html[data-theme="dark"] .sc-ai-def,
+html[data-theme="dark"] .sc-cookie-desc,
+html[data-theme="dark"] .article-body-card p,
+html[data-theme="dark"] .article-body-card li {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .t-field input,
+html[data-theme="dark"] .t-field select,
+html[data-theme="dark"] .t-field textarea {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .sc-theme-toggle,
+html[data-theme="dark"] .sc-lang-trigger {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #printableCard,
+html[data-theme="dark"] #toolPreviewCard {
+  color: #0f172a;
+}
+
+/* Monochrome Inline SVG Icon Alignment & Unified Explore Tabs */
+.tool-card-ico svg,
+.hero-search-result-ico svg,
+.sc-dropdown-ico svg,
+.why-card-ico svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  flex-shrink: 0;
+}
+
+.why-card-ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sc-explore-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.sc-explore-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 15, 12, 0.14);
+  background: #ffffff;
+  color: #163300;
+  font-size: 13.2px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sc-explore-tab:hover {
+  background: #eef6e6;
+  border-color: #163300;
+}
+
+.sc-explore-tab.active {
+  background: #163300;
+  border-color: #163300;
+  color: #9fe870;
+}
+
+.sc-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .sc-explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sc-explore-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.sc-explore-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  background: #163300;
+  color: #9fe870 !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sc-explore-all-btn:hover {
+  background: #214a00;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .sc-explore-tab {
+  background: #111b2e;
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .sc-explore-tab.active {
+  background: #9fe870;
+  border-color: #9fe870;
+  color: #163300;
+}
+
 @media (max-width: 640px) {
   .sc-cookie-banner {
     left: 10px;
