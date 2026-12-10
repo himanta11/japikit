@@ -356,13 +356,14 @@
   // TOOL 2: EXAM PHOTO & SIGNATURE RESIZER (20KB–50KB PRESETS)
   // ========================================================================
   function initExamResizer() {
-    const PRESETS = {
+    const PRESETS = Object.assign({
       passport: { label: "Passport Photo (35×45mm • Under 50KB)", width: 413, height: 531, targetKb: 48, minKb: 15, dpi: 300 },
       exam: { label: "Exam Photo (200×230px • Under 20KB)", width: 200, height: 230, targetKb: 19, minKb: 10, dpi: 200 },
       signature: { label: "Signature Scan (140×60px • 10KB–20KB)", width: 140, height: 60, targetKb: 16, minKb: 10, dpi: 200 },
       thumb: { label: "Left Thumb Impression (240×240px • Under 30KB)", width: 240, height: 240, targetKb: 28, minKb: 10, dpi: 200 },
       custom: { label: "Custom Size & Target KB", width: 300, height: 300, targetKb: 40, minKb: 5, dpi: 300 }
-    };
+    }, window.SC_CUSTOM_EXAM_PRESETS || {});
+    const defaultPreset = window.SC_DEFAULT_EXAM_PRESET || "passport";
 
     const fileInput = document.getElementById("scFileInput");
     const dropzone = document.getElementById("scDropzone");
@@ -574,12 +575,12 @@
         outputBlob = null;
         if (fileInput) fileInput.value = "";
         if (queueList) queueList.innerHTML = "";
-        applyPreset("passport");
+        applyPreset(defaultPreset);
         renderEmptyStage(card);
       });
     }
 
-    applyPreset("passport");
+    applyPreset(defaultPreset);
     renderEmptyStage(card);
   }
 
