@@ -390,7 +390,37 @@
     return new File([blob], `${label.toLowerCase().replace(/\s+/g, "-")}.${ext}`, { type: mime });
   }
 
+  async function ensurePdfLib() {
+    if (window.PDFLib && window.PDFLib.PDFDocument) return window.PDFLib;
+    const cdns = [
+      "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+    ];
+    for (const src of cdns) {
+      try {
+        await new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) {
+            if (window.PDFLib && window.PDFLib.PDFDocument) return resolve();
+            existing.addEventListener("load", resolve);
+            existing.addEventListener("error", reject);
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+        if (window.PDFLib && window.PDFLib.PDFDocument) return window.PDFLib;
+      } catch {}
+    }
+    return null;
+  }
+
   async function createSamplePdfFile(name, pageTexts) {
+    await ensurePdfLib();
     if (window.PDFLib && window.PDFLib.PDFDocument) {
       const pdfDoc = await window.PDFLib.PDFDocument.create();
       pdfDoc.setTitle("JapiKit Sample Document " + " ".repeat(120));
@@ -491,6 +521,7 @@
       if (IS_PDF_INPUT) {
         const ab = await readFileAsArrayBuffer(file);
         let pageCount = 1;
+        await ensurePdfLib();
         if (window.PDFLib && window.PDFLib.PDFDocument) {
           try {
             const doc = await window.PDFLib.PDFDocument.load(ab, { ignoreEncryption: true });
@@ -767,6 +798,10 @@
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
       return;
+    }
+
+    if (["jpg-to-pdf-converter", "pdf-merger", "pdf-compressor", "pdf-splitter"].includes(TOOL_ID)) {
+      await ensurePdfLib();
     }
 
     if (dlBtn) dlBtn.disabled = false;

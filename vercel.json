@@ -29,5 +29,9 @@
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
       ]
     }
+  ],
+  "redirects": [
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/privacy-policy/", "destination": "/privacy", "permanent": true }
   ]
 }

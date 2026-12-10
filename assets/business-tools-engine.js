@@ -2199,10 +2199,31 @@
   }
 
   // ==================== EXPORT: PNG, PDF, COPY, RESET ====================
+  async function ensureHtml2Canvas() {
+    if (typeof window.html2canvas === "function") return window.html2canvas;
+    const src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+    await new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        existing.addEventListener("load", resolve);
+        existing.addEventListener("error", reject);
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    }).catch(() => {});
+    return window.html2canvas;
+  }
+
   async function downloadPng() {
     const card = document.getElementById("toolPreviewCard");
     if (!card) return;
     const filename = `JapiKit-${TOOL_ID}-${(valOf("docNo", "doc") || "doc").replace(/[^a-zA-Z0-9_-]/g, "")}.png`;
+    try { await ensureHtml2Canvas(); } catch {}
     if (typeof window.html2canvas === "function") {
       try {
         const canvas = await window.html2canvas(card, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });

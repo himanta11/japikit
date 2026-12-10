@@ -43,7 +43,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210c" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210d" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","name":"JapiKit Guides & Free Tool Playbooks","url":"https://japikit.com/blog","description":"Practical, jargon-free guides on GST invoices, EMI prepayment math, UPI & WiFi QR codes, private browser PDF/image tools, and income tax planning."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://japikit.com/blog"}]}]}</script>
 </head>
@@ -251,18 +251,156 @@
       </div>
     </header>
 
-    <div class="blog-filter-bar" role="group" aria-label="Filter Blog Articles">
-      <button type="button" class="blog-filter-btn active" data-blog-cat="all" data-i18n="blogFilterAll">All Guides</button>
-      <button type="button" class="blog-filter-btn" data-blog-cat="business" data-i18n="navBusiness">Business Tools</button>
-      <button type="button" class="blog-filter-btn" data-blog-cat="finance" data-i18n="navCalculators">Calculators</button>
-      <button type="button" class="blog-filter-btn" data-blog-cat="pdf" data-i18n="navPdfImage">PDF &amp; Image Tools</button>
-      <button type="button" class="blog-filter-btn" data-blog-cat="qr" data-i18n="navQrUtility">QR &amp; Utility Tools</button>
-      <button type="button" class="blog-filter-btn" data-blog-cat="education" data-i18n="navEducation">Education Tools</button>
+            <div class="blog-filter-bar" role="group" aria-label="Filter Blog Articles" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="blog-filter-btn active" data-blog-cat="all" data-i18n="blogFilterAll">All Guides</button>
+        <button type="button" class="blog-filter-btn" data-blog-cat="exams-pdf">Exams &amp; PDF</button>
+        <button type="button" class="blog-filter-btn" data-blog-cat="business-gst">Business &amp; GST</button>
+        <button type="button" class="blog-filter-btn" data-blog-cat="tax-finance">Tax &amp; Finance</button>
+      </div>
+      <div class="t-field" style="margin:0;min-width:240px;flex:0 1 320px;">
+        <input type="search" id="blogSearchInput" placeholder="Search guides (e.g., SSC, GST, SIP, PDF)..." aria-label="Search blog guides" />
+      </div>
     </div>
 
     <section class="blog-grid" id="blogCardsGrid" aria-label="Blog Articles">
+
+        <article class="blog-card" data-cat="exams-pdf">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Exams & PDF</span>
+              <span>6 min read</span>
+            </div>
+            <h2><a href="/blog/ssc-upsc-exam-photo-signature-size-guide/">SSC, UPSC & Banking Exam Photo and Signature Size Guide (20KB–50KB)</a></h2>
+            <p>Exact pixel dimensions, DPI, and 10KB–50KB file size rules for SSC CGL, UPSC CSE, IBPS, RRB, and State PSC photo, signature, and thumb uploads.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/ssc-upsc-exam-photo-signature-size-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/exam-photo-signature-resizer/" class="blog-tool-pill">🪪 Exam Photo & Signature Resizer</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="exams-pdf">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Exams & PDF</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/compress-pdf-under-100kb-offline-guide/">How to Compress a PDF Under 100KB Without Uploading Private Files</a></h2>
+            <p>Learn how to shrink marksheets, Aadhaar/PAN scans, and KYC PDFs under 100KB or 200KB offline inside your browser without uploading sensitive files.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/compress-pdf-under-100kb-offline-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/compress-pdf-under-100kb/" class="blog-tool-pill">🗜️ Compress PDF Under 100KB</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="exams-pdf">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Exams & PDF</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/cgpa-to-percentage-conversion-guide/">CGPA to Percentage Conversion Guide (CBSE, VTU, Anna University & 10-Point Scale)</a></h2>
+            <p>Convert 10-point CGPA and 4.0 GPA to exact percentage marks for CBSE, AICTE, VTU, Anna University, and Mumbai University applications.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/cgpa-to-percentage-conversion-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/cgpa-calculator/" class="blog-tool-pill">🎓 CGPA Calculator</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="business-gst">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Business & GST</span>
+              <span>6 min read</span>
+            </div>
+            <h2><a href="/blog/indian-gst-invoice-format-upi-qr-guide/">Indian GST Invoice Format Guide (HSN/SAC, CGST/SGST vs IGST & UPI Auto-QR)</a></h2>
+            <p>Learn mandatory GST tax invoice fields in India: GSTIN, sequential numbering, HSN/SAC codes, CGST+SGST vs IGST rules, and embedded UPI payment QR codes.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/indian-gst-invoice-format-upi-qr-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/invoice-generator/" class="blog-tool-pill">🧾 GST Invoice Generator</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="business-gst">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Business & GST</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/how-to-verify-gstin-number-state-codes/">How to Verify Any 15-Digit Indian GSTIN & Decode All 38 State Codes</a></h2>
+            <p>Decode the 15 characters of an Indian GSTIN: 2-digit State/UT code, 10-char PAN, entity type, and 15th checksum digit—plus common GSTIN state codes.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/how-to-verify-gstin-number-state-codes/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/gstin-validator/" class="blog-tool-pill">🏛️ GSTIN Validator</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="business-gst">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Business & GST</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/offer-letter-experience-certificate-format/">Job Offer Letter & Experience Certificate Format Guide for Startups & Agencies</a></h2>
+            <p>Essential clauses for Indian job offer letters, relieving letters, and experience certificates—plus how to export clean A4 letterheads locally in your browser.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/offer-letter-experience-certificate-format/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/letterhead-offer-letter-maker/" class="blog-tool-pill">📄 Letterhead & Offer Maker</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="tax-finance">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Tax & Finance</span>
+              <span>6 min read</span>
+            </div>
+            <h2><a href="/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief/">FY 2026–27 New Tax Regime Slabs, ₹75,000 Standard Deduction & Marginal Relief Explained</a></h2>
+            <p>Complete breakdown of FY 2026-27 Indian Income Tax slabs: ₹0-4L 0% up to >₹24L 30%, ₹75,000 standard deduction, ₹12L rebate, and marginal relief math.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/income-tax-calculator/" class="blog-tool-pill">🏛️ Income Tax Calculator</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="tax-finance">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Tax & Finance</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/step-up-sip-vs-regular-sip-calculator-guide/">Step-Up SIP vs. Regular SIP: How a 10% Annual Top-Up Multiplies Mutual Fund Wealth</a></h2>
+            <p>Compare Regular Monthly SIP vs 10% Annual Step-Up SIP and Lumpsum investing in India with clear ₹ examples and year-by-year compounding math.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/step-up-sip-vs-regular-sip-calculator-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/sip-calculator/" class="blog-tool-pill">📈 SIP & Mutual Fund Calculator</a>
+          </div>
+        </article>
+
+        <article class="blog-card" data-cat="exams-pdf">
+          <div>
+            <div class="blog-card-meta">
+              <span class="blog-cat-pill">Exams & PDF</span>
+              <span>5 min read</span>
+            </div>
+            <h2><a href="/blog/offline-pdf-privacy-guide-no-upload-tools/">Why Zero-Upload Client-Side PDF Tools Protect Your Financial & Identity Documents</a></h2>
+            <p>Learn how modern browser engines (pdf-lib & pdf.js) merge, split, rotate, and number confidential bank and legal PDFs 100% offline with zero server uploads.</p>
+          </div>
+          <div class="blog-card-actions">
+            <a href="/blog/offline-pdf-privacy-guide-no-upload-tools/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/pdf-merger/" class="blog-tool-pill">📎 PDF Merger</a>
+          </div>
+        </article>
       
-        <article class="blog-card" data-cat="business">
+        <article class="blog-card" data-cat="business-gst">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">Business & Invoices</span>
@@ -277,7 +415,7 @@
           </div>
         </article>
       
-        <article class="blog-card" data-cat="finance">
+        <article class="blog-card" data-cat="tax-finance">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">GST & Finance</span>
@@ -292,7 +430,7 @@
           </div>
         </article>
       
-        <article class="blog-card" data-cat="finance">
+        <article class="blog-card" data-cat="tax-finance">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">GST & Finance</span>
@@ -307,7 +445,7 @@
           </div>
         </article>
       
-        <article class="blog-card" data-cat="qr">
+        <article class="blog-card" data-cat="business-gst">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">QR & Productivity</span>
@@ -322,7 +460,7 @@
           </div>
         </article>
       
-        <article class="blog-card" data-cat="pdf">
+        <article class="blog-card" data-cat="exams-pdf">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">PDF & Images</span>
@@ -337,7 +475,7 @@
           </div>
         </article>
       
-        <article class="blog-card" data-cat="finance">
+        <article class="blog-card" data-cat="tax-finance">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">GST & Finance</span>
@@ -352,7 +490,7 @@
           </div>
         </article>
 
-        <article class="blog-card" data-cat="business">
+        <article class="blog-card" data-cat="business-gst">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">Business &amp; GST Guide</span>
@@ -367,7 +505,7 @@
           </div>
         </article>
 
-        <article class="blog-card" data-cat="qr">
+        <article class="blog-card" data-cat="business-gst">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">QR &amp; Payments Guide</span>
@@ -382,7 +520,7 @@
           </div>
         </article>
 
-        <article class="blog-card" data-cat="pdf">
+        <article class="blog-card" data-cat="exams-pdf">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">PDF &amp; Image Privacy</span>
@@ -397,7 +535,7 @@
           </div>
         </article>
 
-        <article class="blog-card" data-cat="finance">
+        <article class="blog-card" data-cat="tax-finance">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">Calculators &amp; Finance</span>
@@ -412,7 +550,7 @@
           </div>
         </article>
 
-        <article class="blog-card" data-cat="education">
+        <article class="blog-card" data-cat="exams-pdf">
           <div>
             <div class="blog-card-meta">
               <span class="blog-cat-pill">Education &amp; Grades</span>
@@ -465,7 +603,8 @@
           <div class="sc-footer-col-title" data-i18n="footerColPlatform">Platform</div>
           <ul class="sc-footer-col-links">
             <li><a href="/" data-i18n="navHome">Home</a></li>
-            <li><a href="/#popular-tools" data-i18n="secPopularTitle">Popular Tools</a></li>
+            <li><a href="/#explore-tools">Explore Tools</a></li>
+            <li><a href="/all-tools/">All 56+ Tools</a></li>
             <li><a href="/#featured-tools" data-i18n="secFeaturedTitle">Featured Tools</a></li>
             <li><a href="/blog" data-i18n="navBlog">Blog</a></li>
             <li><a href="/faq" data-i18n="navFaq">FAQ</a></li>
@@ -537,7 +676,7 @@
     </div>
   </div>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210c"></script>
+  <script src="../assets/platform-shell.js?v=20261210d"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -577,16 +716,27 @@
     })();
   </script>
 
-  <script>
-    document.querySelectorAll(".blog-filter-btn").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var cat = btn.dataset.blogCat;
-        document.querySelectorAll(".blog-filter-btn").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    <script>
+    (function(){
+      var activeCat = "all";
+      var searchEl = document.getElementById("blogSearchInput");
+      function filterBlog(){
+        var q = (searchEl && searchEl.value || "").trim().toLowerCase();
         document.querySelectorAll("#blogCardsGrid .blog-card").forEach(function(c){
-          c.style.display = (cat === "all" || c.dataset.cat === cat) ? "" : "none";
+          var catOk = activeCat === "all" || c.dataset.cat === activeCat;
+          var txtOk = !q || (c.textContent || "").toLowerCase().indexOf(q) !== -1;
+          c.style.display = (catOk && txtOk) ? "" : "none";
+        });
+      }
+      document.querySelectorAll(".blog-filter-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          activeCat = btn.dataset.blogCat || "all";
+          document.querySelectorAll(".blog-filter-btn").forEach(function(b){ b.classList.toggle("active", b === btn); });
+          filterBlog();
         });
       });
-    });
+      if (searchEl) searchEl.addEventListener("input", filterBlog);
+    })();
   </script>
 </body>
 </html>

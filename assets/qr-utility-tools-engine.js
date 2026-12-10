@@ -1322,9 +1322,18 @@
     const savedLang = typeof window.getSavedJapiKitLang === "function" ? window.getSavedJapiKitLang() : "en";
     applyLang(savedLang || "en");
 
-    // If qrcode script finishes loading asynchronously, re-render QR crisply!
+    // Lazy-load qrcode-generator after initial paint if not already loaded
     if (["qr-code-generator", "upi-qr-generator", "wifi-qr-generator"].includes(TOOL_ID) && typeof window.qrcode !== "function") {
-      window.addEventListener("load", () => { if (typeof window.qrcode === "function") renderTool(); });
+      const loadQr = () => {
+        if (typeof window.qrcode === "function") { renderTool(); return; }
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+        s.async = true;
+        s.onload = () => { if (typeof window.qrcode === "function") renderTool(); };
+        document.head.appendChild(s);
+      };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(loadQr, { timeout: 1200 });
+      else setTimeout(loadQr, 80);
     }
   }
 
