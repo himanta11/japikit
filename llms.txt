@@ -1,14 +1,14 @@
 # JapiKit
 
-> JapiKit (https://japikit.com) is a standalone, 100% client-side browser utility platform for GST Invoices & Business Documents, PDF & Image Tools, QR & Barcode Generators, Financial & Education Calculators, and Text Utilities. Every tool runs locally in the browser with zero server file uploads, zero sign-ups, and full support for 14 languages.
+> JapiKit (https://japikit.com) is a 100% client-side, privacy-first browser utility platform offering 56+ free tools across PDF & Image Processing, Exam Photo & Signature Resizing, GST Invoices & Business Documents, QR & Barcode Generators, and Tax/Financial & Education Calculators. Every tool executes locally in the user's browser with zero server uploads, zero sign-ups, and support for 14 languages.
 
 ## Core Architecture & Privacy
-- **100% Client-Side Processing**: All PDF merging/splitting/compression, image compression/resizing, passport photo sheets, GST/EMI/income-tax calculations, invoices, and QR/barcode renders execute strictly inside the user's browser. Files and form inputs are never uploaded to remote servers.
-- **Zero Sign-Up Walls**: Open any tool and export immediately with no account required.
+- **100% Client-Side Processing**: PDF merging/splitting/compressing/organizing, PDF-to-JPG, image compression/resizing, exam photo KB presets, GST/EMI/SIP/FY 2026–27 income-tax calculations, invoices, and QR/barcode renders run strictly inside browser memory. Files and inputs are never uploaded to remote servers.
+- **Zero Sign-Up Walls**: Open any tool URL and export immediately without creating an account.
 - **Pricing Tiers**:
-  - **Free Tier ($0 Forever)**: All 10 Financial Calculators, 8 Text Tools, 4 Education Tools, 3 Random/Code Generators (`Password`, `Random Number`, `UUID`), plus standard previews and exports across Business, PDF/Image, and QR tools.
-  - **JapiKit Solo Pro ($7 USD / ₹499 INR One-Time)**: Lifetime browser unlock (no recurring subscriptions) adding 1 brand profile, watermark removal, custom logo & signature/stamp, custom QR colors & center-logo overlays (up to 2048px print/standee cards), A4/4×6 passport photo sheets, 25-file batch queues, target-KB presets, and an ad-free workspace.
-  - **JapiKit Agency / Team Pack ($19 USD / ₹1,299 INR One-Time; $12 / ₹800 upgrade from Solo Pro)**: Everything in Solo Pro plus Multi-Brand Switcher (up to 15 client profiles), Saved Client & Vendor Directory (up to 200 contacts with 1-click auto-fill), custom document numbering & payment terms presets, 1-click `.json` workspace backup/transfer, and a 50-file batch queue.
+  - **Free Forever ($0)**: All 11 Financial Calculators, 8 Text Tools, 5 Education Tools, 3 Random/Code Generators (`Password`, `Random Number`, `UUID`), plus standard previews and exports across Business, PDF/Image, and QR tools.
+  - **JapiKit Solo Pro ($7 USD / ₹499 INR One-Time)**: Lifetime browser unlock (no recurring subscriptions) adding 1 brand profile, watermark removal, custom logo & signature/stamp, high-res QR/print sheets, 25-file batch queues, and an ad-free workspace.
+  - **JapiKit Agency / Team Pack ($19 USD / ₹1,299 INR One-Time)**: Everything in Solo Pro plus Multi-Brand Switcher (up to 15 client profiles), Saved Client & Vendor Directory (up to 200 contacts), custom numbering & terms, `.json` workspace backup/transfer, and a 50-file batch queue.
 - **Contact & Support**: `japikitconverter@gmail.com` ([Contact Page](https://japikit.com/contact))
 
 ## 14 Supported Languages (Live Crawlable Routes)
@@ -28,8 +28,8 @@
 - **Tamil (`ta`)**: https://japikit.com/ta/
 
 ## Core Platform & Legal URLs
-- [JapiKit Homepage & Deal Card Builder](https://japikit.com/)
-- [All Tools Directory](https://japikit.com/all-tools)
+- [JapiKit Homepage](https://japikit.com/)
+- [All 56+ Tools Directory](https://japikit.com/all-tools)
 - [Scope & Deal Card Builder](https://japikit.com/deal-builder)
 - [About JapiKit](https://japikit.com/about)
 - [Frequently Asked Questions](https://japikit.com/faq)
@@ -40,48 +40,59 @@
 - [Contact Support](https://japikit.com/contact)
 - [XML Sitemap](https://japikit.com/sitemap.xml)
 
-## Core Tools
-- **Invoice & Business Documents**: [Invoice Generator](https://japikit.com/invoice-generator), [Proforma Invoice Generator](https://japikit.com/proforma-invoice-generator), [Quotation Generator](https://japikit.com/quotation-generator), [Payment Receipt Generator](https://japikit.com/payment-receipt-generator), [Estimate Generator](https://japikit.com/estimate-generator), [Purchase Order Generator](https://japikit.com/purchase-order-generator), [Delivery Challan Generator](https://japikit.com/delivery-challan-generator), [Salary Slip Generator](https://japikit.com/salary-slip-generator), [Freelance Contract Generator](https://japikit.com/freelance-contract-generator), [Rent Receipt Generator](https://japikit.com/rent-receipt-generator)
-- **PDF & Image Tools**: [PDF Compressor](https://japikit.com/pdf-compressor), [PDF Merger](https://japikit.com/pdf-merger), [PDF Splitter](https://japikit.com/pdf-splitter), [JPG to PDF Converter](https://japikit.com/jpg-to-pdf-converter), [Image Compressor](https://japikit.com/image-compressor), [Image Resizer](https://japikit.com/image-resizer), [Passport Photo Maker](https://japikit.com/passport-photo-maker), [PNG to JPG Converter](https://japikit.com/png-to-jpg-converter), [Image to JPG Converter](https://japikit.com/image-to-jpg-converter)
-- **QR, Barcode & Security Generators**: [QR Code Generator](https://japikit.com/qr-code-generator), [UPI QR Generator](https://japikit.com/upi-qr-generator), [WiFi QR Generator](https://japikit.com/wifi-qr-generator), [Barcode Generator](https://japikit.com/barcode-generator), [Password Generator](https://japikit.com/password-generator), [Random Number Generator](https://japikit.com/random-number-generator), [UUID Generator](https://japikit.com/uuid-generator)
-- **Financial & Education Calculators (100% Free)**: [GST Calculator](https://japikit.com/gst-calculator), [EMI Calculator](https://japikit.com/emi-calculator), [Loan Calculator](https://japikit.com/loan-calculator), [Income Tax Calculator](https://japikit.com/income-tax-calculator), [Profit Margin Calculator](https://japikit.com/profit-margin-calculator), [Percentage Calculator](https://japikit.com/percentage-calculator), [Discount Calculator](https://japikit.com/discount-calculator), [Salary Calculator](https://japikit.com/salary-calculator), [Compound Interest Calculator](https://japikit.com/compound-interest-calculator), [Age Calculator](https://japikit.com/age-calculator), [CGPA Calculator](https://japikit.com/cgpa-calculator), [GPA Calculator](https://japikit.com/gpa-calculator), [Marks Calculator](https://japikit.com/marks-calculator), [Study Time Calculator](https://japikit.com/study-time-calculator)
-- **Text Tools (100% Free)**: [Word Counter](https://japikit.com/word-counter), [Character Counter](https://japikit.com/character-counter), [Case Converter](https://japikit.com/case-converter), [Text Repeater](https://japikit.com/text-repeater), [Duplicate Line Remover](https://japikit.com/duplicate-line-remover), [Fancy Text Generator](https://japikit.com/fancy-text-generator), [Lorem Ipsum Generator](https://japikit.com/lorem-ipsum-generator), [Text Sorter](https://japikit.com/text-sorter)
+## PDF & Image Tools (Zero Server Uploads)
+- [PDF Compressor](https://japikit.com/pdf-compressor) | [Compress PDF Under 100KB](https://japikit.com/compress-pdf-under-100kb) | [Compress PDF Under 200KB](https://japikit.com/compress-pdf-under-200kb)
+- [PDF Merger](https://japikit.com/pdf-merger) | [Merge PDF Without Upload](https://japikit.com/merge-pdf-without-upload)
+- [PDF Splitter](https://japikit.com/pdf-splitter) | [Split PDF Pages Offline](https://japikit.com/split-pdf-pages-offline)
+- [PDF Page Organizer (Rotate, Delete & Page Numbers)](https://japikit.com/pdf-page-organizer)
+- [PDF to JPG / PNG Converter](https://japikit.com/pdf-to-jpg-converter)
+- [JPG to PDF Converter](https://japikit.com/jpg-to-pdf-converter) | [JPG to PDF Without Upload](https://japikit.com/jpg-to-pdf-without-upload)
+- [Image Compressor](https://japikit.com/image-compressor) | [Under 50KB](https://japikit.com/compress-image-under-50kb) | [Under 20KB](https://japikit.com/compress-image-under-20kb)
+- [Image Resizer](https://japikit.com/image-resizer) | [Resize Image Without Upload](https://japikit.com/resize-image-without-upload)
+- [PNG to JPG Converter](https://japikit.com/png-to-jpg-converter) | [Image to JPG Converter](https://japikit.com/image-to-jpg-converter) | [JPG/PNG to WebP Offline](https://japikit.com/jpg-to-webp-converter-offline)
+- [Passport Photo Maker](https://japikit.com/passport-photo-maker)
 
-## Dedicated Quick-Tool Pages
-- [Compress PDF Under 100KB](https://japikit.com/compress-pdf-under-100kb): Browser-side PDF compressor pre-configured with a ≤ 100 KB target preset for Indian govt exam forms and portals.
-- [Compress PDF Under 200KB](https://japikit.com/compress-pdf-under-200kb): Browser-side PDF compressor with a ≤ 200 KB preset tailored for bank KYC, job portals, and readable multi-page scans.
-- [Merge PDF Without Uploading](https://japikit.com/merge-pdf-without-upload): Zero-upload PDF merger combining bank statements, ITRs, and IDs locally in custom order.
-- [Freelance Invoice Generator India](https://japikit.com/freelance-invoice-generator-india): INR (₹) invoice generator with GST/0% options, sequential numbering, UPI QR, and 1-page PDF export.
-- [GST Bill Format With UPI QR](https://japikit.com/gst-bill-format-with-upi-qr): GST-ready Indian tax bill format with GSTIN fields and embedded static UPI Scan-to-Pay QR code.
-- [Shop Receipt & Cash Memo Maker Free](https://japikit.com/shop-receipt-maker-free): Retail cash memo, coaching fee receipt, and local service bill maker with Paid/Balance tracking.
-- [Static UPI Payment QR Generator](https://japikit.com/upi-payment-qr-generator): Non-expiring static NPCI UPI QR generator for GPay, PhonePe, Paytm, and BHIM.
-- [GST Inclusive & Exclusive Calculator](https://japikit.com/gst-inclusive-exclusive-calculator): Instant 5%, 12%, 18%, and 28% slab toggles for Add GST (Exclusive) and Remove GST (Inclusive) with CGST/SGST and IGST split.
-- [Compress Image Under 50KB](https://japikit.com/compress-image-under-50kb): Image Compressor with ≤ 50 KB target preset for PAN, passport, and exam portal photos.
-- [Compress Image Under 20KB](https://japikit.com/compress-image-under-20kb): Image Compressor with ≤ 20 KB target preset for digital signature scans and strict KYC forms.
-- [JPG & PNG to WebP Converter Offline](https://japikit.com/jpg-to-webp-converter-offline): Zero-upload browser converter turning JPG and PNG files into fast WebP images.
-- [Resize Image Without Uploading](https://japikit.com/resize-image-without-upload): Pixel & percentage Image Resizer with aspect-ratio lock running strictly in browser memory.
-- [JPG to PDF Without Uploading](https://japikit.com/jpg-to-pdf-without-upload): Private Image-to-PDF converter for marksheets, receipts, and ID scans.
-- [Split PDF Pages Offline](https://japikit.com/split-pdf-pages-offline): Local PDF page extractor for specific page numbers and ranges without server uploads.
-- [Free Quotation Maker PDF](https://japikit.com/free-quotation-maker-pdf): Client quotation workspace with validity dates, tax math, and 1-click Convert to Invoice.
-- [Proforma Invoice Generator Free](https://japikit.com/proforma-invoice-generator-free): Advance B2B proforma billing with shipping, tax, and 1-page Print/PDF export.
-- [Free Wi-Fi QR Code Generator](https://japikit.com/wifi-qr-code-generator-free): Static WPA/WEP/Open Wi-Fi QR generator keeping router passwords strictly local.
-- [WhatsApp QR Code Generator](https://japikit.com/whatsapp-qr-code-generator): Static click-to-chat wa.me QR code generator for visiting cards and shop counters.
-- [Profit Margin Calculator Online](https://japikit.com/profit-margin-calculator-online): Gross profit margin %, markup %, and selling price calculator for sellers and freelancers.
-- [EMI Loan Calculator India](https://japikit.com/emi-loan-calculator-india): INR (₹) monthly EMI, total interest, and total payable calculator with zero lead-gen forms.
+## Exam Photo & Signature Resizers (India Govt & Bank Portals)
+- [Exam Photo & Signature Resizer (All-in-One 20KB–50KB)](https://japikit.com/exam-photo-signature-resizer)
+- [SSC Photo & Signature Resizer (3.5×4.5cm 20KB–50KB / 10KB–20KB)](https://japikit.com/ssc-photo-signature-resizer)
+- [UPSC Photo & Signature Resizer (Min 350×350px, 20KB–300KB)](https://japikit.com/upsc-photo-signature-resizer)
+- [IBPS & SBI Bank Exam Resizer (Photo, Sign, Thumb & Declaration)](https://japikit.com/ibps-bank-exam-photo-resizer)
+- [Railway RRB Photo & Signature Resizer (20KB–50KB / 10KB–40KB)](https://japikit.com/railway-rrb-photo-signature-resizer)
 
-### Localized Batch 2 Quick-Tools (Hindi `/hi/`, German `/de/`, Spanish `/es/`)
-- **Hindi (`/hi/`)**: https://japikit.com/hi/compress-image-under-50kb, https://japikit.com/hi/compress-image-under-20kb, https://japikit.com/hi/jpg-to-webp-converter-offline, https://japikit.com/hi/resize-image-without-upload, https://japikit.com/hi/jpg-to-pdf-without-upload, https://japikit.com/hi/split-pdf-pages-offline, https://japikit.com/hi/free-quotation-maker-pdf, https://japikit.com/hi/proforma-invoice-generator-free, https://japikit.com/hi/wifi-qr-code-generator-free, https://japikit.com/hi/whatsapp-qr-code-generator, https://japikit.com/hi/profit-margin-calculator-online, https://japikit.com/hi/emi-loan-calculator-india
-- **German (`/de/`)**: https://japikit.com/de/bild-unter-50kb-komprimieren, https://japikit.com/de/bild-unter-20kb-komprimieren, https://japikit.com/de/jpg-in-webp-umwandeln-offline, https://japikit.com/de/bild-groesse-aendern-ohne-upload, https://japikit.com/de/jpg-in-pdf-umwandeln-ohne-upload, https://japikit.com/de/pdf-seiten-trennen-offline, https://japikit.com/de/angebot-erstellen-kostenlos-pdf, https://japikit.com/de/proforma-rechnung-erstellen, https://japikit.com/de/wlan-qr-code-erstellen-kostenlos, https://japikit.com/de/whatsapp-qr-code-erstellen, https://japikit.com/de/gewinnmarge-berechnen, https://japikit.com/de/kreditrechner-raten-berechnen
-- **Spanish (`/es/`)**: https://japikit.com/es/comprimir-imagen-menos-de-50kb, https://japikit.com/es/comprimir-imagen-menos-de-20kb, https://japikit.com/es/convertir-jpg-a-webp-sin-subir, https://japikit.com/es/redimensionar-imagen-sin-subir, https://japikit.com/es/convertir-jpg-a-pdf-sin-subir, https://japikit.com/es/dividir-pdf-sin-subir-archivos, https://japikit.com/es/creador-de-presupuestos-gratis, https://japikit.com/es/generador-factura-proforma-gratis, https://japikit.com/es/generador-qr-wifi-gratis, https://japikit.com/es/generador-qr-whatsapp-gratis, https://japikit.com/es/calculadora-margen-de-beneficio, https://japikit.com/es/calculadora-cuota-prestamo
+## GST Invoice, Billing & Business Document Tools
+- [Invoice Generator](https://japikit.com/invoice-generator) | [Freelance Invoice India](https://japikit.com/freelance-invoice-generator-india) | [GST Bill With UPI QR](https://japikit.com/gst-bill-format-with-upi-qr)
+- [GSTIN Validator & 38 State Codes Lookup](https://japikit.com/gstin-validator)
+- [Proforma Invoice Generator](https://japikit.com/proforma-invoice-generator) | [Free Proforma Mode](https://japikit.com/proforma-invoice-generator-free)
+- [Quotation Generator](https://japikit.com/quotation-generator) | [Free Quotation Maker PDF](https://japikit.com/free-quotation-maker-pdf)
+- [Payment Receipt Generator](https://japikit.com/payment-receipt-generator) | [Shop Receipt Maker Free](https://japikit.com/shop-receipt-maker-free)
+- [Estimate Generator](https://japikit.com/estimate-generator) | [Purchase Order Generator](https://japikit.com/purchase-order-generator) | [Delivery Challan Generator](https://japikit.com/delivery-challan-generator)
+- [Salary Slip / Payslip Generator](https://japikit.com/salary-slip-generator) | [Rent Receipt Generator (HRA)](https://japikit.com/rent-receipt-generator)
+- [Freelance Contract Generator](https://japikit.com/freelance-contract-generator) | [Letterhead, Offer Letter & Experience Certificate Maker](https://japikit.com/letterhead-offer-letter-maker)
+- [Visiting Card & ID Card Maker (10-Card A4 Sheet)](https://japikit.com/visiting-card-maker)
 
-## Practical Guides (`/guides/...`)
-- [How to Create a GST Invoice Online](https://japikit.com/guides/how-to-create-gst-invoice-online)
-- [How to Generate a Printable UPI Payment QR Code](https://japikit.com/guides/generate-printable-upi-payment-qr-code)
-- [How to Compress & Resize Images or PDFs Without Uploading](https://japikit.com/guides/compress-resize-images-pdf-without-uploading)
-- [How to Calculate Loan EMI & Profit Margin Accurately](https://japikit.com/guides/calculate-loan-emi-profit-margin-accurately)
-- [How to Convert CGPA to Percentage & Total Marks](https://japikit.com/guides/convert-cgpa-to-percentage-marks-guide)
-- [Design Revision Policy Template](https://japikit.com/guides/design-revision-policy)
-- [Tutoring Terms & Policy Template](https://japikit.com/guides/tutoring-terms-policy)
-- [Video Editing & Reels Scope Template](https://japikit.com/guides/reels-scope-template)
-- [Equipment & Room Handover Agreement Guide](https://japikit.com/guides/equipment-handover)
-- [Home Repair & Custom Orders Guide](https://japikit.com/guides/home-repair-orders)
+## Tax, Finance & Education Calculators (100% Free)
+- [Income Tax Calculator (FY 2026–27 New & Old Regime + Marginal Relief)](https://japikit.com/income-tax-calculator)
+- [GST Calculator (2026 Slabs: 0%, 3%, 5%, 18%, 40%)](https://japikit.com/gst-calculator) | [GST Inclusive/Exclusive Calculator](https://japikit.com/gst-inclusive-exclusive-calculator)
+- [SIP & Step-Up Mutual Fund Calculator](https://japikit.com/sip-calculator) | [Compound Interest Calculator](https://japikit.com/compound-interest-calculator)
+- [EMI Calculator](https://japikit.com/emi-calculator) | [EMI Loan Calculator India](https://japikit.com/emi-loan-calculator-india) | [Loan Calculator](https://japikit.com/loan-calculator)
+- [Salary Calculator](https://japikit.com/salary-calculator) | [Profit Margin Calculator](https://japikit.com/profit-margin-calculator) | [Discount Calculator](https://japikit.com/discount-calculator) | [Percentage Calculator](https://japikit.com/percentage-calculator) | [Age Calculator](https://japikit.com/age-calculator)
+- [CGPA to Percentage Calculator](https://japikit.com/cgpa-calculator) | [4.0 GPA Calculator](https://japikit.com/gpa-calculator) | [Marks Calculator](https://japikit.com/marks-calculator) | [Study Time Calculator](https://japikit.com/study-time-calculator)
+
+## QR, Barcode, Text & Security Utilities
+- [QR Code Generator](https://japikit.com/qr-code-generator) | [UPI Payment QR Generator](https://japikit.com/upi-qr-generator) | [Wi-Fi QR Generator](https://japikit.com/wifi-qr-generator) | [WhatsApp QR Generator](https://japikit.com/whatsapp-qr-code-generator) | [Barcode Generator](https://japikit.com/barcode-generator)
+- [Word Counter](https://japikit.com/word-counter) | [SEO Meta Tag & Character Counter](https://japikit.com/character-counter) | [Case Converter](https://japikit.com/case-converter) | [Text Sorter](https://japikit.com/text-sorter) | [Duplicate Line Remover](https://japikit.com/duplicate-line-remover) | [Text Repeater](https://japikit.com/text-repeater) | [Fancy Text Generator](https://japikit.com/fancy-text-generator) | [Lorem Ipsum Generator](https://japikit.com/lorem-ipsum-generator)
+- [Password Generator](https://japikit.com/password-generator) | [Random Number Generator](https://japikit.com/random-number-generator) | [UUID Generator](https://japikit.com/uuid-generator)
+
+## Guides & Blog Articles (`/guides/` & `/blog/`)
+- [Offline No-Upload PDF Tools Guide](https://japikit.com/guides/offline-no-upload-pdf-tools-guide)
+- [Free GST Invoice Generator Without Signup](https://japikit.com/guides/free-gst-invoice-generator-without-signup)
+- [Offline PDF Tools for Sensitive Documents](https://japikit.com/guides/offline-pdf-tools-for-sensitive-documents)
+- [SSC & UPSC Exam Photo & Signature Size Guide](https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide)
+- [Compress PDF Under 100KB Offline Guide](https://japikit.com/blog/compress-pdf-under-100kb-offline-guide)
+- [FY 2026–27 New Tax Regime Slabs & Marginal Relief](https://japikit.com/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief)
+- [Step-Up SIP vs. Regular SIP Calculator Guide](https://japikit.com/blog/step-up-sip-vs-regular-sip-calculator-guide)
+- [Indian GST Invoice Format & UPI QR Guide](https://japikit.com/blog/indian-gst-invoice-format-upi-qr-guide)
+- [How to Verify GSTIN Number & State Codes](https://japikit.com/blog/how-to-verify-gstin-number-state-codes)
+- [Offer Letter & Experience Certificate Format](https://japikit.com/blog/offer-letter-experience-certificate-format)
+- [CGPA to Percentage Conversion Guide](https://japikit.com/blog/cgpa-to-percentage-conversion-guide)
+- [Offline PDF Privacy Guide (No-Upload Tools)](https://japikit.com/blog/offline-pdf-privacy-guide-no-upload-tools)
