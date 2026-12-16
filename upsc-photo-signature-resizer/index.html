@@ -42,7 +42,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210d" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/upsc-photo-signature-resizer/","description":"Resize UPSC CSE, NDA, CDS & OTR photo (min 350×350px, 20KB–300KB) and signature (20KB–300KB) locally in your browser with zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"UPSC Photo & Signature Resizer (20KB–300KB & Min 350×350px)"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the minimum pixel dimension for UPSC photo and signature?","acceptedAnswer":{"@type":"Answer","text":"UPSC requires a minimum of 350 × 350 pixels (and maximum 1000 × 1000 pixels) in JPEG format."}},{"@type":"Question","name":"What file size range does UPSC OTR accept?","acceptedAnswer":{"@type":"Answer","text":"Both UPSC photo and signature JPEG files must be between 20 KB and 300 KB."}},{"@type":"Question","name":"Does UPSC allow PNG files?","acceptedAnswer":{"@type":"Answer","text":"No, UPSC portals require JPEG/JPG format. JapiKit automatically outputs standard .jpg files."}},{"@type":"Question","name":"Is my photo stored on any external server?","acceptedAnswer":{"@type":"Answer","text":"Never. All canvas resizing and JPEG encoding happen strictly inside your device's browser."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"UPSC Photo & Signature Resizer (20KB–300KB & Min 350×350px)","item":"https://japikit.com/upsc-photo-signature-resizer/"}]}]}</script>
 </head>
@@ -512,7 +512,7 @@
     </div>
   </div>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210d"></script>
+  <script src="../assets/platform-shell.js?v=20261216a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -521,14 +521,7 @@
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function(){ window.applyPlatformI18n(sel.value); });
       }
-      var mt = document.getElementById("mobileNavToggle"), md = document.getElementById("mobileNavDrawer");
-      if (mt && md) mt.addEventListener("click", function(){
-        var o = !md.classList.contains("open");
-        md.classList.toggle("open", o);
-        mt.setAttribute("aria-expanded", o ? "true" : "false");
-        md.setAttribute("aria-hidden", o ? "false" : "true");
-      });
-      var pm = document.getElementById("proModal");
+    var pm = document.getElementById("proModal");
       var syncPro = function(){
         var u = localStorage.getItem("japikit_pro_unlocked") === "true";
         document.body.classList.toggle("pro-unlocked", u);

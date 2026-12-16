@@ -47,7 +47,7 @@
     .blog-toc-box a:hover { text-decoration: underline; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261210d" />
+  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CGPA to Percentage Conversion Guide (CBSE, VTU, Anna University & 10-Point Scale)","description":"Convert 10-point CGPA and 4.0 GPA to exact percentage marks for CBSE, AICTE, VTU, Anna University, and Mumbai University applications.","url":"https://japikit.com/blog/cgpa-to-percentage-conversion-guide/","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/","logo":{"@type":"ImageObject","url":"https://japikit.com/assets/japikit-logo-64.png"}},"image":"https://japikit.com/og-image.png","mainEntityOfPage":"https://japikit.com/blog/cgpa-to-percentage-conversion-guide/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does CBSE multiply CGPA by 9.5 instead of 10?","acceptedAnswer":{"@type":"Answer","text":"CBSE derived 9.5 from the average marks of students scoring in the top A1 grade band (91–100)."}},{"@type":"Question","name":"What formula should I use if my university does not specify one?","acceptedAnswer":{"@type":"Answer","text":"Check your university examination portal first; if no official formula exists, most Indian portals accept CGPA × 9.5 or CGPA × 10 as noted in the form instructions."}},{"@type":"Question","name":"Can I convert obtained marks directly to percentage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use JapiKit's Marks Calculator or Percentage Calculator for (Obtained ÷ Total) × 100."}},{"@type":"Question","name":"Is this calculator free for students?","acceptedAnswer":{"@type":"Answer","text":"Yes. All Education & Calculator tools on JapiKit are 100% free forever."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://japikit.com/blog"},{"@type":"ListItem","position":3,"name":"CGPA to Percentage Conversion Guide (CBSE, VTU, Anna University & 10-Point Scale)","item":"https://japikit.com/blog/cgpa-to-percentage-conversion-guide/"}]}]}</script>
 </head>
@@ -423,7 +423,7 @@
     </div>
   </div>
   <script src="../../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../../assets/platform-shell.js?v=20261210d"></script>
+  <script src="../../assets/platform-shell.js?v=20261216a"></script>
   <script src="../../assets/pro-manager.js?v=20261209b"></script>
   <script src="../../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -432,14 +432,7 @@
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function(){ window.applyPlatformI18n(sel.value); });
       }
-      var mt = document.getElementById("mobileNavToggle"), md = document.getElementById("mobileNavDrawer");
-      if (mt && md) mt.addEventListener("click", function(){
-        var o = !md.classList.contains("open");
-        md.classList.toggle("open", o);
-        mt.setAttribute("aria-expanded", o ? "true" : "false");
-        md.setAttribute("aria-hidden", o ? "false" : "true");
-      });
-      var pm = document.getElementById("proModal");
+    var pm = document.getElementById("proModal");
       var syncPro = function(){
         var u = localStorage.getItem("japikit_pro_unlocked") === "true";
         document.body.classList.toggle("pro-unlocked", u);

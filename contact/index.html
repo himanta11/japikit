@@ -66,7 +66,7 @@
     }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210c" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","name":"Contact Us — JapiKit","description":"Contact JapiKit support at japikitconverter@gmail.com (1–2 business days response, Mon–Sat IST). Compose a pre-filled support inquiry for Solo Pro ($7 / ₹499) or Agency Pack ($19 / ₹1,299) key restoration, refunds, or bug reports.","url":"https://japikit.com/contact","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://japikit.com/contact"}]}]}</script>
 </head>
@@ -449,7 +449,7 @@
   </div>
 
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210c"></script>
+  <script src="../assets/platform-shell.js?v=20261216a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -457,104 +457,6 @@
       var sel = document.getElementById("headerLangSelect");
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function () { window.applyPlatformI18n(sel.value); });
-      }
-      var mt = document.getElementById("mobileNavToggle");
-      var md = document.getElementById("mobileNavDrawer");
-      if (mt && md) {
-        mt.addEventListener("click", function () {
-          var o = !md.classList.contains("open");
-          md.classList.toggle("open", o);
-          mt.setAttribute("aria-expanded", o ? "true" : "false");
-          md.setAttribute("aria-hidden", o ? "false" : "true");
-        });
-      }
-
-      var copyBtn = document.getElementById("copySupportEmailBtn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText("japikitconverter@gmail.com").catch(function () {});
-          }
-          copyBtn.textContent = "✓ Copied!";
-          setTimeout(function () { copyBtn.textContent = "📋 Copy Email"; }, 1800);
-        });
-      }
-
-      var browserInput = document.getElementById("contactBrowser");
-      if (browserInput && !browserInput.value) {
-        try {
-          var ua = navigator.userAgent || "";
-          var os = /Windows/i.test(ua) ? "Windows" : /Mac OS X|Macintosh/i.test(ua) ? "macOS" : /Android/i.test(ua) ? "Android" : /iPhone|iPad/i.test(ua) ? "iOS" : /Linux/i.test(ua) ? "Linux" : "Desktop/Mobile";
-          var br = /Edg\//i.test(ua) ? "Edge" : /Chrome\//i.test(ua) ? "Chrome" : /Firefox\//i.test(ua) ? "Firefox" : /Safari\//i.test(ua) ? "Safari" : "Browser";
-          browserInput.value = br + " on " + os;
-        } catch (e) {}
-      }
-
-      function buildSupportTicket() {
-        var topic = (document.getElementById("contactTopic") || {}).value || "General Question";
-        var tier = (document.getElementById("contactTier") || {}).value || "Free Tier";
-        var toolUrl = ((document.getElementById("contactToolUrl") || {}).value || "").trim() || "N/A";
-        var orderRef = ((document.getElementById("contactOrderRef") || {}).value || "").trim() || "N/A";
-        var browser = ((document.getElementById("contactBrowser") || {}).value || "").trim() || "Not specified";
-        var message = ((document.getElementById("contactMessage") || {}).value || "").trim();
-        var lang = (document.getElementById("headerLangSelect") || {}).value || "en";
-        var subject = "[JapiKit Support] " + topic + " — " + tier;
-        var body = [
-          "Topic: " + topic,
-          "Plan Tier: " + tier,
-          "Tool / Page URL: " + toolUrl,
-          "Order / Receipt ID: " + orderRef,
-          "Browser & Device: " + browser,
-          "UI Language: " + lang.toUpperCase(),
-          "",
-          "Details:",
-          message
-        ].join("\n");
-        return { subject: subject, body: body, message: message };
-      }
-
-      var statusEl = document.getElementById("contactFormStatus");
-      var form = document.getElementById("contactComposerForm");
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var ticket = buildSupportTicket();
-          if (!ticket.message) {
-            if (statusEl) {
-              statusEl.style.color = "#b91c1c";
-              statusEl.textContent = "Please enter a brief description of your issue or question before opening your email app.";
-            }
-            return;
-          }
-          var mailtoUrl = "mailto:japikitconverter@gmail.com?subject=" + encodeURIComponent(ticket.subject) + "&body=" + encodeURIComponent(ticket.body);
-          if (statusEl) {
-            statusEl.style.color = "#163300";
-            statusEl.textContent = "✓ Opening your default email app with a pre-filled support message...";
-          }
-          window.location.href = mailtoUrl;
-        });
-      }
-
-      var copyTicketBtn = document.getElementById("copyTicketSummaryBtn");
-      if (copyTicketBtn) {
-        copyTicketBtn.addEventListener("click", function () {
-          var ticket = buildSupportTicket();
-          if (!ticket.message) {
-            if (statusEl) {
-              statusEl.style.color = "#b91c1c";
-              statusEl.textContent = "Please enter a brief description first so we can copy your formatted summary.";
-            }
-            return;
-          }
-          var fullText = "To: japikitconverter@gmail.com\nSubject: " + ticket.subject + "\n\n" + ticket.body;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(fullText).catch(function () {});
-          }
-          if (statusEl) {
-            statusEl.style.color = "#163300";
-            statusEl.textContent = "✓ Formatted support summary copied! Paste it into any email to japikitconverter@gmail.com.";
-          }
-        });
       }
     })();
   </script>

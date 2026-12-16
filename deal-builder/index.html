@@ -3953,7 +3953,7 @@
     }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210c" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
 </head>
 <body>
   <nav class="ag-nav" aria-label="Main Navigation">
@@ -8664,21 +8664,7 @@ Unapproved late returns incur ₹500/hour deduction from deposit</textarea>
       });
     }
 
-    // Mobile Hamburger Collapsible Drawer (< 768px)
-    const mobileNavToggle = document.getElementById("mobileNavToggle");
-    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
-    function setMobileDrawerOpen(isOpen) {
-      if (!mobileNavToggle || !mobileNavDrawer) return;
-      mobileNavDrawer.classList.toggle("open", isOpen);
-      mobileNavToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      mobileNavDrawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
-    }
-    mobileNavToggle?.addEventListener("click", () => {
-      setMobileDrawerOpen(!mobileNavDrawer?.classList.contains("open"));
-    });
-    mobileNavDrawer?.querySelectorAll("a, button").forEach(el => {
-      el.addEventListener("click", () => setMobileDrawerOpen(false));
-    });
+    // Mobile Hamburger Collapsible Drawer handled by assets/platform-shell.js
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setMobileDrawerOpen(false);
     });
@@ -9737,7 +9723,7 @@ Unapproved late returns incur ₹500/hour deduction from deposit</textarea>
     initScopeApp();
   </script>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210c"></script>
+  <script src="../assets/platform-shell.js?v=20261216a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
 </body>

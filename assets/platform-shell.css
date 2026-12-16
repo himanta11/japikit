@@ -89,6 +89,8 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ag-nav-hamburger svg {
@@ -102,14 +104,29 @@ body {
 
 .ag-mobile-drawer {
   display: none;
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  width: 100%;
   max-height: 0;
   opacity: 0;
   overflow: hidden;
+  pointer-events: none;
+  background: #ffffff;
+  border-top: 1px solid transparent;
   transition: max-height 0.25s ease, opacity 0.2s ease;
 }
 
 .ag-mobile-drawer.open {
-  opacity: 1;
+  max-height: calc(100vh - 64px) !important;
+  opacity: 1 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: auto !important;
+  border-top-color: #bae6fd !important;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
 }
 
 .pro-label-mobile {
@@ -1965,14 +1982,19 @@ html[dir="rtl"] .sc-lang-dropdown-panel {
 /* Mobile Drawer Stacking & Clean Expansion (Zero Overlap with Logo/Close) */
 .ag-nav .ag-mobile-drawer {
   position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
   width: 100% !important;
-  z-index: 1040 !important;
+  z-index: 9998 !important;
 }
 
-.ag-nav .ag-mobile-drawer.open {
-  max-height: calc(100vh - 72px) !important;
+.ag-nav .ag-mobile-drawer.open,
+.ag-mobile-drawer.open {
+  max-height: calc(100vh - 64px) !important;
   overflow-y: auto !important;
   -webkit-overflow-scrolling: touch;
+  pointer-events: auto !important;
 }
 
 @media (max-width: 640px) {

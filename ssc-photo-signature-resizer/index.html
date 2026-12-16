@@ -42,7 +42,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210d" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/ssc-photo-signature-resizer/","description":"Resize SSC CGL, CHSL, MTS & GD passport photo (3.5×4.5cm, 20KB–50KB) and signature (4.0×2.0cm, 10KB–20KB) locally in your browser—zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"SSC Photo & Signature Resizer (20KB–50KB & 10KB–20KB)"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the exact SSC photo size in KB and cm?","acceptedAnswer":{"@type":"Answer","text":"SSC requires a JPEG photograph of 3.5 cm × 4.5 cm (413×531 px at 300 DPI) with file size between 20 KB and 50 KB."}},{"@type":"Question","name":"What is the exact SSC signature size in KB and cm?","acceptedAnswer":{"@type":"Answer","text":"SSC requires a horizontal signature scan of 4.0 cm × 2.0 cm (472×236 px at 300 DPI) between 10 KB and 20 KB in JPEG format."}},{"@type":"Question","name":"Are my SSC photos and signatures uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All resizing and KB compression run 100% inside your browser using HTML5 Canvas."}},{"@type":"Question","name":"Can I adjust the Target KB manually if needed?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can change Width, Height, Target KB, or DPI anytime before downloading."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"SSC Photo & Signature Resizer (20KB–50KB & 10KB–20KB)","item":"https://japikit.com/ssc-photo-signature-resizer/"}]}]}</script>
 </head>
@@ -512,7 +512,7 @@
     </div>
   </div>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210d"></script>
+  <script src="../assets/platform-shell.js?v=20261216a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -521,14 +521,7 @@
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function(){ window.applyPlatformI18n(sel.value); });
       }
-      var mt = document.getElementById("mobileNavToggle"), md = document.getElementById("mobileNavDrawer");
-      if (mt && md) mt.addEventListener("click", function(){
-        var o = !md.classList.contains("open");
-        md.classList.toggle("open", o);
-        mt.setAttribute("aria-expanded", o ? "true" : "false");
-        md.setAttribute("aria-hidden", o ? "false" : "true");
-      });
-      var pm = document.getElementById("proModal");
+    var pm = document.getElementById("proModal");
       var syncPro = function(){
         var u = localStorage.getItem("japikit_pro_unlocked") === "true";
         document.body.classList.toggle("pro-unlocked", u);

@@ -47,7 +47,7 @@
     .blog-toc-box a:hover { text-decoration: underline; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261210d" />
+  <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"SSC, UPSC & Banking Exam Photo and Signature Size Guide (20KB–50KB)","description":"Exact pixel dimensions, DPI, and 10KB–50KB file size rules for SSC CGL, UPSC CSE, IBPS, RRB, and State PSC photo, signature, and thumb uploads.","url":"https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide/","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/","logo":{"@type":"ImageObject","url":"https://japikit.com/assets/japikit-logo-64.png"}},"image":"https://japikit.com/og-image.png","mainEntityOfPage":"https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the standard SSC and IBPS photo size in KB?","acceptedAnswer":{"@type":"Answer","text":"Most SSC and banking portals ask for a JPG between 20 KB and 50 KB (200×230 pixels or 3.5×4.5 cm). Older forms may ask for under 20 KB."}},{"@type":"Question","name":"How do I keep my signature clear between 10KB and 20KB?","acceptedAnswer":{"@type":"Answer","text":"Sign on plain white paper with dark ink, crop tightly, and use JapiKit's 140×60px Signature preset which uses binary-search JPEG compression to hit ~16KB."}},{"@type":"Question","name":"Should I upload PNG or JPG for Indian government exams?","acceptedAnswer":{"@type":"Answer","text":"Always upload JPG/JPEG unless the notification explicitly requests PNG. Most Indian portals reject PNG files."}},{"@type":"Question","name":"Are my personal photos uploaded to JapiKit servers?","acceptedAnswer":{"@type":"Answer","text":"Never. All resizing and compression happens locally inside your browser tab."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://japikit.com/blog"},{"@type":"ListItem","position":3,"name":"SSC, UPSC & Banking Exam Photo and Signature Size Guide (20KB–50KB)","item":"https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide/"}]}]}</script>
 </head>
@@ -430,7 +430,7 @@
     </div>
   </div>
   <script src="../../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../../assets/platform-shell.js?v=20261210d"></script>
+  <script src="../../assets/platform-shell.js?v=20261216a"></script>
   <script src="../../assets/pro-manager.js?v=20261209b"></script>
   <script src="../../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -439,14 +439,7 @@
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function(){ window.applyPlatformI18n(sel.value); });
       }
-      var mt = document.getElementById("mobileNavToggle"), md = document.getElementById("mobileNavDrawer");
-      if (mt && md) mt.addEventListener("click", function(){
-        var o = !md.classList.contains("open");
-        md.classList.toggle("open", o);
-        mt.setAttribute("aria-expanded", o ? "true" : "false");
-        md.setAttribute("aria-hidden", o ? "false" : "true");
-      });
-      var pm = document.getElementById("proModal");
+    var pm = document.getElementById("proModal");
       var syncPro = function(){
         var u = localStorage.getItem("japikit_pro_unlocked") === "true";
         document.body.classList.toggle("pro-unlocked", u);

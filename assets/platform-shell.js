@@ -1560,12 +1560,33 @@
 
     const mobToggle = document.getElementById("mobileNavToggle");
     const mobDrawer = document.getElementById("mobileNavDrawer");
-    if (mobToggle && mobDrawer && mobToggle.dataset.autoDrawer === "true" && !mobToggle.dataset.scShellMobBound) {
+    if (mobToggle && mobDrawer && !mobToggle.dataset.scShellMobBound) {
       mobToggle.dataset.scShellMobBound = "1";
-      mobToggle.addEventListener("click", () => {
-        const isOpen = mobDrawer.classList.toggle("open");
-        mobToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        mobDrawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      const setMobileDrawer = (open) => {
+        mobDrawer.classList.toggle("open", open);
+        mobToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        mobDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+      };
+      mobToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAllHeaderDropdowns(null);
+        setMobileDrawer(!mobDrawer.classList.contains("open"));
+      });
+      mobDrawer.querySelectorAll("a").forEach((lnk) => {
+        lnk.addEventListener("click", () => {
+          setMobileDrawer(false);
+        });
+      });
+      document.addEventListener("click", (e) => {
+        if (!mobDrawer.classList.contains("open")) return;
+        if (mobDrawer.contains(e.target) || mobToggle.contains(e.target)) return;
+        setMobileDrawer(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobDrawer.classList.contains("open")) {
+          setMobileDrawer(false);
+          mobToggle.focus();
+        }
       });
     }
 

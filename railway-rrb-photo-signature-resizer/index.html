@@ -42,7 +42,7 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261210d" />
+  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/railway-rrb-photo-signature-resizer/","description":"Resize Railway RRB NTPC, Group D, ALP & Technician photo (35×45mm, 20KB–50KB) and signature (10KB–40KB) locally in your browser—zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"Railway RRB Photo & Signature Resizer (20KB–50KB & 10KB–40KB)"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the RRB photo size in KB?","acceptedAnswer":{"@type":"Answer","text":"Standard RRB notifications require a 35×45 mm JPEG photo between 20 KB and 50 KB (some cycles allow 30–70 KB, which you can set in Target KB)."}},{"@type":"Question","name":"What is the RRB signature size in KB?","acceptedAnswer":{"@type":"Answer","text":"RRB portals accept running-hand signature JPEGs between 10 KB and 40 KB."}},{"@type":"Question","name":"Can I use a white-background mobile photo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload your photo and JapiKit resizes and compresses it to the exact pixel and KB target locally."}},{"@type":"Question","name":"Does JapiKit upload my Railway exam documents?","acceptedAnswer":{"@type":"Answer","text":"No. Processing runs 100% offline-capable inside your browser tab."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Railway RRB Photo & Signature Resizer (20KB–50KB & 10KB–40KB)","item":"https://japikit.com/railway-rrb-photo-signature-resizer/"}]}]}</script>
 </head>
@@ -512,7 +512,7 @@
     </div>
   </div>
   <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261210d"></script>
+  <script src="../assets/platform-shell.js?v=20261216a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script>
@@ -521,14 +521,7 @@
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function(){ window.applyPlatformI18n(sel.value); });
       }
-      var mt = document.getElementById("mobileNavToggle"), md = document.getElementById("mobileNavDrawer");
-      if (mt && md) mt.addEventListener("click", function(){
-        var o = !md.classList.contains("open");
-        md.classList.toggle("open", o);
-        mt.setAttribute("aria-expanded", o ? "true" : "false");
-        md.setAttribute("aria-hidden", o ? "false" : "true");
-      });
-      var pm = document.getElementById("proModal");
+    var pm = document.getElementById("proModal");
       var syncPro = function(){
         var u = localStorage.getItem("japikit_pro_unlocked") === "true";
         document.body.classList.toggle("pro-unlocked", u);
