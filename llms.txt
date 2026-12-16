@@ -96,3 +96,16 @@
 - [Offer Letter & Experience Certificate Format](https://japikit.com/blog/offer-letter-experience-certificate-format)
 - [CGPA to Percentage Conversion Guide](https://japikit.com/blog/cgpa-to-percentage-conversion-guide)
 - [Offline PDF Privacy Guide (No-Upload Tools)](https://japikit.com/blog/offline-pdf-privacy-guide-no-upload-tools)
+
+## Official Brand Profiles (sameAs)
+- **Product Hunt**: https://www.producthunt.com/products/japikit
+- **SaaSHub**: https://www.saashub.com/launch/s/japikit
+- **AlternativeTo**: https://alternativeto.net/software/japikit/about/
+- **Crunchbase**: https://www.crunchbase.com/organization/japikit
+- **Peerlist**: https://peerlist.io/japikit
+- **Peerlist Project**: https://peerlist.io/japikit/project/japikit
+- **YouTube**: https://www.youtube.com/@Japikit
+- **Dev.to**: https://dev.to/japikit
+- **Pinterest**: https://www.pinterest.com/japikit/
+- **Facebook**: https://www.facebook.com/profile.php?id=61597258127561
+- **GitHub**: https://github.com/himanta11/japikit
