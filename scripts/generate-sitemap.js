@@ -65,17 +65,44 @@ function escapeXml(str) {
     .replace(/'/g, "&apos;");
 }
 
+function loadDateManifest() {
+  const manifestPath = path.join(ROOT, "scripts", "sitemap-dates.json");
+  if (!fs.existsSync(manifestPath)) return { manifestPath, data: {} };
+  try {
+    return { manifestPath, data: JSON.parse(fs.readFileSync(manifestPath, "utf8")) };
+  } catch {
+    return { manifestPath, data: {} };
+  }
+}
+
+function getVerifiedJsonLdDate(html) {
+  const ldMatch = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  if (!ldMatch) return null;
+  try {
+    const data = JSON.parse(ldMatch[1]);
+    const nodes = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+    for (const n of nodes) {
+      if (typeof n.dateModified === "string" && /^\d{4}-\d{2}-\d{2}$/.test(n.dateModified)) {
+        return n.dateModified;
+      }
+    }
+  } catch {}
+  return null;
+}
+
 function generateSitemap() {
   const indexFiles = walkIndexHtml(ROOT);
   const seen = new Set();
   const entries = [];
+  const { manifestPath, data: dateManifest } = loadDateManifest();
+  let manifestChanged = false;
 
   for (const filePath of indexFiles) {
     const html = fs.readFileSync(filePath, "utf8");
     if (/name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
 
     const relDir = path.relative(ROOT, path.dirname(filePath)).replace(/\\/g, "/");
-    const defaultPath = relDir ? `/${relDir}` : "/";
+    const defaultPath = relDir ? `/${relDir}/` : "/";
     const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
     const loc = canonMatch ? canonMatch[1].trim() : `${DOMAIN}${defaultPath}`;
 
@@ -83,9 +110,13 @@ function generateSitemap() {
     seen.add(loc);
 
     const pathname = new URL(loc).pathname;
-    const { priority, changefreq } = getPriorityAndFreq(pathname);
-    const stat = fs.statSync(filePath);
-    const lastmod = stat.mtime.toISOString().slice(0, 10);
+    const { priority } = getPriorityAndFreq(pathname);
+    let lastmod = dateManifest[loc];
+    if (!lastmod || !/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) {
+      lastmod = getVerifiedJsonLdDate(html) || fs.statSync(filePath).mtime.toISOString().slice(0, 10);
+      dateManifest[loc] = lastmod;
+      manifestChanged = true;
+    }
 
     // Extract hreflang alternates from <head>
     const headHtml = (html.match(/<head[^>]*>([\s\S]*?)<\/head>/i) || [])[1] || "";
@@ -96,7 +127,13 @@ function generateSitemap() {
       alternates.push({ hreflang: m[1].trim(), href: m[2].trim() });
     }
 
-    entries.push({ loc, pathname, lastmod, changefreq, priority, alternates });
+    entries.push({ loc, pathname, lastmod, priority, alternates });
+  }
+
+  if (manifestChanged) {
+    const sorted = {};
+    for (const k of Object.keys(dateManifest).sort()) sorted[k] = dateManifest[k];
+    fs.writeFileSync(manifestPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
   }
 
   entries.sort((a, b) => {
@@ -118,8 +155,6 @@ function generateSitemap() {
     lines.push("  <url>");
     lines.push(`    <loc>${escapeXml(item.loc)}</loc>`);
     lines.push(`    <lastmod>${item.lastmod}</lastmod>`);
-    lines.push(`    <changefreq>${item.changefreq}</changefreq>`);
-    lines.push(`    <priority>${item.priority}</priority>`);
     for (const alt of item.alternates) {
       lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`);
     }
