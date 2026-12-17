@@ -36,10 +36,32 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare static site artifact (exclude internal tools)
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          tar \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='_site' \
+            --exclude='seo-manager' \
+            --exclude='node_modules' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='*credentials*.json' \
+            --exclude='*token*.json' \
+            --exclude='*.csv' \
+            --exclude='*report*.json' \
+            --exclude='*report*.csv' \
+            -cf - . | tar -xf - -C _site
+          test ! -e _site/seo-manager
+          test ! -e _site/.github
+          test ! -e _site/.git
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment

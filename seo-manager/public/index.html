@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JapiKit SEO Manager — Local Read-Only Audit (Milestone 1)</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">JK</span>
+      <div>
+        <h1>JapiKit SEO Manager</h1>
+        <p>Local Read-Only Rank Math–Style Audit • <code>127.0.0.1:4321</code></p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill-ro">Milestone 3: Full Local Suite</span>
+      <button type="button" id="rescanBtn" class="btn-primary">↻ Rescan Site</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="pages">Pages &amp; SEO Editor</button>
+    <button type="button" class="tab-btn" data-tab="gsc">Google Search Console</button>
+    <button type="button" class="tab-btn" data-tab="advisor">AI SEO Advisor</button>
+    <button type="button" class="tab-btn" data-tab="sitemap">Sitemap &amp; Robots</button>
+    <button type="button" class="tab-btn" data-tab="intl">International / Hreflang</button>
+    <button type="button" class="tab-btn" data-tab="backups">Backups &amp; Restore</button>
+    <button type="button" class="tab-btn" data-tab="git">Git Workflow</button>
+  </nav>
+
+  <main class="container">
+    <div class="notice-banner" id="scoreDisclaimer">
+      <strong>Note:</strong> The 0–100 SEO Score measures internal technical &amp; on-page completeness (titles, descriptions, headings, canonicals, JSON-LD, links, alt text). It does <strong>not</strong> represent Google's ranking algorithm.
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="dist-card">
+      <div class="dist-head">
+        <h2>SEO Score Distribution (Indexable Pages)</h2>
+        <span id="scanTimestamp" class="muted"></span>
+      </div>
+      <div class="dist-bar" id="distBar"></div>
+      <div class="dist-legend" id="distLegend"></div>
+    </section>
+
+    <section class="controls-bar">
+      <input type="search" id="searchInput" placeholder="Search URL, title, or H1..." />
+      <select id="catFilter"><option value="all">All Categories</option></select>
+      <select id="langFilter"><option value="all">All Languages</option></select>
+      <select id="statusFilter">
+        <option value="all">All Pages</option>
+        <option value="indexable">Indexable Only</option>
+        <option value="issues">Has Warnings / Issues</option>
+        <option value="noindex">Noindex Only</option>
+      </select>
+    </section>
+
+    <section class="workspace-split" id="tab-pages">
+      <div class="table-card">
+        <div class="table-head">
+          <h2>Page Inventory (<span id="shownCount">0</span>)</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Score</th>
+                <th>URL Path</th>
+                <th>Category</th>
+                <th>Lang</th>
+                <th>Title / Desc</th>
+                <th>Links (In/Out)</th>
+                <th>Issues</th>
+              </tr>
+            </thead>
+            <tbody id="pagesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="inspector-card" id="inspectorCard">
+        <div class="inspector-empty">Select any URL row to inspect full SEO metadata, H1–H3 structure, JSON-LD, and edit with preview + backup.</div>
+      </aside>
+    </section>
+
+    <section class="panel-card" id="tab-gsc" hidden></section>
+    <section class="panel-card" id="tab-advisor" hidden></section>
+    <section class="panel-card" id="tab-sitemap" hidden></section>
+    <section class="panel-card" id="tab-intl" hidden></section>
+    <section class="panel-card" id="tab-backups" hidden></section>
+    <section class="panel-card" id="tab-git" hidden></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
