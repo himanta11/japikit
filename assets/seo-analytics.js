@@ -246,6 +246,35 @@
   }
 
   // Safe anonymized event tracker (never sends user form inputs, invoice content, or filenames)
+  
+  // Privacy-safe GA4 tool lifecycle tracking (never sends filenames, inputs, or PII)
+  function initToolLifecycleEvents() {
+    const toolId = window.SC_TOOL_ID || "";
+    if (!toolId) return;
+    trackEvent("tool_open", { tool_id: toolId, page_path: location.pathname });
+    let used = false;
+    document.addEventListener("change", (ev) => {
+      if (!used && ev.target && ev.target.closest(".tool-workspace-grid, .tool-card-panel")) {
+        used = true;
+        trackEvent("tool_use", { tool_id: toolId, page_path: location.pathname });
+      }
+    }, { passive: true });
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target && ev.target.closest("#toolDownloadBtn, #toolActionBtn, .sc-download-btn, .sc-primary-btn");
+      if (btn) {
+        trackEvent("tool_success", { tool_id: toolId, page_path: location.pathname });
+      }
+    }, { passive: true });
+    window.addEventListener("error", () => {
+      trackEvent("tool_error", { tool_id: toolId, page_path: location.pathname });
+    });
+  }
+  window.JAPIKIT_TRACK_TOOL_EVENT = function (eventName, extra) {
+    const allowed = new Set(["tool_open", "tool_use", "tool_success", "tool_error"]);
+    if (!allowed.has(eventName)) return;
+    trackEvent(eventName, Object.assign({ tool_id: window.SC_TOOL_ID || "home", page_path: location.pathname }, extra || {}));
+  };
+
   function trackEvent(eventName, params) {
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, params || {});
@@ -402,6 +431,7 @@
       banner.setAttribute("hidden", "");
       if (allowAnalyticsAds) initPrivacySafeGA4();
       initAdSlots();
+      initToolLifecycleEvents();
     }
 
     btnAccept.addEventListener("click", () => commitChoice(true));

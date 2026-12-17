@@ -36,23 +36,23 @@ function walkIndexHtml(dir, out = []) {
 }
 
 function getPriorityAndFreq(pathname) {
-  if (pathname === "/") return { priority: "1.0", changefreq: "weekly" };
+  const clean = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  if (clean === "/") return { priority: "1.0", changefreq: "weekly" };
   if (LANG_HOME_RE.test(pathname)) return { priority: "0.9", changefreq: "weekly" };
-  if (pathname === "/all-tools" || pathname === "/deal-builder") return { priority: "0.9", changefreq: "weekly" };
+  if (clean === "/all-tools" || clean === "/deal-builder") return { priority: "0.9", changefreq: "weekly" };
   if (
-    pathname.startsWith("/guides/") ||
-    pathname.startsWith("/blog/") ||
-    pathname === "/about" ||
-    pathname === "/privacy" ||
-    pathname === "/terms" ||
-    pathname === "/refund-policy" ||
-    pathname === "/contact"
+    clean.startsWith("/guides/") ||
+    clean.startsWith("/blog/") ||
+    clean === "/about" ||
+    clean === "/privacy" ||
+    clean === "/terms" ||
+    clean === "/refund-policy" ||
+    clean === "/contact"
   ) {
     return { priority: "0.7", changefreq: "monthly" };
   }
-  if (pathname === "/faq" || pathname === "/blog") return { priority: "0.8", changefreq: "weekly" };
-  // Top-level tool pages vs localized/micro preset pages
-  const depth = pathname.replace(/^\/|\/$/g, "").split("/").length;
+  if (clean === "/faq" || clean === "/blog") return { priority: "0.8", changefreq: "weekly" };
+  const depth = clean.replace(/^\/|\/$/g, "").split("/").length;
   return { priority: depth === 1 ? "0.9" : "0.8", changefreq: "weekly" };
 }
 
