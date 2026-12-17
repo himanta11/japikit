@@ -139,6 +139,7 @@
 - **AI Crawler Summary (`llms.txt`)**: [https://japikit.com/llms.txt](https://japikit.com/llms.txt)
 - **XML Sitemap**: [https://japikit.com/sitemap.xml](https://japikit.com/sitemap.xml)
 - **YouTube**: [https://www.youtube.com/@Japikit](https://www.youtube.com/@Japikit)
+- **Indie Hackers**: [https://www.indiehackers.com/product/japikit](https://www.indiehackers.com/product/japikit)
 - **Product Hunt**: [https://www.producthunt.com/products/japikit](https://www.producthunt.com/products/japikit)
 - **Crunchbase**: [https://www.crunchbase.com/organization/japikit](https://www.crunchbase.com/organization/japikit)
 - **Peerlist**: [https://peerlist.io/japikit](https://peerlist.io/japikit) ([Project Page](https://peerlist.io/japikit/project/japikit))

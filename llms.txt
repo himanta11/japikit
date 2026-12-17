@@ -105,6 +105,7 @@
 - **Peerlist**: https://peerlist.io/japikit
 - **Peerlist Project**: https://peerlist.io/japikit/project/japikit
 - **YouTube**: https://www.youtube.com/@Japikit
+- **Indie Hackers**: https://www.indiehackers.com/product/japikit
 - **Dev.to**: https://dev.to/japikit
 - **Pinterest**: https://www.pinterest.com/japikit/
 - **Facebook**: https://www.facebook.com/profile.php?id=61597258127561
