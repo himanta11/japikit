@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Character &amp; Word Counter Online (With Spaces &amp; Limits)</title>
-  <meta name="description" content="Free SEO meta tag &amp; character counter with live Google title and meta description length &amp; pixel-width checks, word count, and no signup in your browser." />
+  <title>Character, Word &amp; SEO Meta Tag Counter (Free Online)</title>
+  <meta name="description" content="Free character counter, word counter, and SEO meta tag counter. Check Google title (50–60) &amp; meta description (145–160) limits with live SERP preview." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="" />
   <link rel="canonical" href="https://japikit.com/character-counter/" />
@@ -18,15 +18,15 @@
   <link rel="manifest" href="../site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JapiKit" />
-  <meta property="og:title" content="Free Character &amp; Word Counter Online (With Spaces &amp; Limits)" />
-  <meta property="og:description" content="Free SEO meta tag &amp; character counter with live Google title and meta description length &amp; pixel-width checks, word count, and no signup in your browser." />
+  <meta property="og:title" content="Character, Word &amp; SEO Meta Tag Counter (Free Online)" />
+  <meta property="og:description" content="Free character counter, word counter, and SEO meta tag counter. Check Google title (50–60) &amp; meta description (145–160) limits with live SERP preview." />
   <meta property="og:url" content="https://japikit.com/character-counter/" />
   <meta property="og:image" content="https://japikit.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Character &amp; Word Counter Online (With Spaces &amp; Limits)" />
-  <meta name="twitter:description" content="Free SEO meta tag &amp; character counter with live Google title and meta description length &amp; pixel-width checks, word count, and no signup in your browser." />
+  <meta name="twitter:title" content="Character, Word &amp; SEO Meta Tag Counter (Free Online)" />
+  <meta name="twitter:description" content="Free character counter, word counter, and SEO meta tag counter. Check Google title (50–60) &amp; meta description (145–160) limits with live SERP preview." />
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -235,10 +235,41 @@
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
     </section>
+
+    <section class="tool-info-section" aria-labelledby="secMetaTagTitle" style="background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:18px;margin-top:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h2 id="secMetaTagTitle" style="margin:0;font-size:1.12rem;">SEO Meta Tag Counter &amp; Google Snippet Preview</h2>
+        <span style="font-size:12px;font-weight:700;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px;">Live SEO Character Counter</span>
+      </div>
+      <div style="display:grid;gap:12px;">
+        <div class="t-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <label for="metaTitleInput" style="font-weight:700;font-size:13px;">SEO Title Tag (Guideline: 50–60 chars)</label>
+            <span id="metaTitleCount" style="font-size:12.5px;font-weight:700;color:#047857;">58 / 60 chars</span>
+          </div>
+          <input type="text" id="metaTitleInput" value="Character, Word & SEO Meta Tag Counter (Free Online)" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;" />
+          <div style="height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px;"><div id="metaTitleBar" style="height:100%;width:96%;background:#10b981;transition:width 0.15s;"></div></div>
+        </div>
+        <div class="t-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <label for="metaDescInput" style="font-weight:700;font-size:13px;">Meta Description (Guideline: 145–160 chars)</label>
+            <span id="metaDescCount" style="font-size:12.5px;font-weight:700;color:#047857;">147 / 160 chars</span>
+          </div>
+          <textarea id="metaDescInput" rows="2" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:13.5px;resize:vertical;">Free character counter, word counter, and SEO meta tag counter. Check Google title (50–60) & meta description (145–160) limits with live SERP preview.</textarea>
+          <div style="height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px;"><div id="metaDescBar" style="height:100%;width:92%;background:#10b981;transition:width 0.15s;"></div></div>
+        </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Google Search Snippet Preview</div>
+          <div style="font-size:12px;color:#0f172a;word-break:break-all;">https://japikit.com › character-counter</div>
+          <div id="metaSerpTitle" style="font-size:17px;color:#1a0dab;font-weight:600;line-height:1.3;margin:3px 0;word-break:break-word;">Character, Word &amp; SEO Meta Tag Counter (Free Online)</div>
+          <div id="metaSerpDesc" style="font-size:13px;color:#475569;line-height:1.45;word-break:break-word;">Free character counter, word counter, and SEO meta tag counter. Check Google title (50–60) &amp; meta description (145–160) limits with live SERP preview.</div>
+        </div>
+      </div>
+    </section>
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Character Counter &amp; SEO/Social Limit Tracker (100% Free)</h2>
+        <h2 id="scAiSeoHeading">About Character Counter &amp; SEO Meta Tag Counter (100% Free)</h2>
         <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
       </div>
       <p class="sc-ai-def">JapiKit Character Counter tracks total characters, characters without spaces, words, and lines against live progress bars for Google SEO Titles (60), Meta Descriptions (160), X/Twitter Posts (280), and LinkedIn Posts (3,000)—100% client-side.</p>
@@ -324,5 +355,44 @@
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
   <script src="../assets/text-edu-tools-engine.js"></script>
+  <script>
+    (function(){
+      var tIn = document.getElementById("metaTitleInput");
+      var dIn = document.getElementById("metaDescInput");
+      if (!tIn || !dIn) return;
+      function syncMeta() {
+        var tv = tIn.value || "";
+        var dv = dIn.value || "";
+        var tl = tv.length, dl = dv.length;
+        var tc = document.getElementById("metaTitleCount");
+        var dc = document.getElementById("metaDescCount");
+        var tb = document.getElementById("metaTitleBar");
+        var db = document.getElementById("metaDescBar");
+        var st = document.getElementById("metaSerpTitle");
+        var sd = document.getElementById("metaSerpDesc");
+        if (tc) {
+          tc.textContent = tl + " / 60 chars";
+          tc.style.color = tl > 60 ? "#dc2626" : tl >= 50 ? "#047857" : "#d97706";
+        }
+        if (tb) {
+          tb.style.width = Math.min(100, Math.round((tl / 60) * 100)) + "%";
+          tb.style.background = tl > 60 ? "#ef4444" : tl >= 50 ? "#10b981" : "#f59e0b";
+        }
+        if (dc) {
+          dc.textContent = dl + " / 160 chars";
+          dc.style.color = dl > 160 ? "#dc2626" : dl >= 145 ? "#047857" : "#d97706";
+        }
+        if (db) {
+          db.style.width = Math.min(100, Math.round((dl / 160) * 100)) + "%";
+          db.style.background = dl > 160 ? "#ef4444" : dl >= 145 ? "#10b981" : "#f59e0b";
+        }
+        if (st) st.textContent = tv || "Your SEO Page Title Preview";
+        if (sd) sd.textContent = dv || "Your meta description snippet preview will appear here.";
+      }
+      tIn.addEventListener("input", syncMeta);
+      dIn.addEventListener("input", syncMeta);
+      syncMeta();
+    })();
+  </script>
 </body>
 </html>

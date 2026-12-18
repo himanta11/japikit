@@ -336,7 +336,20 @@
       <p style="margin-top:14px; color:var(--text-secondary, #475569); line-height:1.65;">Because competitive exam applications include personal photographs, handwritten signatures, and thumb impressions, privacy matters. JapiKit runs HTML5 Canvas resizing and iterative binary-search compression 100% locally in browser memory—zero photos or signatures are ever uploaded to external servers, and you see the exact before/after KB size and pixel dimensions before downloading.</p>
       <div class="sc-worked-example-box" style="margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid var(--border-subtle, #e2e8de);background:var(--bg-card, #ffffff);color:var(--text-primary, #163309);">
         <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--text-primary, #163309);">Worked Example: Resizing an SSC CGL Photo &amp; Signature</h3>
-        <p style="margin:0;font-size:13.8px;line-height:1.6;color:var(--text-secondary, #475569);">Suppose your smartphone portrait is <strong>1200×1600 px (1.4 MB)</strong> and SSC OTR requires <strong>3.5×4.5 cm (413×531 px at 300 DPI)</strong> between <strong>20KB and 50KB</strong>. Select the <em>Passport Photo (Under 50KB)</em> preset, upload your image, and JapiKit's binary-search canvas encoder outputs a sharp <strong>413×531 px JPG at ~44 KB</strong>—and for a signature scan, selecting <em>140×60 px (10KB–20KB)</em> outputs ~16 KB in one click.</p>
+        <p style="margin:0 0 14px;font-size:13.8px;line-height:1.6;color:var(--text-secondary, #475569);">Suppose your smartphone portrait is <strong>1200×1600 px (1.4 MB)</strong> and SSC OTR requires <strong>3.5×4.5 cm (413×531 px at 300 DPI)</strong> between <strong>20KB and 50KB</strong>. Select the <em>Passport Photo (Under 50KB)</em> preset, upload your image, and JapiKit's binary-search canvas encoder outputs a sharp <strong>413×531 px JPG at ~44 KB</strong>—and for a signature scan, selecting <em>140×60 px (10KB–20KB)</em> outputs ~16 KB in one click.</p>
+        <h3 style="margin:0 0 8px;font-size:15.5px;color:var(--text-primary, #163309);">Common Signature Dimensions Reference Table (Typical Examples)</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #cbd5e1;">
+            <thead><tr style="background:#f0f9ff;text-align:left;"><th style="padding:8px 10px;border-bottom:1px solid #cbd5e1;">Exam / Portal</th><th style="padding:8px 10px;border-bottom:1px solid #cbd5e1;">Dimensions (cm)</th><th style="padding:8px 10px;border-bottom:1px solid #cbd5e1;">Approx. Pixels (~200 DPI)</th><th style="padding:8px 10px;border-bottom:1px solid #cbd5e1;">KB Range &amp; Format</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;"><strong>SSC (CGL / CHSL / GD)</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">4.0 × 2.0 cm</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">~315 × 157 px (or 140 × 60 px)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">10KB–20KB (JPG)</td></tr>
+              <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;"><strong>IBPS / SBI Banking</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">3.5 × 1.5 cm</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">140 × 60 px (typical)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">10KB–20KB (JPG)</td></tr>
+              <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;"><strong>Railway RRB (NTPC / Group D)</strong></td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">3.5 × 1.5 cm</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">~280 × 120 px</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;">10KB–40KB (JPG)</td></tr>
+              <tr><td style="padding:7px 10px;"><strong>UPSC / State PSC</strong></td><td style="padding:7px 10px;">3.5 × 1.5 cm (varies)</td><td style="padding:7px 10px;">~350 × 150 px (min 350px)</td><td style="padding:7px 10px;">20KB–300KB (JPG)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px;color:#64748b;margin-top:6px;"><em>Disclaimer:</em> These are typical examples. Always verify exact dimensions, DPI, and KB limits in your latest official exam notification. Need to remove gray paper tint first? Try our <a href="/signature-background-cleaner/">Signature Background Cleaner</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -370,6 +383,42 @@
       <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
       <div class="tools-grid">
         
+    <a href="/signature-background-cleaner/" class="tool-card">
+      <div>
+        <div class="tool-card-top">
+          <span class="tool-card-ico" aria-hidden="true">✍️</span>
+          <span class="tool-card-badge live">Live Tool</span>
+        </div>
+        <h3 style="margin-top:12px;">Signature Background Cleaner</h3>
+        <p>Turn dim paper-scanned signatures into crisp white or transparent PNGs.</p>
+      </div>
+      <span class="tool-card-cta">Open Tool →</span>
+    </a>
+
+    <a href="/name-date-on-photo/" class="tool-card">
+      <div>
+        <div class="tool-card-top">
+          <span class="tool-card-ico" aria-hidden="true">🪪</span>
+          <span class="tool-card-badge live">Live Tool</span>
+        </div>
+        <h3 style="margin-top:12px;">Name &amp; Date on Photo</h3>
+        <p>Add Name and Date of Photo (DOP) strip onto passport/exam photos.</p>
+      </div>
+      <span class="tool-card-cta">Open Tool →</span>
+    </a>
+
+    <a href="/compress-pdf-under-100kb/" class="tool-card">
+      <div>
+        <div class="tool-card-top">
+          <span class="tool-card-ico" aria-hidden="true">📄</span>
+          <span class="tool-card-badge live">Live Tool</span>
+        </div>
+        <h3 style="margin-top:12px;">Compress PDF Under 100KB</h3>
+        <p>Shrink marksheets and certificates offline under 100KB.</p>
+      </div>
+      <span class="tool-card-cta">Open Tool →</span>
+    </a>
+
     <a href="/passport-photo-maker" class="tool-card">
       <div>
         <div class="tool-card-top">
