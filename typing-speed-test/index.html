@@ -45,77 +45,258 @@
   <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="../assets/tool-page.css" />
   <style>
-    .tt-workspace-card { background:#fff; border:1px solid #bae6fd; border-radius:18px; padding:20px; box-shadow:0 8px 24px rgba(2,132,199,0.06); margin-bottom:22px; }
-    .tt-top-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-    .tt-level-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-bottom:14px; }
-    .tt-level-btn { text-align:left; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:9px 11px; cursor:pointer; display:flex; flex-direction:column; gap:2px; transition:all 0.15s ease; }
-    .tt-level-btn:hover { border-color:#0284c7; background:#f0f9ff; }
-    .tt-level-btn.active { border-color:#163300; background:#ecfdf5; box-shadow:0 0 0 2px rgba(22,51,0,0.12); }
+    /* Studio-grade outer ambient canvas */
+    body[data-tt-page-theme="studio-light"] {
+      background: radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 42%),
+                  radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.08), transparent 40%),
+                  #f1f5f9;
+    }
+    body[data-tt-page-theme="exam-paper"] {
+      background: radial-gradient(circle at 20% 10%, rgba(180, 130, 60, 0.08), transparent 45%), #f3ead8;
+    }
+    body[data-tt-page-theme="focus-dark"] {
+      background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.12), transparent 45%), #0b1120;
+    }
+    body.tt-focus-active .ag-nav,
+    body.tt-focus-active .tool-breadcrumb,
+    body.tt-focus-active .tool-hero-header,
+    body.tt-focus-active .sc-ai-seo-block,
+    body.tt-focus-active .tool-info-section,
+    body.tt-focus-active .sc-footer { display: none !important; }
+
+    .tt-main-wrap { max-width: 1080px; margin: 0 auto; }
+
+    /* Workspace card + Theme variables */
+    .tt-workspace-card {
+      --tt-card-bg: #ffffff;
+      --tt-card-border: #cbd5e1;
+      --tt-surface-muted: #f8fafc;
+      --tt-paper-bg: #ffffff;
+      --tt-paper-border: #cbd5e1;
+      --tt-ink: #0f172a;
+      --tt-ink-muted: #475569;
+      --tt-ink-passage: #64748b;
+      --tt-accent: #163300;
+      --tt-active-bg: #e0f2fe;
+      --tt-chip-bg: #f0f9ff;
+      --tt-chip-border: #bae6fd;
+      background: var(--tt-card-bg);
+      color: var(--tt-ink);
+      border: 1px solid var(--tt-card-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .tt-workspace-card[data-tt-theme="exam-paper"] {
+      --tt-card-bg: #fdfaf2;
+      --tt-card-border: #e2d5b5;
+      --tt-surface-muted: #f7f0df;
+      --tt-paper-bg: #fbf7ee;
+      --tt-paper-border: #d8c8a2;
+      --tt-ink: #292524;
+      --tt-ink-muted: #57534e;
+      --tt-ink-passage: #78716c;
+      --tt-accent: #14532d;
+      --tt-active-bg: #fef3c7;
+      --tt-chip-bg: #f5edd8;
+      --tt-chip-border: #decda5;
+    }
+    .tt-workspace-card[data-tt-theme="focus-dark"] {
+      --tt-card-bg: #1e293b;
+      --tt-card-border: #334155;
+      --tt-surface-muted: #0f172a;
+      --tt-paper-bg: #0f172a;
+      --tt-paper-border: #334155;
+      --tt-ink: #f8fafc;
+      --tt-ink-muted: #cbd5e1;
+      --tt-ink-passage: #94a3b8;
+      --tt-accent: #34d399;
+      --tt-active-bg: #1e3a5f;
+      --tt-chip-bg: #0f172a;
+      --tt-chip-border: #334155;
+    }
+    .tt-workspace-card.tt-focus-mode {
+      max-width: 1120px;
+      margin: 14px auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .tt-top-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .tt-theme-switcher { display:inline-flex; background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:10px; padding:3px; gap:3px; }
+    .tt-theme-btn { border:none; background:transparent; color:var(--tt-ink-muted); font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px; cursor:pointer; }
+    .tt-theme-btn.active { background:var(--tt-card-bg); color:var(--tt-ink); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+
+    .tt-level-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-bottom:12px; }
+    .tt-level-btn { text-align:left; background:var(--tt-surface-muted); border:1.5px solid var(--tt-card-border); border-radius:12px; padding:9px 11px; cursor:pointer; display:flex; flex-direction:column; gap:2px; transition:all 0.15s ease; color:var(--tt-ink); }
+    .tt-level-btn:hover { border-color:#0284c7; }
+    .tt-level-btn.active { border-color:#10b981; box-shadow:0 0 0 2px rgba(16,185,129,0.22); }
     .tt-level-btn.passed { border-color:#16a34a; }
-    .tt-lvl-top { font-size:11px; font-weight:800; color:#163300; text-transform:uppercase; }
-    .tt-lvl-name { font-size:13px; font-weight:700; color:#0f172a; }
-    .tt-lvl-meta { font-size:11.5px; color:#64748b; }
-    .tt-settings-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:14px; }
-    .tt-ctrl-group { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:#334155; }
-    .tt-ctrl-group select, .tt-ctrl-group input[type="range"] { padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-size:13px; color:#0f172a; }
-    .tt-btn-sm { padding:6px 11px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:12.5px; font-weight:700; color:#0f172a; cursor:pointer; }
-    .tt-btn-sm:hover { background:#f1f5f9; }
+    .tt-lvl-top { font-size:11px; font-weight:800; color:var(--tt-accent); text-transform:uppercase; }
+    .tt-lvl-name { font-size:13px; font-weight:700; color:var(--tt-ink); }
+    .tt-lvl-meta { font-size:11.5px; color:var(--tt-ink-muted); }
+
+    /* Duration Pills */
+    .tt-duration-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .tt-duration-label { font-size:12.5px; font-weight:700; color:var(--tt-ink-muted); }
+    .tt-duration-pills { display:flex; gap:6px; flex-wrap:wrap; }
+    .tt-dur-pill { padding:6px 12px; border-radius:999px; border:1px solid var(--tt-card-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12.5px; font-weight:700; cursor:pointer; transition:all 0.15s ease; }
+    .tt-dur-pill:hover { border-color:#10b981; }
+    .tt-dur-pill.active { background:#163300; color:#ffffff; border-color:#163300; }
+
+    .tt-settings-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:12px; margin-bottom:12px; }
+    .tt-ctrl-group { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--tt-ink); }
+    .tt-ctrl-group select, .tt-ctrl-group input[type="range"] { padding:6px 8px; border:1px solid var(--tt-card-border); border-radius:8px; background:var(--tt-paper-bg); font-size:13px; color:var(--tt-ink); }
+    .tt-btn-sm { padding:6px 11px; border-radius:8px; border:1px solid var(--tt-card-border); background:var(--tt-paper-bg); font-size:12.5px; font-weight:700; color:var(--tt-ink); cursor:pointer; }
+    .tt-btn-sm:hover { opacity:0.88; }
+
     .tt-indic-note { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; font-size:12.5px; padding:8px 12px; border-radius:10px; margin-bottom:12px; line-height:1.45; }
-    .tt-live-bar { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin-bottom:14px; }
-    .tt-metric-box { background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:8px 10px; text-align:center; }
-    .tt-metric-lbl { font-size:11px; font-weight:700; text-transform:uppercase; color:#475569; letter-spacing:0.03em; }
-    .tt-metric-val { font-size:1.25rem; font-weight:800; color:#0f172a; margin-top:2px; font-variant-numeric:tabular-nums; }
-    .tt-passage-wrap { position:relative; background:#ffffff; border:2px solid #cbd5e1; border-radius:14px; padding:16px 18px; cursor:text; transition:border-color 0.15s ease; }
-    .tt-passage-wrap:focus-within { border-color:#0284c7; box-shadow:0 0 0 3px rgba(2,132,199,0.12); }
-    .tt-passage-display { height:168px; overflow-y:auto; font-size:1.22rem; line-height:1.9; color:#64748b; user-select:none; word-wrap:break-word; }
-    .tt-passage-display.tt-rtl { text-align:right; font-size:1.34rem; line-height:2.1; }
+
+    /* Live Metrics HUD */
+    .tt-live-bar { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
+    .tt-metric-box { background:var(--tt-chip-bg); border:1px solid var(--tt-chip-border); border-radius:12px; padding:8px 10px; text-align:center; }
+    .tt-metric-lbl { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--tt-ink-muted); letter-spacing:0.03em; }
+    .tt-metric-val { font-size:1.25rem; font-weight:800; color:var(--tt-ink); margin-top:2px; font-variant-numeric:tabular-nums; }
+
+    /* Timer Progress Bar */
+    .tt-timer-track { width:100%; height:6px; background:var(--tt-surface-muted); border-radius:999px; overflow:hidden; margin-bottom:12px; border:1px solid var(--tt-card-border); }
+    .tt-timer-fill { height:100%; width:100%; background:#10b981; transition:width 0.25s linear, background-color 0.3s ease; }
+    .tt-timer-fill.warn-amber { background:#f59e0b; }
+    .tt-timer-fill.warn-rose { background:#f43f5e; }
+
+    /* Split-view Typing Arena */
+    .tt-passage-display {
+      min-height: 235px;
+      max-height: 265px;
+      overflow-y: auto;
+      background: var(--tt-paper-bg);
+      border: 2px solid var(--tt-paper-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 20.5px;
+      line-height: 1.9;
+      color: var(--tt-ink-passage);
+      user-select: none;
+      word-wrap: break-word;
+      margin-bottom: 12px;
+    }
+    .tt-passage-display.tt-rtl, .tt-typing-input.tt-rtl { text-align: right; font-size: 22px; line-height: 2.05; }
     .tt-word { display:inline-block; padding:0 3px; border-radius:5px; }
-    .tt-word-active { background:#e0f2fe; color:#0f172a; font-weight:600; }
-    .tt-word-ok { color:#15803d; }
-    .tt-word-err { color:#dc2626; text-decoration:underline wavy #ef4444; }
-    .tt-ch-ok { color:#15803d; }
-    .tt-ch-err { color:#dc2626; background:#fee2e2; border-radius:2px; }
+    .tt-word-active { background:var(--tt-active-bg); color:var(--tt-ink); font-weight:600; }
+    .tt-word-ok { color:#16a34a; }
+    .tt-word-err { color:#ef4444; text-decoration:underline wavy #ef4444; }
+    .tt-ch-ok { color:#16a34a; }
+    .tt-ch-err { color:#dc2626; background:rgba(239,68,68,0.16); border-radius:2px; }
     .tt-ch-curr { border-left:2px solid #0284c7; animation:ttBlink 1s step-end infinite; }
     .tt-caret-end { display:inline-block; width:2px; height:1.1em; vertical-align:text-bottom; background:#0284c7; animation:ttBlink 1s step-end infinite; }
-    .tt-ch-extra { color:#dc2626; background:#fecaca; border-radius:2px; }
+    .tt-ch-extra { color:#dc2626; background:rgba(239,68,68,0.22); border-radius:2px; }
     @keyframes ttBlink { 50% { opacity:0; } }
-    .tt-hidden-input { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; top:12px; left:12px; }
+
+    .tt-typing-input {
+      width: 100%;
+      min-height: 155px;
+      padding: 16px 18px;
+      font-size: 20px;
+      line-height: 1.75;
+      color: var(--tt-ink);
+      background: var(--tt-paper-bg);
+      border: 2px solid var(--tt-paper-border);
+      border-radius: 14px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tt-typing-input:focus { border-color:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,0.18); }
     .tt-start-hint { margin-top:8px; font-size:12.5px; font-weight:600; color:#0284c7; text-align:center; }
     .tt-actions-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; }
-    .tt-disclaimer { font-size:12px; color:#64748b; margin-top:10px; line-height:1.5; }
-    .tt-result-panel { background:#f8fafc; border:2px solid #86efac; border-radius:16px; padding:18px; margin-top:16px; }
-    .tt-result-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .tt-disclaimer { font-size:12px; color:var(--tt-ink-muted); margin-top:10px; line-height:1.5; }
+
+    /* Result Dashboard */
+    .tt-result-panel {
+      background: var(--tt-surface-muted);
+      border: 2px solid #86efac;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 18px;
+      color: var(--tt-ink);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tt-result-panel.is-passed { animation: ttCelebrateIn 0.45s ease-out; }
+      @keyframes ttCelebrateIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    .tt-result-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .tt-badges-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .tt-result-badge { font-size:11.5px; font-weight:800; padding:4px 11px; border-radius:999px; }
     .tt-result-badge.pass { background:#dcfce7; color:#14532d; }
     .tt-result-badge.practice { background:#fef3c7; color:#92400e; }
-    .tt-result-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-bottom:12px; }
-    .tt-res-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:10px; text-align:center; }
-    .tt-res-card span { display:block; font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; }
-    .tt-res-card strong { display:block; font-size:1.15rem; font-weight:800; color:#0f172a; margin-top:3px; }
-    .tt-history-box { margin-top:16px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px; }
-    .tt-history-row { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px solid #f1f5f9; font-size:13px; flex-wrap:wrap; }
+    .tt-tier-pill { font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:#e0f2fe; color:#075985; }
+    .tt-best-pill { font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:#fef08a; color:#854d0e; }
+
+    .tt-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:14px; }
+    .tt-res-card { background:var(--tt-paper-bg); border:1px solid var(--tt-paper-border); border-radius:12px; padding:12px; text-align:center; }
+    .tt-res-card span { display:block; font-size:11px; font-weight:700; color:var(--tt-ink-muted); text-transform:uppercase; }
+    .tt-res-card strong { display:block; font-size:1.7rem; font-weight:800; color:var(--tt-ink); margin-top:4px; font-variant-numeric:tabular-nums; }
+
+    .tt-visuals-row { display:grid; grid-template-columns: 200px 1fr; gap:14px; align-items:center; background:var(--tt-paper-bg); border:1px solid var(--tt-paper-border); border-radius:14px; padding:14px; margin-bottom:14px; }
+    .tt-ring-wrap { position:relative; width:110px; height:110px; margin:0 auto; display:grid; place-items:center; }
+    .tt-ring-svg { transform:rotate(-90deg); width:110px; height:110px; }
+    .tt-ring-bg { fill:none; stroke:var(--tt-card-border); stroke-width:10; }
+    .tt-ring-fg { fill:none; stroke:#16a34a; stroke-width:10; stroke-linecap:round; stroke-dasharray:263.89; stroke-dashoffset:0; transition:stroke-dashoffset 0.6s ease; }
+    .tt-ring-label { position:absolute; font-size:1.15rem; font-weight:800; color:var(--tt-ink); font-variant-numeric:tabular-nums; }
+    .tt-speed-track { width:100%; height:12px; background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:999px; overflow:hidden; margin-top:8px; }
+    .tt-speed-fill { height:100%; width:0%; background:#16a34a; transition:width 0.5s ease; }
+
+    .tt-breakdown-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:14px; }
+    .tt-bd-item { background:var(--tt-paper-bg); border:1px solid var(--tt-paper-border); border-radius:10px; padding:8px 10px; font-size:12.5px; }
+    .tt-bd-item span { display:block; color:var(--tt-ink-muted); font-size:11px; }
+    .tt-bd-item strong { color:var(--tt-ink); font-variant-numeric:tabular-nums; }
+
+    /* Trend & History */
+    .tt-history-box { margin-top:16px; background:var(--tt-paper-bg); border:1px solid var(--tt-paper-border); border-radius:14px; padding:14px; }
+    .tt-trend-bars { display:flex; align-items:flex-end; gap:8px; min-height:92px; padding:10px 4px 4px; border-bottom:1px solid var(--tt-card-border); margin-bottom:10px; overflow-x:auto; }
+    .tt-trend-col { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:30px; flex:1; }
+    .tt-trend-val { font-size:11px; font-weight:700; color:var(--tt-ink); font-variant-numeric:tabular-nums; }
+    .tt-trend-bar { width:100%; max-width:28px; border-radius:6px 6px 0 0; }
+    .tt-trend-bar.pass { background:#10b981; }
+    .tt-trend-bar.prac { background:#f59e0b; }
+    .tt-trend-lbl { font-size:10px; font-weight:700; color:var(--tt-ink-muted); }
+    .tt-history-row { display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px solid var(--tt-card-border); font-size:13px; flex-wrap:wrap; }
     .tt-history-row:last-child { border-bottom:none; }
-    .tt-hist-pass { color:#15803d; font-weight:700; }
-    .tt-hist-prac { color:#b45309; font-weight:700; }
-    .tt-history-empty { font-size:13px; color:#64748b; }
+    .tt-hist-pass { color:#16a34a; font-weight:700; }
+    .tt-hist-prac { color:#d97706; font-weight:700; }
+    .tt-history-empty { font-size:13px; color:var(--tt-ink-muted); }
+
     .tt-formula-table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; background:#fff; border-radius:12px; overflow:hidden; border:1px solid #cbd5e1; }
     .tt-formula-table th, .tt-formula-table td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:left; }
     .tt-formula-table th { background:#f0f9ff; color:#0f172a; font-weight:700; }
+
     @media (max-width: 820px) {
       .tt-level-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tt-live-bar { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-      .tt-result-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .tt-kpi-grid, .tt-breakdown-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .tt-visuals-row { grid-template-columns:1fr; }
     }
     @media (max-width: 480px) {
-      .tt-workspace-card { padding:14px 12px; }
-      .tt-level-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .tt-workspace-card { padding:14px 12px; border-radius:14px; }
       .tt-live-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .tt-passage-display { font-size:1.08rem; height:152px; }
+      .tt-passage-display { min-height:190px; max-height:210px; font-size:18px; padding:14px; }
+      .tt-typing-input { min-height:125px; font-size:17.5px; padding:12px 14px; }
+    }
+    @media print {
+      .ag-nav, .tool-breadcrumb, .tool-hero-header, .tt-top-controls, .tt-level-bar,
+      .tt-duration-row, .tt-settings-row, .tt-live-bar, .tt-timer-track,
+      .tt-passage-display, .tt-typing-input, .tt-start-hint, .tt-actions-bar,
+      .sc-ai-seo-block, .tool-info-section, .sc-footer { display:none !important; }
+      .tt-workspace-card, .tt-result-panel { border:none !important; box-shadow:none !important; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit Typing Speed Test","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://japikit.com/typing-speed-test/","description":"Practice English, Hindi, Assamese & regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound & no-signup results.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Net WPM and KDPH calculated in Govt Exam typing tests?","acceptedAnswer":{"@type":"Answer","text":"Gross WPM equals (total typed characters divided by 5) divided by minutes elapsed. Net WPM subtracts word errors per minute from Gross WPM. KDPH (Key Depressions Per Hour) scales your total keystrokes to an hourly rate."}},{"@type":"Question","name":"Which languages are supported in this typing speed test?","acceptedAnswer":{"@type":"Answer","text":"It supports 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with RTL layout)."}},{"@type":"Question","name":"Can I practice without Backspace like in SSC or State PSC exams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and offers 10-minute and 15-minute durations. Level 4 also lets you toggle Backspace on or off."}},{"@type":"Question","name":"Does the typing sound engine work offline without MP3 downloads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keystroke clicks, error ticks, and completion chimes are synthesized locally using the browser Web Audio API with Soft Mechanical, Classic Typewriter, and Off (Exam Silence) modes."}},{"@type":"Question","name":"Is my typing data or progress uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs 100% client-side in your browser. Your level progress and last 10 attempts are stored only in your browser localStorage."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Typing Speed Test","item":"https://japikit.com/typing-speed-test/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit Typing Speed Test","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://japikit.com/typing-speed-test/","description":"Practice English, Hindi, Assamese & regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound & no-signup results.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Net WPM and KDPH calculated in Govt Exam typing tests?","acceptedAnswer":{"@type":"Answer","text":"Gross WPM equals (total typed characters divided by 5) divided by minutes elapsed. Net WPM subtracts word errors per minute from Gross WPM. KDPH (Key Depressions Per Hour) scales your total keystrokes to an hourly rate."}},{"@type":"Question","name":"Which languages are supported in this typing speed test?","acceptedAnswer":{"@type":"Answer","text":"It supports 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with RTL layout)."}},{"@type":"Question","name":"Can I practice without Backspace like in SSC or State PSC exams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and works with 3, 5, 10, 15, 20, and 30-minute exam durations. Level 4 also lets you toggle Backspace on or off."}},{"@type":"Question","name":"Does the typing sound engine work offline without MP3 downloads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keystroke clicks, error ticks, and completion chimes are synthesized locally using the browser Web Audio API with Soft Mechanical, Classic Typewriter, and Off (Exam Silence) modes."}},{"@type":"Question","name":"Is my typing data or progress uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs 100% client-side in your browser. Your level progress and last 10 attempts are stored only in your browser localStorage."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Typing Speed Test","item":"https://japikit.com/typing-speed-test/"}]}]}</script>
 </head>
-<body>
+<body data-tt-page-theme="studio-light">
   <nav class="ag-nav" id="mainNav" aria-label="Primary Navigation">
     <div class="ag-nav-inner">
       <a href="/" class="ag-brand" aria-label="JapiKit Home">
@@ -240,7 +421,7 @@
     </div>
   </nav>
 
-  <main class="tool-page-main">
+  <main class="tool-page-main tt-main-wrap">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
       <a href="/" data-i18n="navHome">Home</a>
       <span class="sep">&gt;</span>
@@ -251,9 +432,9 @@
 
     <header class="tool-hero-header">
       <div>
-        <span class="tool-hero-kicker">⌨️ Govt Exam Levels • 13 Languages • Web Audio</span>
+        <span class="tool-hero-kicker">⌨️ Govt Exam Studio • 13 Languages • 3–30 Min Mocks</span>
         <h1>Free Typing Speed Test Online — Govt Exam Levels &amp; Sound</h1>
-        <p>Practice English, Hindi, Assamese, and 10 regional typing tests across 5 progressive levels from Beginner to Hard Govt Exam Mock Mode with live Net WPM, KDPH, accuracy, built-in typing sounds, and downloadable Score Cards.</p>
+        <p>Practice English, Hindi, Assamese, and 10 regional typing tests across 5 progressive levels (3 to 30 minutes) with split-view typing, eye-friendly studio themes, Web Audio sounds, and HD PNG Scorecards.</p>
       </div>
       <div class="tool-hero-badges">
         <span class="tool-trust-badge">✓ 100% Free &amp; Offline-Ready</span>
@@ -262,13 +443,19 @@
       </div>
     </header>
 
-    <section class="tt-workspace-card" aria-label="Typing Speed Test Workspace">
+    <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="studio-light" aria-label="Typing Speed Test Studio">
       <div class="tt-top-controls">
         <div>
-          <strong style="font-size:14px;color:#0f172a;">Select Practice Level (Beginner to Hard)</strong>
-          <span id="ttLevelProgressSummary" style="margin-left:8px;font-size:12.5px;font-weight:700;color:#15803d;">0 / 5 Levels Completed</span>
+          <strong style="font-size:14px;">Govt Exam Level &amp; Studio Controls</strong>
+          <span id="ttLevelProgressSummary" style="margin-left:8px;font-size:12.5px;font-weight:700;color:#16a34a;">0 / 5 Levels Completed</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="tt-theme-switcher" id="ttThemeSwitcher" role="group" aria-label="Display Theme">
+            <button type="button" class="tt-theme-btn active" data-theme="studio-light" aria-pressed="true">Studio Light</button>
+            <button type="button" class="tt-theme-btn" data-theme="exam-paper" aria-pressed="false">Exam Paper</button>
+            <button type="button" class="tt-theme-btn" data-theme="focus-dark" aria-pressed="false">Focus Dark</button>
+          </div>
+          <button type="button" class="tt-btn-sm" id="ttFocusModeBtn" aria-pressed="false">⛶ Focus Mode</button>
           <div id="ttSupportWrap" hidden>
             <a href="#" target="_blank" rel="noopener noreferrer" class="tt-btn-sm">Support JapiKit</a>
           </div>
@@ -278,18 +465,15 @@
 
       <div class="tt-level-bar" id="ttLevelBar" role="group" aria-label="Typing Levels"></div>
 
+      <div class="tt-duration-row">
+        <span class="tt-duration-label">Exam Duration:</span>
+        <div class="tt-duration-pills" id="ttDurationPills" role="group" aria-label="Exam Duration Selector"></div>
+      </div>
+
       <div class="tt-settings-row">
         <label class="tt-ctrl-group">
           <span>Language:</span>
           <select id="ttLangSelect" aria-label="Typing Language"></select>
-        </label>
-
-        <label class="tt-ctrl-group" id="ttDurationWrap" hidden>
-          <span>Exam Duration:</span>
-          <select id="ttDurationSelect" aria-label="Exam Duration">
-            <option value="600">10 Minutes</option>
-            <option value="900">15 Minutes</option>
-          </select>
         </label>
 
         <label class="tt-ctrl-group" id="ttBackspaceToggleWrap" hidden>
@@ -319,7 +503,7 @@
       </div>
 
       <div class="tt-live-bar" aria-live="polite">
-        <div class="tt-metric-box"><div class="tt-metric-lbl">Time Left</div><div class="tt-metric-val" id="ttTimer">01:00</div></div>
+        <div class="tt-metric-box"><div class="tt-metric-lbl">Time Left</div><div class="tt-metric-val" id="ttTimer">03:00</div></div>
         <div class="tt-metric-box"><div class="tt-metric-lbl">Net WPM</div><div class="tt-metric-val" id="ttNetWpm">0</div></div>
         <div class="tt-metric-box"><div class="tt-metric-lbl">Gross WPM</div><div class="tt-metric-val" id="ttGrossWpm">0</div></div>
         <div class="tt-metric-box"><div class="tt-metric-lbl">Accuracy</div><div class="tt-metric-val" id="ttAccuracy">100%</div></div>
@@ -327,63 +511,96 @@
         <div class="tt-metric-box"><div class="tt-metric-lbl">Backspaces</div><div class="tt-metric-val" id="ttBackspaces">0</div></div>
       </div>
 
-      <div class="tt-passage-wrap" id="ttPassageWrap">
-        <input type="text" id="ttHiddenInput" class="tt-hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type passage here" />
-        <div class="tt-passage-display" id="ttPassageDisplay" tabindex="0"></div>
-        <div class="tt-start-hint" id="ttStartHint">Click the passage box and start typing — timer begins on your first keypress.</div>
+      <div class="tt-timer-track" aria-hidden="true">
+        <div class="tt-timer-fill" id="ttTimerProgressFill"></div>
       </div>
+
+      <div class="tt-passage-display" id="ttPassageDisplay" tabindex="0" aria-label="Reference typing passage"></div>
+
+      <textarea id="ttTypingInput" class="tt-typing-input" placeholder="Start typing the passage above here — timer starts on your first keypress..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input box"></textarea>
+      <div class="tt-start-hint" id="ttStartHint">Timer starts automatically on your first keypress. Supports 3–30 min continuous cycling &amp; Indic IME keyboards.</div>
 
       <div class="tt-actions-bar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="t-act-btn primary" id="ttRestartBtn">↻ Restart Level</button>
           <button type="button" class="t-act-btn" id="ttNextPassageBtn">Shuffle Passage</button>
+          <button type="button" class="t-act-btn" id="ttSubmitBtn">✓ Submit / Finish Test</button>
         </div>
-        <span style="font-size:12.5px;color:#475569;">100% Local • Timer starts on first keystroke</span>
+        <span style="font-size:12.5px;color:var(--tt-ink-muted);">100% Client-Side • Zero Uploads</span>
       </div>
 
       <p class="tt-disclaimer">
-        <strong>Practice Disclaimer:</strong> Exact WPM thresholds, test durations, and full/half-mistake rules vary by official exam notification (SSC, State PSC, High Court, DSSSB). Benchmarks shown here are for structured practice only.
+        <strong>Practice Disclaimer:</strong> Exact WPM thresholds, test durations, and full/half-mistake rules vary by official exam notification (SSC, State PSC, High Court, DSSSB). Benchmarks shown here are illustrative for practice only.
       </p>
 
-      <!-- Result & Score Card Panel -->
-      <section class="tt-result-panel" id="ttResultPanel" hidden aria-label="Typing Test Result">
+      <!-- Upgraded Result Dashboard -->
+      <section class="tt-result-panel" id="ttResultPanel" hidden aria-label="Typing Test Result Dashboard">
         <div class="tt-result-head">
           <div>
-            <h2 id="ttResultTitle" style="font-size:1.2rem;color:#0f172a;">Level Completed</h2>
-            <p id="ttResultSub" style="font-size:13px;color:#475569;margin-top:2px;"></p>
+            <h2 id="ttResultTitle" style="font-size:1.22rem;">Level Completed</h2>
+            <p id="ttResultTip" style="font-size:13.5px;color:var(--tt-ink-muted);margin-top:4px;"></p>
           </div>
-          <span class="tt-result-badge pass" id="ttResultBadge">PASSED</span>
+          <div class="tt-badges-row">
+            <span class="tt-result-badge pass" id="ttResultBadge">PASSED</span>
+            <span class="tt-tier-pill" id="ttSkillTier">Tier: Steady</span>
+            <span class="tt-best-pill" id="ttNewBestBadge" hidden>★ New Personal Best!</span>
+          </div>
         </div>
 
-        <div class="tt-result-grid">
-          <div class="tt-res-card"><span>Net WPM</span><strong id="ttResNetWpm">0 WPM</strong></div>
-          <div class="tt-res-card"><span>Gross WPM</span><strong id="ttResGrossWpm">0 WPM</strong></div>
-          <div class="tt-res-card"><span>KDPH</span><strong id="ttResKdph">0</strong></div>
+        <div class="tt-kpi-grid">
+          <div class="tt-res-card"><span>Net WPM</span><strong id="ttResNetWpm">0</strong></div>
           <div class="tt-res-card"><span>Accuracy</span><strong id="ttResAccuracy">100%</strong></div>
-          <div class="tt-res-card"><span>Time Taken</span><strong id="ttResTimeTaken">00:00</strong></div>
+          <div class="tt-res-card"><span>KDPH</span><strong id="ttResKdph">0</strong></div>
+          <div class="tt-res-card"><span>Gross WPM</span><strong id="ttResGrossWpm">0</strong></div>
         </div>
 
-        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#334155;margin-bottom:12px;">
-          <span>Correct Keystrokes: <strong id="ttResCorrectKeys">0</strong></span>
-          <span>Wrong Keystrokes: <strong id="ttResWrongKeys">0</strong></span>
-          <span>Word Errors: <strong id="ttResWordErrors">0</strong></span>
-          <span>Backspaces: <strong id="ttResBackspaces">0</strong></span>
+        <div class="tt-visuals-row">
+          <div class="tt-ring-wrap" aria-label="Accuracy Gauge">
+            <svg class="tt-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
+              <circle class="tt-ring-bg" cx="55" cy="55" r="42"></circle>
+              <circle class="tt-ring-fg" id="ttAccuracyRingCircle" cx="55" cy="55" r="42"></circle>
+            </svg>
+            <div class="tt-ring-label" id="ttAccuracyRingText">100%</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;gap:8px;flex-wrap:wrap;">
+              <span>Target Speed vs Your Net Speed</span>
+              <span id="ttTargetSpeedLabel">0 WPM vs 35 WPM Target</span>
+            </div>
+            <div class="tt-speed-track">
+              <div class="tt-speed-fill" id="ttTargetSpeedBarFill"></div>
+            </div>
+            <p style="font-size:12px;color:var(--tt-ink-muted);margin-top:8px;">Consistent 95%+ accuracy keeps net WPM high even in strict Backspace-locked exams.</p>
+          </div>
+        </div>
+
+        <div class="tt-breakdown-grid">
+          <div class="tt-bd-item"><span>Total Keystrokes</span><strong id="ttResTotalKeys">0</strong></div>
+          <div class="tt-bd-item"><span>Correct / Wrong Keys</span><strong id="ttResCorrectWrong">0 / 0</strong></div>
+          <div class="tt-bd-item"><span>Word Errors</span><strong id="ttResWordErrors">0</strong></div>
+          <div class="tt-bd-item"><span>Extra / Missed Chars</span><strong id="ttResExtraMissed">0</strong></div>
+          <div class="tt-bd-item"><span>Backspaces Used</span><strong id="ttResBackspaces">0</strong></div>
+          <div class="tt-bd-item"><span>Time Taken</span><strong id="ttResTimeTaken">00:00</strong></div>
+          <div class="tt-bd-item"><span>Language &amp; Level</span><strong id="ttResLangLevel">English (L1)</strong></div>
+          <div class="tt-bd-item"><span>Backspace Rule</span><strong id="ttResBackspaceRule">Allowed</strong></div>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="t-act-btn primary" id="ttNextLevelBtn">Next Level →</button>
           <button type="button" class="t-act-btn" id="ttRetryBtn">Retry Level</button>
-          <button type="button" class="t-act-btn" id="ttDownloadCardBtn">⬇ Download Score Card (PNG)</button>
+          <button type="button" class="t-act-btn" id="ttDownloadCardBtn">⬇ Download Score Card (HD PNG)</button>
+          <button type="button" class="t-act-btn" id="ttPrintReportBtn">🖨 Print Report</button>
         </div>
         <div id="ttShareWrap" style="margin-top:10px;"></div>
       </section>
 
-      <!-- Recent Attempts History -->
-      <section class="tt-history-box" aria-label="Recent Typing Attempts">
+      <!-- Progress Trend & Recent Attempts -->
+      <section class="tt-history-box" aria-label="Progress Trend and Recent Attempts">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
-          <h2 style="font-size:0.98rem;color:#0f172a;">Recent Local Attempts (Last 10)</h2>
+          <h2 style="font-size:0.98rem;">10-Attempt Speed Trend &amp; Local History</h2>
           <button type="button" class="tt-btn-sm" id="ttClearHistoryBtn">Clear History</button>
         </div>
+        <div class="tt-trend-bars" id="ttTrendBars"></div>
         <div id="ttHistoryList"></div>
       </section>
     </section>
@@ -393,11 +610,11 @@
         <h2 id="scAiSeoHeading">How the 5-Level Govt Exam Typing Test Works</h2>
         <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Uploads</span>
       </div>
-      <p class="sc-ai-def">Whether you are preparing for SSC CGL/CHSL, State PSC, High Court Clerk, or Assam Grade III/IV skill tests, consistent accuracy under real time limits matters most. Build speed step-by-step across five structured levels without creating an account.</p>
+      <p class="sc-ai-def">Whether you are preparing for SSC CGL/CHSL, State PSC, High Court Clerk, or Assam Grade III/IV skill tests, consistent accuracy under real time limits matters most. Build speed step-by-step across five structured levels and 3 to 30-minute sessions without creating an account.</p>
       <div class="sc-ai-examples-grid">
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">1. Pick Level &amp; Language</div><p>Choose from Level 1 (Beginner 1 min) up to Level 5 (Exam Mock 10 or 15 min) in English, Hindi, Assamese, or 10 regional languages.</p></div>
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">2. Type with Live Feedback</div><p>The timer starts on your first keypress. Watch Net WPM, Gross WPM, Accuracy, and Errors update live with optional Web Audio key clicks.</p></div>
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">3. Save &amp; Download Score Card</div><p>Review your Net WPM, KDPH, and error breakdown, unlock higher levels locally, and download a clean PNG Score Card.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">1. Pick Level, Duration &amp; Language</div><p>Choose from Level 1 (Beginner) to Level 5 (Exam Mock), set 3–30 minutes, and select English, Hindi, Assamese, or 10 regional languages.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">2. Type in Comfortable Split-View</div><p>Read the highlighted passage above and type in the large input box below with live Net WPM, KDPH, Accuracy, and Web Audio key feedback.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">3. Review Visual Scorecard</div><p>Inspect your Accuracy Ring, speed vs target bar, 10-attempt trend, and export an HD PNG Certificate Scorecard or print report.</p></div>
       </div>
     </section>
 
@@ -419,8 +636,8 @@
     <section class="tool-info-section" aria-labelledby="secTipsTitle">
       <h2 id="secTipsTitle">Govt Exam Typing Practice Tips</h2>
       <div class="sc-ai-examples-grid">
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Master Accuracy Before Speed</div><p>In Level 5 Exam Mode, Backspace is disabled by default. Keeping accuracy above 95% prevents heavy error penalties.</p></div>
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Practice Numbers &amp; Dates</div><p>Level 3 trains circular numbers, hyphens, and dates (like 18-12-2026) that frequently appear in official clerical passages.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Master Accuracy Before Speed</div><p>In Level 5 Exam Mode, Backspace is locked off by default. Keeping accuracy above 95% prevents heavy error penalties.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Train Endurance with 15–30 Min Mocks</div><p>Use Exam Paper or Focus Dark theme during 15, 20, and 30-minute tests to reduce eye strain and build stamina.</p></div>
         <div class="sc-ai-example-card"><div class="sc-ai-example-title">Prepare Exam Documents Locally</div><p>Need to format your admit photo or signature too? Use our private <a href="/name-date-on-photo/">Name &amp; Date on Photo</a> and <a href="/exam-photo-signature-resizer/">Exam Photo Resizer</a> tools.</p></div>
       </div>
     </section>
@@ -438,7 +655,7 @@
         </details>
         <details class="tool-faq-item">
           <summary>Can I practice without Backspace like in SSC or State PSC exams?</summary>
-          <p>Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and offers 10-minute and 15-minute durations. Level 4 also lets you toggle Backspace on or off.</p>
+          <p>Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and works with 3, 5, 10, 15, 20, and 30-minute exam durations. Level 4 also lets you toggle Backspace on or off.</p>
         </details>
         <details class="tool-faq-item">
           <summary>Does the typing sound engine work offline without MP3 downloads?</summary>
@@ -555,6 +772,6 @@
   <script src="../assets/platform-shell.js?v=20261218a"></script>
   <script src="../assets/pro-manager.js?v=20261209b"></script>
   <script src="../assets/seo-analytics.js?v=20261209e"></script>
-  <script src="../assets/typing-test-engine.js?v=20261218b"></script>
+  <script src="../assets/typing-test-engine.js?v=20261218c"></script>
 </body>
 </html>

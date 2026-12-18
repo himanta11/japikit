@@ -1,9 +1,10 @@
 /* ==========================================================================
-   JapiKit — Client-Side Typing Speed Test Engine (100% Local, Zero Uploads)
-   - 5 Govt Exam Levels (Beginner to Hard Mock Mode)
-   - 13 Languages (English, Hindi, Assamese + 10 Regional Indic/Urdu)
-   - Web Audio API Sound Synthesizer (Soft Mechanical, Typewriter, Exam Silence)
-   - Live WPM, Net WPM, KDPH, Accuracy, Errors, Backspace & Canvas Score Card
+   JapiKit — Studio-Grade Client-Side Typing Speed Test Engine (Zero Uploads)
+   - 5 Progressive Govt Exam Levels + Independent 3/5/10/15/20/30 Min Durations
+   - 13 Unicode Languages (English, Hindi, Assamese + 10 Regional/Urdu RTL)
+   - Split-View Textarea with IME Composition & Dynamic 1,500+ Word Cycling
+   - 3 Eye-Friendly Studio Themes (Studio Light, Exam Paper, Focus Dark) + Focus Mode
+   - Web Audio API Sound Synthesizer + SVG Result Dashboard & HD PNG Certificate
    ========================================================================== */
 (function () {
   "use strict";
@@ -19,17 +20,31 @@
     label: "Support JapiKit / Download Offline Practice Pack"
   };
 
+  const DURATION_PILLS = [
+    { sec: 180, label: "3 Min" },
+    { sec: 300, label: "5 Min" },
+    { sec: 600, label: "10 Min" },
+    { sec: 900, label: "15 Min" },
+    { sec: 1200, label: "20 Min" },
+    { sec: 1800, label: "30 Min" }
+  ];
+
+  const THEMES = [
+    { id: "studio-light", label: "Studio Light" },
+    { id: "exam-paper", label: "Exam Paper" },
+    { id: "focus-dark", label: "Focus Dark" }
+  ];
+
   const LEVELS = [
     {
       id: 1,
       code: "L1",
       name: "Level 1: Beginner",
       subtitle: "Home Row & Basic Words",
-      durationSec: 60,
+      defaultDurationSec: 180,
       backspaceAllowed: true,
       backspaceToggleable: false,
-      targetWpm: 15,
-      targetWpmMax: 20,
+      targetWpm: 18,
       targetAcc: 85,
       badge: "Beginner",
       desc: "Warm-up drills with short common words. Backspace enabled."
@@ -39,7 +54,7 @@
       code: "L2",
       name: "Level 2: Elementary",
       subtitle: "Simple Sentences",
-      durationSec: 120,
+      defaultDurationSec: 180,
       backspaceAllowed: true,
       backspaceToggleable: false,
       targetWpm: 25,
@@ -52,7 +67,7 @@
       code: "L3",
       name: "Level 3: Intermediate",
       subtitle: "Numbers, Dates & Punctuation",
-      durationSec: 180,
+      defaultDurationSec: 300,
       backspaceAllowed: true,
       backspaceToggleable: false,
       targetWpm: 30,
@@ -65,7 +80,7 @@
       code: "L4",
       name: "Level 4: Advanced",
       subtitle: "Administrative & Editorial",
-      durationSec: 300,
+      defaultDurationSec: 300,
       backspaceAllowed: true,
       backspaceToggleable: true,
       targetWpm: 35,
@@ -78,15 +93,14 @@
       code: "L5",
       name: "Level 5: Hard (Exam Mock)",
       subtitle: "Govt Exam Mock Mode",
-      durationSec: 600,
-      durationOptions: [600, 900],
+      defaultDurationSec: 600,
       backspaceAllowed: false,
       backspaceToggleable: true,
       targetWpm: 35,
       targetWpmHindi: 30,
       targetAcc: 95,
       badge: "Exam Mock",
-      desc: "Full 10 or 15 min SSC/State PSC style mock. Backspace off by default."
+      desc: "SSC/State PSC style mock. Backspace locked off by default."
     }
   ];
 
@@ -106,7 +120,6 @@
     { code: "ur", name: "Urdu", native: "اردو", dir: "rtl", indic: true }
   ];
 
-  // Unicode passage bank for all 13 languages across 5 progressive difficulty levels
   const PASSAGES = {
     en: {
       1: [
@@ -127,7 +140,8 @@
         "Editorial review emphasizes clarity over complexity. A concise memorandum communicates policy decisions without ambiguity, allowing regional offices to implement directives uniformly across districts. Regular skill assessments encourage staff to maintain high accuracy under realistic time constraints."
       ],
       5: [
-        "In accordance with the Department of Personnel guidelines issued for clerical and data entry recruitment, candidates are evaluated on both gross speed and net accuracy over a sustained ten to fifteen minute session. Every full word omitted, substituted, or misspelled reduces the net keystroke score, while excessive reliance on corrections slows overall rhythm. Consistent posture, steady breathing, and disciplined eyes-on-copy habits enable applicants to maintain thirty-five to forty words per minute comfortably even under examination hall conditions. Practice with diverse administrative vocabulary, numerical tables, dates, and formal correspondence prepares candidates for unexpected passage styles without panic. Remember that calm accuracy during the first two minutes sets a reliable pace for the remainder of the test."
+        "In accordance with the Department of Personnel guidelines issued for clerical and data entry recruitment, candidates are evaluated on both gross speed and net accuracy over a sustained ten to thirty minute session. Every full word omitted, substituted, or misspelled reduces the net keystroke score, while excessive reliance on corrections slows overall rhythm. Consistent posture, steady breathing, and disciplined eyes-on-copy habits enable applicants to maintain thirty-five to forty words per minute comfortably even under examination hall conditions. Practice with diverse administrative vocabulary, numerical tables, dates, and formal correspondence prepares candidates for unexpected passage styles without panic. Remember that calm accuracy during the first two minutes sets a reliable pace for the remainder of the test.",
+        "Regional skill test centers require candidates to verify their keyboard layout and seating comfort before the countdown begins. Maintaining steady finger placement on the home row reduces unnecessary wrist movement during extended fifteen to thirty minute typing sessions."
       ]
     },
     hi: {
@@ -148,7 +162,7 @@
         "प्रशासनिक दक्षता केवल तेज गति से टाइप करने में नहीं, बल्कि बिना त्रुटि के सटीक प्रारूप तैयार करने में निहित है। नियमित परीक्षण और आत्ममूल्यांकन से कार्य की गुणवत्ता निरंतर बेहतर होती जाती है।"
       ],
       5: [
-        "कर्मचारी चयन एवं राज्य स्तरीय लिपिक भर्ती परीक्षाओं में हिंदी टंकण कौशल का मूल्यांकन निर्धारित समय सीमा के भीतर शुद्ध शब्दों की संख्या और कुल की-डिप्रेशन के आधार पर किया जाता है। दस से पंद्रह मिनट की निरंतर परीक्षा में प्रारंभिक गति को संतुलित रखना अत्यंत आवश्यक है। यदि अभ्यर्थी बिना घबराए प्रत्येक मात्रा, अनुस्वार और विराम चिह्न का ध्यान रखते हुए अभ्यास करें, तो तीस से पैंतीस शब्द प्रति मिनट की शुद्ध गति सहजता से प्राप्त की जा सकती है। प्रशासनिक शब्दावली, दिनांक, संख्यात्मक विवरण और औपचारिक पत्रों का नियमित अभ्यास परीक्षा कक्ष के दबाव को कम करता है और आत्मविश्वास बढ़ाता है।"
+        "कर्मचारी चयन एवं राज्य स्तरीय लिपिक भर्ती परीक्षाओं में हिंदी टंकण कौशल का मूल्यांकन निर्धारित समय सीमा के भीतर शुद्ध शब्दों की संख्या और कुल की-डिप्रेशन के आधार पर किया जाता है। दस से तीस मिनट की निरंतर परीक्षा में प्रारंभिक गति को संतुलित रखना अत्यंत आवश्यक है। यदि अभ्यर्थी बिना घबराए प्रत्येक मात्रा, अनुस्वार और विराम चिह्न का ध्यान रखते हुए अभ्यास करें, तो तीस से पैंतीस शब्द प्रति मिनट की शुद्ध गति सहजता से प्राप्त की जा सकती है। प्रशासनिक शब्दावली, दिनांक, संख्यात्मक विवरण और औपचारिक पत्रों का नियमित अभ्यास परीक्षा कक्ष के दबाव को कम करता है और आत्मविश्वास बढ़ाता है।"
       ]
     },
     as: {
@@ -169,7 +183,7 @@
         "প্ৰশাসনিক দক্ষতা কেৱল দ্ৰুত গতিত টাইপ কৰাতে সীমাবদ্ধ নহয়, বৰঞ্চ ভুল নোহোৱাকৈ সঠিক খচৰা প্ৰস্তুত কৰাতহে নিহিত থাকে।"
       ],
       5: [
-        "ৰাজ্যিক আৰু কেন্দ্ৰীয় পৰ্যায়ৰ তৃতীয় আৰু চতুৰ্থ বৰ্গৰ নিযুক্তি পৰীক্ষাত টাইপিং দক্ষতা পৰীক্ষা এক গুৰুত্বপূৰ্ণ স্তৰ। দহৰ পৰা পোন্ধৰ মিনিটৰ নিৰৱচ্ছিন্ন পৰীক্ষাত প্ৰাৰ্থীয়ে শান্তভাৱে শুদ্ধ বানান আৰু যতি চিহ্নৰ প্ৰতি লক্ষ্য ৰাখি টাইপ কৰা উচিত। যুক্তাক্ষৰ, কাৰ-চিহ্ন আৰু সংখ্যাৰ সঠিক ব্যৱহাৰে নেট গতি বৃদ্ধি কৰে। নিয়মিত অনুশীলনৰ দ্বাৰা প্ৰাৰ্থীয়ে পৰীক্ষাগৃহৰ চাপ অতিক্ৰম কৰি সহজেই ৩০ৰ পৰা ৩৫ শব্দ প্ৰতি মিনিট গতি লাভ কৰিব পাৰে।"
+        "ৰাজ্যিক আৰু কেন্দ্ৰীয় পৰ্যায়ৰ তৃতীয় আৰু চতুৰ্থ বৰ্গৰ নিযুক্তি পৰীক্ষাত টাইপিং দক্ষতা পৰীক্ষা এক গুৰুত্বপূৰ্ণ স্তৰ। দহৰ পৰা ত্ৰিশ মিনিটৰ নিৰৱচ্ছিন্ন পৰীক্ষাত প্ৰাৰ্থীয়ে শান্তভাৱে শুদ্ধ বানান আৰু যতি চিহ্নৰ প্ৰতি লক্ষ্য ৰাখি টাইপ কৰা উচিত। যুক্তাক্ষৰ, কাৰ-চিহ্ন আৰু সংখ্যাৰ সঠিক ব্যৱহাৰে নেট গতি বৃদ্ধি কৰে। নিয়মিত অনুশীলনৰ দ্বাৰা প্ৰাৰ্থীয়ে পৰীক্ষাগৃহৰ চাপ অতিক্ৰম কৰি সহজেই ৩০ৰ পৰা ৩৫ শব্দ প্ৰতি মিনিট গতি লাভ কৰিব পাৰে।"
       ]
     },
     mr: {
@@ -389,7 +403,7 @@
      ------------------------------------------------------------------------ */
   const SoundEngine = {
     ctx: null,
-    mode: "soft", // "soft" | "typewriter" | "off"
+    mode: "soft",
     volume: 0.45,
     muted: false,
     ensureCtx() {
@@ -412,7 +426,6 @@
       const vol = Math.max(0.01, Math.min(1, this.volume));
 
       if (isError) {
-        // Subtle low error tick
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
@@ -428,7 +441,6 @@
       }
 
       if (this.mode === "typewriter") {
-        // Crisp classic typewriter clack (short filtered noise + high click)
         const bufSize = Math.floor(ctx.sampleRate * 0.025);
         const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
         const data = buf.getChannelData(0);
@@ -449,7 +461,6 @@
         gain.connect(ctx.destination);
         noise.start(now);
       } else {
-        // Soft Mechanical thock
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
@@ -487,10 +498,11 @@
   };
 
   /* ------------------------------------------------------------------------
-     Helpers: Unicode Segmentation, Storage, Formatting
+     Helpers
      ------------------------------------------------------------------------ */
   const hasSegmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function";
   function segmentGraphemes(str) {
+    if (!str) return [];
     if (hasSegmenter) {
       const seg = new Intl.Segmenter(undefined, { granularity: "grapheme" });
       return Array.from(seg.segment(str), (s) => s.segment);
@@ -521,49 +533,71 @@
   }
 
   /* ------------------------------------------------------------------------
-     Main Application State
+     Application State
      ------------------------------------------------------------------------ */
+  const savedPrefs = loadJson(STORAGE_KEY_PREFS, {
+    soundMode: "soft",
+    volume: 0.45,
+    muted: false,
+    theme: "studio-light"
+  });
+  const savedProgress = loadJson(STORAGE_KEY_PROGRESS, {
+    bestByLevel: {},
+    bestByLevelDuration: {},
+    passedLevels: []
+  });
+  if (!savedProgress.bestByLevelDuration) savedProgress.bestByLevelDuration = {};
+
   const state = {
     levelId: 1,
     lang: "en",
     passageIndex: 0,
-    durationSec: 60,
+    cycleCounter: 0,
+    durationSec: 180,
+    userPickedDuration: false,
     backspaceAllowed: true,
+    focusMode: false,
+    theme: savedPrefs.theme || "studio-light",
     started: false,
     finished: false,
     startTimeMs: 0,
-    remainingSec: 60,
+    remainingSec: 180,
     timerHandle: null,
     targetWords: [],
     typedWords: [],
     currentInput: "",
+    lastRawVal: "",
     isComposing: false,
     totalKeystrokes: 0,
     correctKeystrokes: 0,
     wrongKeystrokes: 0,
     backspaceCount: 0,
-    progress: loadJson(STORAGE_KEY_PROGRESS, { bestByLevel: {}, passedLevels: [] }),
+    progress: savedProgress,
     history: loadJson(STORAGE_KEY_HISTORY, []),
-    prefs: loadJson(STORAGE_KEY_PREFS, { soundMode: "soft", volume: 0.45, muted: false })
+    prefs: savedPrefs
   };
 
   /* ------------------------------------------------------------------------
-     DOM References
+     DOM Cache
      ------------------------------------------------------------------------ */
   const els = {};
   function cacheEls() {
     const ids = [
-      "ttLevelBar", "ttLangSelect", "ttDurationWrap", "ttDurationSelect",
-      "ttBackspaceToggleWrap", "ttBackspaceToggle", "ttSoundMode", "ttVolume",
-      "ttMuteBtn", "ttIndicNote", "ttSupportWrap", "ttTimer", "ttGrossWpm",
-      "ttNetWpm", "ttAccuracy", "ttErrors", "ttBackspaces", "ttPassageWrap",
-      "ttPassageDisplay", "ttHiddenInput", "ttStartHint", "ttRestartBtn",
-      "ttNextPassageBtn", "ttResetProgressBtn", "ttResultPanel", "ttResultBadge",
-      "ttResultTitle", "ttResultSub", "ttResNetWpm", "ttResGrossWpm",
-      "ttResKdph", "ttResAccuracy", "ttResCorrectKeys", "ttResWrongKeys",
-      "ttResWordErrors", "ttResBackspaces", "ttResTimeTaken", "ttNextLevelBtn",
-      "ttRetryBtn", "ttDownloadCardBtn", "ttShareWrap", "ttHistoryList",
-      "ttClearHistoryBtn", "ttLevelProgressSummary"
+      "ttStudioShell", "ttLevelBar", "ttDurationPills", "ttThemeSwitcher",
+      "ttFocusModeBtn", "ttLangSelect", "ttBackspaceToggleWrap", "ttBackspaceToggle",
+      "ttSoundMode", "ttVolume", "ttMuteBtn", "ttIndicNote", "ttSupportWrap",
+      "ttTimerProgressFill", "ttTimer", "ttGrossWpm", "ttNetWpm", "ttAccuracy",
+      "ttErrors", "ttBackspaces", "ttPassageDisplay", "ttTypingInput",
+      "ttStartHint", "ttRestartBtn", "ttNextPassageBtn", "ttSubmitBtn",
+      "ttResetProgressBtn", "ttResultPanel", "ttResultBadge", "ttSkillTier",
+      "ttNewBestBadge", "ttResultTitle", "ttResultTip", "ttResNetWpm",
+      "ttResGrossWpm", "ttResKdph", "ttResAccuracy", "ttAccuracyRingCircle",
+      "ttAccuracyRingText", "ttTargetSpeedBarFill", "ttTargetSpeedLabel",
+      "ttResTotalKeys", "ttResCorrectWrong", "ttResWordErrors", "ttResExtraMissed",
+      "ttResBackspaces", "ttResTimeTaken", "ttResLangLevel", "ttResBackspaceRule",
+      "ttNextLevelBtn", "ttRetryBtn", "ttDownloadCardBtn", "ttPrintReportBtn",
+      "ttShareWrap", "ttTrendBars", "ttHistoryList", "ttClearHistoryBtn",
+      "ttLevelProgressSummary"
     ];
     ids.forEach((id) => {
       els[id] = document.getElementById(id);
@@ -578,26 +612,63 @@
     return LANGUAGES.find((l) => l.code === state.lang) || LANGUAGES[0];
   }
 
-  function buildTargetWords() {
+  function appendNextPassageChunk() {
     const langBank = PASSAGES[state.lang] || PASSAGES.en;
     const list = langBank[state.levelId] || langBank[1];
-    const baseText = list[state.passageIndex % list.length];
-    // For longer tests (Level 3-5), repeat passage cleanly so user never runs out of text
-    const targetWordGoal = state.durationSec >= 600 ? 650 : state.durationSec >= 300 ? 280 : state.durationSec >= 180 ? 160 : 90;
-    let words = baseText.trim().split(/\s+/);
-    const seed = words.slice();
-    let idx = 0;
-    while (words.length < targetWordGoal) {
-      const nextPassage = list[(state.passageIndex + idx + 1) % list.length];
-      words = words.concat(nextPassage ? nextPassage.trim().split(/\s+/) : seed);
-      idx++;
-      if (idx > 25) break;
+    const text = list[(state.passageIndex + state.cycleCounter) % list.length];
+    state.cycleCounter++;
+    const words = text.trim().split(/\s+/);
+    state.targetWords = state.targetWords.concat(words);
+  }
+
+  function buildInitialWords() {
+    state.targetWords = [];
+    state.cycleCounter = 0;
+    while (state.targetWords.length < 180) {
+      appendNextPassageChunk();
     }
-    return words;
   }
 
   /* ------------------------------------------------------------------------
-     Rendering: Levels, Controls, Passage, Live Metrics
+     Theme & Focus Mode
+     ------------------------------------------------------------------------ */
+  function applyTheme(themeId) {
+    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "studio-light";
+    state.theme = valid;
+    state.prefs.theme = valid;
+    saveJson(STORAGE_KEY_PREFS, state.prefs);
+
+    if (els.ttStudioShell) {
+      els.ttStudioShell.setAttribute("data-tt-theme", valid);
+    }
+    document.body.setAttribute("data-tt-page-theme", valid);
+
+    if (els.ttThemeSwitcher) {
+      els.ttThemeSwitcher.querySelectorAll("button[data-theme]").forEach((btn) => {
+        const active = btn.getAttribute("data-theme") === valid;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+  }
+
+  function toggleFocusMode(forceState) {
+    state.focusMode = typeof forceState === "boolean" ? forceState : !state.focusMode;
+    document.body.classList.toggle("tt-focus-active", state.focusMode);
+    if (els.ttStudioShell) {
+      els.ttStudioShell.classList.toggle("tt-focus-mode", state.focusMode);
+    }
+    if (els.ttFocusModeBtn) {
+      els.ttFocusModeBtn.textContent = state.focusMode ? "✕ Exit Focus" : "⛶ Focus Mode";
+      els.ttFocusModeBtn.setAttribute("aria-pressed", state.focusMode ? "true" : "false");
+    }
+    if (els.ttTypingInput && !state.finished) {
+      els.ttTypingInput.focus({ preventScroll: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Rendering: Levels, Duration Pills, Passage, Live HUD
      ------------------------------------------------------------------------ */
   function renderLevelButtons() {
     if (!els.ttLevelBar) return;
@@ -621,7 +692,7 @@
 
       const meta = document.createElement("span");
       meta.className = "tt-lvl-meta";
-      meta.textContent = best ? `Best: ${best.netWpm} WPM` : `${Math.round(lvl.durationSec / 60)} min`;
+      meta.textContent = best ? `Best: ${best.netWpm} WPM` : `Target: ${lvl.targetWpm}+ WPM`;
 
       btn.append(top, title, meta);
       btn.addEventListener("click", () => selectLevel(lvl.id));
@@ -629,9 +700,29 @@
     });
 
     if (els.ttLevelProgressSummary) {
-      const passedCount = state.progress.passedLevels.length;
-      els.ttLevelProgressSummary.textContent = `${passedCount} / ${LEVELS.length} Levels Completed`;
+      els.ttLevelProgressSummary.textContent = `${state.progress.passedLevels.length} / ${LEVELS.length} Levels Completed`;
     }
+  }
+
+  function renderDurationPills() {
+    if (!els.ttDurationPills) return;
+    els.ttDurationPills.innerHTML = "";
+    DURATION_PILLS.forEach((d) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const active = state.durationSec === d.sec;
+      btn.className = "tt-dur-pill" + (active ? " active" : "");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.textContent = d.label;
+      btn.addEventListener("click", () => {
+        state.durationSec = d.sec;
+        state.userPickedDuration = true;
+        renderDurationPills();
+        resetSession(false);
+        focusTypingInput();
+      });
+      els.ttDurationPills.appendChild(btn);
+    });
   }
 
   function renderPassage() {
@@ -640,20 +731,37 @@
     els.ttPassageDisplay.setAttribute("dir", langObj.dir);
     els.ttPassageDisplay.classList.toggle("tt-rtl", langObj.dir === "rtl");
 
+    if (els.ttTypingInput) {
+      els.ttTypingInput.setAttribute("dir", langObj.dir);
+      els.ttTypingInput.classList.toggle("tt-rtl", langObj.dir === "rtl");
+    }
+
     const activeIdx = state.typedWords.length;
-    // Render a clean window around active word if very long, or all words up to activeIdx + 120
-    const endIdx = Math.min(state.targetWords.length, activeIdx + 140);
+    // Dynamically append fresh paragraphs so 20-30 min tests (1,500+ words) never run out
+    while (state.targetWords.length - activeIdx < 100) {
+      appendNextPassageChunk();
+    }
+
+    // Windowed DOM rendering around active word for zero-lag performance even at 1,500+ words
+    const startIdx = Math.max(0, activeIdx - 28);
+    const endIdx = Math.min(state.targetWords.length, activeIdx + 92);
     const frag = document.createDocumentFragment();
 
-    for (let i = 0; i < endIdx; i++) {
+    if (startIdx > 0) {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "tt-word tt-word-past-marker";
+      ellipsis.textContent = "… ";
+      frag.appendChild(ellipsis);
+    }
+
+    for (let i = startIdx; i < endIdx; i++) {
       const targetWord = state.targetWords[i];
       const wordSpan = document.createElement("span");
       wordSpan.className = "tt-word";
 
       if (i < activeIdx) {
         const typed = state.typedWords[i] || "";
-        const isCorrect = typed === targetWord;
-        wordSpan.classList.add(isCorrect ? "tt-word-ok" : "tt-word-err");
+        wordSpan.classList.add(typed === targetWord ? "tt-word-ok" : "tt-word-err");
         wordSpan.textContent = targetWord;
       } else if (i === activeIdx) {
         wordSpan.classList.add("tt-word-active");
@@ -702,8 +810,8 @@
     if (!active || !wrap) return;
     const activeTop = active.offsetTop;
     const wrapHeight = wrap.clientHeight;
-    const desiredScroll = Math.max(0, activeTop - wrapHeight * 0.36);
-    if (Math.abs(wrap.scrollTop - desiredScroll) > 12) {
+    const desiredScroll = Math.max(0, activeTop - wrapHeight * 0.34);
+    if (Math.abs(wrap.scrollTop - desiredScroll) > 10) {
       wrap.scrollTop = desiredScroll;
     }
   }
@@ -714,28 +822,18 @@
       : 0;
     const elapsedMin = elapsedSec > 0 ? elapsedSec / 60 : 0;
 
-    // Count completed word errors & character accuracy
     let wordErrors = 0;
-    let completedCorrectChars = 0;
     let completedTypedChars = 0;
+    let extraMissedChars = 0;
+
     for (let i = 0; i < state.typedWords.length; i++) {
       const target = state.targetWords[i] || "";
       const typed = state.typedWords[i] || "";
-      completedTypedChars += typed.length + 1; // +1 for space
-      if (typed === target) {
-        completedCorrectChars += target.length + 1;
-      } else {
+      completedTypedChars += typed.length + 1;
+      if (typed !== target) {
         wordErrors++;
+        extraMissedChars += Math.abs(segmentGraphemes(target).length - segmentGraphemes(typed).length);
       }
-    }
-
-    // Current in-progress word
-    const activeTarget = state.targetWords[state.typedWords.length] || "";
-    const curTargetG = segmentGraphemes(activeTarget);
-    const curTypedG = segmentGraphemes(state.currentInput);
-    let curCorrect = 0;
-    for (let j = 0; j < Math.min(curTargetG.length, curTypedG.length); j++) {
-      if (curTargetG[j] === curTypedG[j]) curCorrect++;
     }
 
     const totalTypedChars = completedTypedChars + state.currentInput.length;
@@ -753,10 +851,24 @@
       kdph,
       accuracy,
       wordErrors,
+      extraMissedChars,
+      totalKeystrokes: state.totalKeystrokes,
       correctKeys: state.correctKeystrokes,
       wrongKeys: state.wrongKeystrokes,
       backspaces: state.backspaceCount
     };
+  }
+
+  function updateTimerBar() {
+    if (!els.ttTimerProgressFill) return;
+    const pct = state.durationSec > 0 ? Math.max(0, Math.min(100, (state.remainingSec / state.durationSec) * 100)) : 100;
+    els.ttTimerProgressFill.style.width = pct.toFixed(1) + "%";
+    els.ttTimerProgressFill.classList.remove("warn-amber", "warn-rose");
+    if (state.started && state.remainingSec <= 30) {
+      els.ttTimerProgressFill.classList.add("warn-rose");
+    } else if (state.started && pct <= 20) {
+      els.ttTimerProgressFill.classList.add("warn-amber");
+    }
   }
 
   function updateLiveBar() {
@@ -767,10 +879,11 @@
     if (els.ttAccuracy) els.ttAccuracy.textContent = m.accuracy + "%";
     if (els.ttErrors) els.ttErrors.textContent = String(m.wordErrors);
     if (els.ttBackspaces) els.ttBackspaces.textContent = String(m.backspaces);
+    updateTimerBar();
   }
 
   /* ------------------------------------------------------------------------
-     Session Lifecycle: Start, Input, Timer, Finish
+     Session Lifecycle
      ------------------------------------------------------------------------ */
   function resetSession(keepPassage) {
     if (state.timerHandle) {
@@ -778,12 +891,6 @@
       state.timerHandle = null;
     }
     const lvl = getCurrentLevel();
-    if (lvl.durationOptions && els.ttDurationSelect) {
-      state.durationSec = Number(els.ttDurationSelect.value) || lvl.durationSec;
-    } else {
-      state.durationSec = lvl.durationSec;
-    }
-
     if (lvl.backspaceToggleable && els.ttBackspaceToggle) {
       state.backspaceAllowed = els.ttBackspaceToggle.checked;
     } else {
@@ -796,17 +903,19 @@
     state.remainingSec = state.durationSec;
     state.typedWords = [];
     state.currentInput = "";
+    state.lastRawVal = "";
     state.totalKeystrokes = 0;
     state.correctKeystrokes = 0;
     state.wrongKeystrokes = 0;
     state.backspaceCount = 0;
+
     if (!keepPassage) {
-      state.targetWords = buildTargetWords();
+      buildInitialWords();
     }
 
-    if (els.ttHiddenInput) {
-      els.ttHiddenInput.value = "";
-      els.ttHiddenInput.disabled = false;
+    if (els.ttTypingInput) {
+      els.ttTypingInput.value = "";
+      els.ttTypingInput.disabled = false;
     }
     if (els.ttResultPanel) els.ttResultPanel.hidden = true;
     if (els.ttStartHint) els.ttStartHint.hidden = false;
@@ -818,17 +927,15 @@
   function selectLevel(id) {
     state.levelId = id;
     const lvl = getCurrentLevel();
-    if (els.ttDurationWrap) {
-      els.ttDurationWrap.hidden = !lvl.durationOptions;
-      if (lvl.durationOptions && els.ttDurationSelect) {
-        els.ttDurationSelect.value = String(lvl.durationSec);
-      }
+    if (!state.userPickedDuration) {
+      state.durationSec = lvl.defaultDurationSec;
     }
     if (els.ttBackspaceToggleWrap && els.ttBackspaceToggle) {
       els.ttBackspaceToggleWrap.hidden = !lvl.backspaceToggleable;
       els.ttBackspaceToggle.checked = lvl.backspaceAllowed;
     }
     renderLevelButtons();
+    renderDurationPills();
     resetSession(false);
     focusTypingInput();
   }
@@ -850,78 +957,112 @@
   }
 
   function focusTypingInput() {
-    if (els.ttHiddenInput && !state.finished) {
-      els.ttHiddenInput.focus({ preventScroll: true });
+    if (els.ttTypingInput && !state.finished) {
+      els.ttTypingInput.focus({ preventScroll: true });
     }
   }
 
   function handleKeyDown(e) {
     if (state.finished) return;
-    if (e.key === "Backspace") {
+    if (e.key === "Backspace" || e.key === "Delete") {
       if (!state.backspaceAllowed) {
         e.preventDefault();
         SoundEngine.playKey(true);
         return;
       }
-      if (state.started && state.currentInput.length > 0) {
+      if (state.started && state.lastRawVal.length > 0) {
         state.backspaceCount++;
       }
     }
   }
 
-  function processInputValue(rawVal) {
+  function processTextareaValue(rawVal) {
     if (state.finished) return;
-    startTimerIfNeeded();
+    let normalized = rawVal.replace(/\r?\n/g, " ");
 
-    // If user typed a trailing space, commit word
-    if (rawVal.endsWith(" ") && rawVal.trim().length > 0) {
-      const committed = rawVal.trim();
-      const target = state.targetWords[state.typedWords.length] || "";
-      state.totalKeystrokes++;
-      if (committed === target) {
-        state.correctKeystrokes++;
-        SoundEngine.playKey(false);
-      } else {
-        state.wrongKeystrokes++;
-        SoundEngine.playKey(true);
+    // If Backspace is locked in strict exam mode, disallow shrinking text
+    if (!state.backspaceAllowed && normalized.length < state.lastRawVal.length) {
+      normalized = state.lastRawVal;
+      if (els.ttTypingInput) els.ttTypingInput.value = normalized;
+      SoundEngine.playKey(true);
+      return;
+    }
+
+    if (normalized.length > 0) {
+      startTimerIfNeeded();
+    }
+
+    // Detect newly added characters for sound & keystroke accuracy
+    const prevG = segmentGraphemes(state.lastRawVal);
+    const nextG = segmentGraphemes(normalized);
+
+    if (normalized.endsWith(" ")) {
+      const tokens = normalized.trim() ? normalized.trim().split(/\s+/) : [];
+      if (tokens.length > state.typedWords.length) {
+        const justCommitted = tokens[tokens.length - 1];
+        const target = state.targetWords[state.typedWords.length] || "";
+        state.totalKeystrokes++;
+        if (justCommitted === target) {
+          state.correctKeystrokes++;
+          SoundEngine.playKey(false);
+        } else {
+          state.wrongKeystrokes++;
+          SoundEngine.playKey(true);
+        }
       }
-      state.typedWords.push(committed);
+      state.typedWords = tokens;
       state.currentInput = "";
-      if (els.ttHiddenInput) els.ttHiddenInput.value = "";
-      renderPassage();
-      updateLiveBar();
-      if (state.typedWords.length >= state.targetWords.length) {
-        finishTest();
-      }
-      return;
-    }
+    } else {
+      const parts = normalized.split(/\s+/);
+      const curr = parts.pop() || "";
+      const committed = parts.filter(Boolean);
+      state.typedWords = committed;
+      state.currentInput = curr;
 
-    // Prevent leading space on empty word
-    if (rawVal === " ") {
-      if (els.ttHiddenInput) els.ttHiddenInput.value = "";
-      return;
-    }
-
-    const prevLen = segmentGraphemes(state.currentInput).length;
-    const nextG = segmentGraphemes(rawVal);
-    if (nextG.length > prevLen) {
-      const targetWord = state.targetWords[state.typedWords.length] || "";
-      const targetG = segmentGraphemes(targetWord);
-      const addedIdx = nextG.length - 1;
-      const isOk = addedIdx < targetG.length && nextG[addedIdx] === targetG[addedIdx];
-      state.totalKeystrokes++;
-      if (isOk) {
-        state.correctKeystrokes++;
-        SoundEngine.playKey(false);
-      } else {
-        state.wrongKeystrokes++;
-        SoundEngine.playKey(true);
+      if (nextG.length > prevG.length) {
+        const targetWord = state.targetWords[state.typedWords.length] || "";
+        const targetG = segmentGraphemes(targetWord);
+        const currG = segmentGraphemes(curr);
+        const idx = currG.length - 1;
+        const isOk = idx >= 0 && idx < targetG.length && currG[idx] === targetG[idx];
+        state.totalKeystrokes++;
+        if (isOk) {
+          state.correctKeystrokes++;
+          SoundEngine.playKey(false);
+        } else {
+          state.wrongKeystrokes++;
+          SoundEngine.playKey(true);
+        }
       }
     }
 
-    state.currentInput = rawVal;
+    state.lastRawVal = normalized;
+    if (els.ttTypingInput) {
+      els.ttTypingInput.scrollTop = els.ttTypingInput.scrollHeight;
+    }
+
     renderPassage();
     updateLiveBar();
+  }
+
+  function getSkillTier(netWpm) {
+    if (netWpm >= 50) return "Exam Ready";
+    if (netWpm >= 35) return "Pro";
+    if (netWpm >= 20) return "Steady";
+    return "Beginner";
+  }
+
+  function getActionableTip(m, requiredWpm, targetAcc, passed) {
+    if (m.accuracy < targetAcc) {
+      return `Focus on hitting ${targetAcc}%+ accuracy before pushing speed — slow down slightly on punctuation and complex words.`;
+    }
+    if (m.netWpm < requiredWpm) {
+      return `Your accuracy is solid (${m.accuracy}%). Maintain a steady rhythm without pausing between words to reach ${requiredWpm}+ Net WPM.`;
+    }
+    if (passed) {
+      return "Strong balance of speed and accuracy! Try the next level or switch to 15–30 Min Exam Mock mode.";
+    }
+    return "Keep practicing daily in 10–15 minute sessions for consistent exam-hall confidence.";
   }
 
   function finishTest() {
@@ -931,7 +1072,8 @@
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
-    if (els.ttHiddenInput) els.ttHiddenInput.disabled = true;
+    if (els.ttTypingInput) els.ttTypingInput.disabled = true;
+    if (state.focusMode) toggleFocusMode(false);
 
     const m = computeMetrics();
     const lvl = getCurrentLevel();
@@ -941,9 +1083,15 @@
       : lvl.targetWpm;
     const passed = m.netWpm >= requiredWpm && m.accuracy >= lvl.targetAcc;
 
-    // Save progress & history
-    const prevBest = state.progress.bestByLevel[lvl.id];
-    if (!prevBest || m.netWpm > prevBest.netWpm) {
+    const comboKey = `${lvl.id}_${state.durationSec}`;
+    const prevComboBest = state.progress.bestByLevelDuration[comboKey];
+    const isNewPersonalBest = m.totalKeystrokes > 0 && (!prevComboBest || m.netWpm > prevComboBest.netWpm);
+    if (isNewPersonalBest) {
+      state.progress.bestByLevelDuration[comboKey] = { netWpm: m.netWpm, accuracy: m.accuracy };
+    }
+
+    const prevLvlBest = state.progress.bestByLevel[lvl.id];
+    if (!prevLvlBest || m.netWpm > prevLvlBest.netWpm) {
       state.progress.bestByLevel[lvl.id] = { netWpm: m.netWpm, accuracy: m.accuracy };
     }
     if (passed && !state.progress.passedLevels.includes(lvl.id)) {
@@ -955,6 +1103,7 @@
       ts: new Date().toISOString(),
       levelId: lvl.id,
       levelName: lvl.code,
+      durationMin: Math.round(state.durationSec / 60),
       lang: langObj.name,
       netWpm: m.netWpm,
       grossWpm: m.grossWpm,
@@ -968,33 +1117,66 @@
     SoundEngine.playChime();
     renderLevelButtons();
     renderHistory();
-    showResultPanel(m, lvl, langObj, requiredWpm, passed);
+    renderTrendBars();
+    showResultPanel(m, lvl, langObj, requiredWpm, passed, isNewPersonalBest);
   }
 
-  function showResultPanel(m, lvl, langObj, requiredWpm, passed) {
+  function showResultPanel(m, lvl, langObj, requiredWpm, passed, isNewPersonalBest) {
     if (!els.ttResultPanel) return;
     els.ttResultPanel.hidden = false;
+    els.ttResultPanel.classList.toggle("is-passed", passed);
+
     if (els.ttResultBadge) {
-      els.ttResultBadge.textContent = passed ? "PASSED" : "NEEDS PRACTICE";
+      els.ttResultBadge.textContent = passed ? "PASSED" : "KEEP PRACTICING";
       els.ttResultBadge.className = "tt-result-badge " + (passed ? "pass" : "practice");
     }
+    if (els.ttSkillTier) {
+      els.ttSkillTier.textContent = `Tier: ${getSkillTier(m.netWpm)}`;
+    }
+    if (els.ttNewBestBadge) {
+      els.ttNewBestBadge.hidden = !isNewPersonalBest;
+    }
     if (els.ttResultTitle) {
-      els.ttResultTitle.textContent = `${lvl.name} (${langObj.native})`;
+      els.ttResultTitle.textContent = `${lvl.name} • ${langObj.native} (${Math.round(state.durationSec / 60)} Min)`;
     }
-    if (els.ttResultSub) {
-      els.ttResultSub.textContent = passed
-        ? `Great job! You met the practice benchmark (${requiredWpm}+ WPM, ${lvl.targetAcc}%+ accuracy).`
-        : `Practice target for this level is ${requiredWpm}+ WPM and ${lvl.targetAcc}%+ accuracy. Keep practicing!`;
+    if (els.ttResultTip) {
+      els.ttResultTip.textContent = getActionableTip(m, requiredWpm, lvl.targetAcc, passed);
     }
-    if (els.ttResNetWpm) els.ttResNetWpm.textContent = m.netWpm + " WPM";
-    if (els.ttResGrossWpm) els.ttResGrossWpm.textContent = m.grossWpm + " WPM";
+
+    if (els.ttResNetWpm) els.ttResNetWpm.textContent = String(m.netWpm);
+    if (els.ttResGrossWpm) els.ttResGrossWpm.textContent = String(m.grossWpm);
     if (els.ttResKdph) els.ttResKdph.textContent = m.kdph.toLocaleString();
     if (els.ttResAccuracy) els.ttResAccuracy.textContent = m.accuracy + "%";
-    if (els.ttResCorrectKeys) els.ttResCorrectKeys.textContent = String(m.correctKeys);
-    if (els.ttResWrongKeys) els.ttResWrongKeys.textContent = String(m.wrongKeys);
+
+    // SVG Accuracy Ring (r=42, circumference ~ 263.89)
+    if (els.ttAccuracyRingCircle) {
+      const circ = 263.89;
+      const offset = circ - (circ * m.accuracy) / 100;
+      els.ttAccuracyRingCircle.style.strokeDashoffset = String(offset);
+      els.ttAccuracyRingCircle.style.stroke = m.accuracy >= 95 ? "#16a34a" : m.accuracy >= 85 ? "#d97706" : "#dc2626";
+    }
+    if (els.ttAccuracyRingText) {
+      els.ttAccuracyRingText.textContent = m.accuracy + "%";
+    }
+
+    // Target Speed vs Your Speed Bar
+    if (els.ttTargetSpeedBarFill) {
+      const pct = Math.min(100, Math.round((m.netWpm / Math.max(1, requiredWpm)) * 100));
+      els.ttTargetSpeedBarFill.style.width = pct + "%";
+      els.ttTargetSpeedBarFill.style.background = m.netWpm >= requiredWpm ? "#16a34a" : "#0284c7";
+    }
+    if (els.ttTargetSpeedLabel) {
+      els.ttTargetSpeedLabel.textContent = `${m.netWpm} WPM vs ${requiredWpm} WPM Target`;
+    }
+
+    if (els.ttResTotalKeys) els.ttResTotalKeys.textContent = String(m.totalKeystrokes);
+    if (els.ttResCorrectWrong) els.ttResCorrectWrong.textContent = `${m.correctKeys} / ${m.wrongKeys}`;
     if (els.ttResWordErrors) els.ttResWordErrors.textContent = String(m.wordErrors);
+    if (els.ttResExtraMissed) els.ttResExtraMissed.textContent = String(m.extraMissedChars);
     if (els.ttResBackspaces) els.ttResBackspaces.textContent = String(m.backspaces);
-    if (els.ttResTimeTaken) els.ttResTimeTaken.textContent = formatTime(Math.round(m.elapsedSec));
+    if (els.ttResTimeTaken) els.ttResTimeTaken.textContent = `${formatTime(Math.round(m.elapsedSec))} / ${Math.round(state.durationSec / 60)}m`;
+    if (els.ttResLangLevel) els.ttResLangLevel.textContent = `${langObj.name} (${lvl.code})`;
+    if (els.ttResBackspaceRule) els.ttResBackspaceRule.textContent = state.backspaceAllowed ? "Allowed" : "Strict Locked";
 
     if (els.ttNextLevelBtn) {
       els.ttNextLevelBtn.hidden = lvl.id >= LEVELS.length;
@@ -1003,101 +1185,156 @@
     if (els.ttShareWrap && window.SC_UX && typeof window.SC_UX.showWhatsAppShare === "function") {
       window.SC_UX.showWhatsAppShare(
         els.ttShareWrap,
-        `JapiKit Typing Speed Test (${m.netWpm} WPM, ${m.accuracy}% accuracy)`
+        `JapiKit Typing Speed Test (${m.netWpm} Net WPM, ${m.accuracy}% accuracy, ${m.kdph.toLocaleString()} KDPH)`
       );
     }
 
-    state.lastResult = { m, lvl, langObj, passed };
+    state.lastResult = { m, lvl, langObj, requiredWpm, passed, isNewPersonalBest };
     els.ttResultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   /* ------------------------------------------------------------------------
-     Score Card PNG Generator (HTML5 Canvas)
+     HD Certificate PNG Scorecard (HTML5 Canvas)
      ------------------------------------------------------------------------ */
   function downloadScoreCardPng() {
     if (!state.lastResult) return;
     const { m, lvl, langObj, passed } = state.lastResult;
     const canvas = document.createElement("canvas");
-    canvas.width = 960;
-    canvas.height = 540;
+    canvas.width = 1200;
+    canvas.height = 675;
     const ctx = canvas.getContext("2d");
 
-    // Background gradient
-    const grad = ctx.createLinearGradient(0, 0, 960, 540);
-    grad.addColorStop(0, "#f0f9ff");
+    // Soft studio background
+    const grad = ctx.createLinearGradient(0, 0, 1200, 675);
+    grad.addColorStop(0, "#ecfdf5");
+    grad.addColorStop(0.5, "#f0f9ff");
     grad.addColorStop(1, "#ffffff");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 960, 540);
+    ctx.fillRect(0, 0, 1200, 675);
 
-    // Border card
+    // Outer & inner certificate frames
+    ctx.strokeStyle = "#163300";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(24, 24, 1152, 627);
     ctx.strokeStyle = "#bae6fd";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(24, 24, 912, 492);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 36, 1128, 603);
 
-    // Header
+    // JapiKit emblem + Header
     ctx.fillStyle = "#163300";
-    ctx.font = "800 28px Inter, Arial, sans-serif";
-    ctx.fillText("JapiKit Typing Speed Test — Score Card", 56, 82);
+    ctx.fillRect(64, 62, 48, 48);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 24px Inter, Arial, sans-serif";
+    ctx.fillText("JK", 72, 95);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 32px Inter, Arial, sans-serif";
+    ctx.fillText("JapiKit Typing Skill Certificate", 128, 92);
 
     ctx.fillStyle = "#475569";
-    ctx.font = "600 18px Inter, Arial, sans-serif";
-    ctx.fillText(`${lvl.name} • ${langObj.name} (${langObj.native})`, 56, 118);
+    ctx.font = "600 19px Inter, Arial, sans-serif";
+    ctx.fillText(
+      `${lvl.name}  •  ${langObj.name} (${langObj.native})  •  ${Math.round(state.durationSec / 60)} Min Mode`,
+      64,
+      146
+    );
 
     // Status pill
     ctx.fillStyle = passed ? "#dcfce7" : "#fef3c7";
-    ctx.fillRect(720, 54, 184, 42);
+    ctx.fillRect(910, 64, 224, 46);
     ctx.fillStyle = passed ? "#14532d" : "#92400e";
-    ctx.font = "800 16px Inter, Arial, sans-serif";
-    ctx.fillText(passed ? "PASSED" : "NEEDS PRACTICE", 740, 81);
+    ctx.font = "800 18px Inter, Arial, sans-serif";
+    ctx.fillText(passed ? "STATUS: PASSED" : "KEEP PRACTICING", 936, 93);
 
-    // Big metric boxes
+    // 4 Primary KPI boxes
     const cards = [
       { label: "NET WPM", val: String(m.netWpm) },
-      { label: "GROSS WPM", val: String(m.grossWpm) },
       { label: "ACCURACY", val: m.accuracy + "%" },
-      { label: "KDPH", val: m.kdph.toLocaleString() }
+      { label: "KDPH", val: m.kdph.toLocaleString() },
+      { label: "GROSS WPM", val: String(m.grossWpm) }
     ];
     cards.forEach((c, idx) => {
-      const x = 56 + idx * 216;
-      const y = 160;
+      const x = 64 + idx * 272;
+      const y = 190;
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x, y, 198, 130);
+      ctx.fillRect(x, y, 250, 152);
       ctx.strokeStyle = "#cbd5e1";
       ctx.lineWidth = 2;
-      ctx.strokeRect(x, y, 198, 130);
+      ctx.strokeRect(x, y, 250, 152);
 
       ctx.fillStyle = "#64748b";
-      ctx.font = "700 14px Inter, Arial, sans-serif";
-      ctx.fillText(c.label, x + 20, y + 38);
+      ctx.font = "700 15px Inter, Arial, sans-serif";
+      ctx.fillText(c.label, x + 22, y + 42);
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "800 38px Inter, Arial, sans-serif";
-      ctx.fillText(c.val, x + 20, y + 96);
+      ctx.font = "800 46px Inter, Arial, sans-serif";
+      ctx.fillText(c.val, x + 22, y + 112);
     });
 
-    // Secondary details
-    ctx.fillStyle = "#334155";
-    ctx.font = "600 17px Inter, Arial, sans-serif";
+    // Breakdown strip
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(64, 382, 1070, 126);
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.strokeRect(64, 382, 1070, 126);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "600 18px Inter, Arial, sans-serif";
     ctx.fillText(
-      `Correct Keys: ${m.correctKeys}   |   Wrong Keys: ${m.wrongKeys}   |   Word Errors: ${m.wordErrors}   |   Backspaces: ${m.backspaces}   |   Time: ${formatTime(Math.round(m.elapsedSec))}`,
-      56,
-      356
+      `Total Keystrokes: ${m.totalKeystrokes}   |   Correct Keys: ${m.correctKeys}   |   Wrong Keys: ${m.wrongKeys}   |   Word Errors: ${m.wordErrors}`,
+      88,
+      432
+    );
+    ctx.fillText(
+      `Backspaces Used: ${m.backspaces} (${state.backspaceAllowed ? "Allowed" : "Strict Locked"})   |   Time Taken: ${formatTime(Math.round(m.elapsedSec))}   |   Tier: ${getSkillTier(m.netWpm)}`,
+      88,
+      474
     );
 
     ctx.fillStyle = "#64748b";
-    ctx.font = "500 14px Inter, Arial, sans-serif";
-    ctx.fillText("100% Client-Side Practice Tool • japikit.com/typing-speed-test/", 56, 476);
-    ctx.fillText(new Date().toLocaleDateString(), 810, 476);
+    ctx.font = "500 15px Inter, Arial, sans-serif";
+    ctx.fillText("100% Client-Side Practice Certificate • https://japikit.com/typing-speed-test/", 64, 596);
+    ctx.fillText(`Issued: ${new Date().toLocaleDateString()}`, 985, 596);
 
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
-    a.download = `japikit-typing-score-${lvl.code.toLowerCase()}-${m.netWpm}wpm.png`;
+    a.download = `japikit-typing-certificate-${lvl.code.toLowerCase()}-${m.netWpm}wpm.png`;
     a.click();
   }
 
   /* ------------------------------------------------------------------------
-     History & Support Hook
+     History & Trend Bars
      ------------------------------------------------------------------------ */
+  function renderTrendBars() {
+    if (!els.ttTrendBars) return;
+    els.ttTrendBars.innerHTML = "";
+    const recent = state.history.slice(0, 10).reverse();
+    if (!recent.length) {
+      els.ttTrendBars.textContent = "Complete a session to see your 10-attempt WPM trend.";
+      return;
+    }
+    const maxWpm = Math.max(40, ...recent.map((r) => r.netWpm));
+    recent.forEach((r) => {
+      const col = document.createElement("div");
+      col.className = "tt-trend-col";
+      col.title = `${r.levelName} (${r.lang}): ${r.netWpm} WPM, ${r.accuracy}% acc`;
+
+      const val = document.createElement("span");
+      val.className = "tt-trend-val";
+      val.textContent = String(r.netWpm);
+
+      const bar = document.createElement("div");
+      bar.className = "tt-trend-bar " + (r.passed ? "pass" : "prac");
+      bar.style.height = Math.max(14, Math.round((r.netWpm / maxWpm) * 68)) + "px";
+
+      const lbl = document.createElement("span");
+      lbl.className = "tt-trend-lbl";
+      lbl.textContent = r.levelName;
+
+      col.append(val, bar, lbl);
+      els.ttTrendBars.appendChild(col);
+    });
+  }
+
   function renderHistory() {
     if (!els.ttHistoryList) return;
     els.ttHistoryList.innerHTML = "";
@@ -1112,7 +1349,8 @@
       const row = document.createElement("div");
       row.className = "tt-history-row";
       const left = document.createElement("span");
-      left.textContent = `${item.levelName} • ${item.lang} — ${item.netWpm} WPM (${item.accuracy}% acc, ${item.kdph.toLocaleString()} KDPH)`;
+      const durLabel = item.durationMin ? `${item.durationMin}m` : "";
+      left.textContent = `${item.levelName} ${durLabel} • ${item.lang} — ${item.netWpm} WPM (${item.accuracy}% acc, ${item.kdph.toLocaleString()} KDPH)`;
       const right = document.createElement("span");
       right.className = item.passed ? "tt-hist-pass" : "tt-hist-prac";
       right.textContent = item.passed ? "Passed" : "Practice";
@@ -1142,7 +1380,28 @@
     cacheEls();
     if (!els.ttPassageDisplay) return;
 
-    // Populate Language dropdown
+    // Theme switcher
+    applyTheme(state.theme);
+    if (els.ttThemeSwitcher) {
+      els.ttThemeSwitcher.querySelectorAll("button[data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme"));
+          focusTypingInput();
+        });
+      });
+    }
+
+    // Focus mode
+    if (els.ttFocusModeBtn) {
+      els.ttFocusModeBtn.addEventListener("click", () => toggleFocusMode());
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.focusMode) {
+        toggleFocusMode(false);
+      }
+    });
+
+    // Language dropdown
     if (els.ttLangSelect) {
       els.ttLangSelect.innerHTML = "";
       LANGUAGES.forEach((l) => {
@@ -1199,12 +1458,6 @@
       });
     }
 
-    if (els.ttDurationSelect) {
-      els.ttDurationSelect.addEventListener("change", () => {
-        resetSession(false);
-        focusTypingInput();
-      });
-    }
     if (els.ttBackspaceToggle) {
       els.ttBackspaceToggle.addEventListener("change", () => {
         state.backspaceAllowed = els.ttBackspaceToggle.checked;
@@ -1212,22 +1465,20 @@
       });
     }
 
-    // Typing input handlers (supports IME composition for Indic languages)
-    if (els.ttPassageWrap) {
-      els.ttPassageWrap.addEventListener("click", focusTypingInput);
-    }
-    if (els.ttHiddenInput) {
-      els.ttHiddenInput.addEventListener("keydown", handleKeyDown);
-      els.ttHiddenInput.addEventListener("compositionstart", () => {
+    // Split-view textarea input handlers (with IME composition support)
+    els.ttPassageDisplay.addEventListener("click", focusTypingInput);
+    if (els.ttTypingInput) {
+      els.ttTypingInput.addEventListener("keydown", handleKeyDown);
+      els.ttTypingInput.addEventListener("compositionstart", () => {
         state.isComposing = true;
       });
-      els.ttHiddenInput.addEventListener("compositionend", (e) => {
+      els.ttTypingInput.addEventListener("compositionend", (e) => {
         state.isComposing = false;
-        processInputValue(e.target.value);
+        processTextareaValue(e.target.value);
       });
-      els.ttHiddenInput.addEventListener("input", (e) => {
+      els.ttTypingInput.addEventListener("input", (e) => {
         if (state.isComposing) return;
-        processInputValue(e.target.value);
+        processTextareaValue(e.target.value);
       });
     }
 
@@ -1243,6 +1494,15 @@
         state.passageIndex++;
         resetSession(false);
         focusTypingInput();
+      });
+    }
+    if (els.ttSubmitBtn) {
+      els.ttSubmitBtn.addEventListener("click", () => {
+        if (!state.started) {
+          state.started = true;
+          state.startTimeMs = Date.now() - 1000;
+        }
+        finishTest();
       });
     }
     if (els.ttRetryBtn) {
@@ -1261,9 +1521,12 @@
     if (els.ttDownloadCardBtn) {
       els.ttDownloadCardBtn.addEventListener("click", downloadScoreCardPng);
     }
+    if (els.ttPrintReportBtn) {
+      els.ttPrintReportBtn.addEventListener("click", () => window.print());
+    }
     if (els.ttResetProgressBtn) {
       els.ttResetProgressBtn.addEventListener("click", () => {
-        state.progress = { bestByLevel: {}, passedLevels: [] };
+        state.progress = { bestByLevel: {}, bestByLevelDuration: {}, passedLevels: [] };
         saveJson(STORAGE_KEY_PROGRESS, state.progress);
         renderLevelButtons();
       });
@@ -1273,11 +1536,13 @@
         state.history = [];
         saveJson(STORAGE_KEY_HISTORY, state.history);
         renderHistory();
+        renderTrendBars();
       });
     }
 
     renderSupportPlaceholder();
     renderHistory();
+    renderTrendBars();
     selectLevel(1);
   }
 
