@@ -35,3 +35,15 @@ scratch/
 *.log
 *.tmp
 chrome_*_profile/
+
+# SEO Manager Runtime Data & Private Files
+seo-manager/data/
+seo-manager/backups/
+seo-manager/.env
+seo-manager/.env.*
+!seo-manager/.env.example
+seo-manager/*.csv
+seo-manager/*credentials*.json
+seo-manager/*token*.json
+seo-manager/*report*.json
+seo-manager/*report*.csv
