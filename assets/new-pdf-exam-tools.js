@@ -44,6 +44,19 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (window.SC_UX && typeof window.SC_UX.showWhatsAppShare === "function") {
+      const toast = document.getElementById("toolToast");
+      if (toast && toast.parentNode) {
+        let shareBox = document.getElementById("scPostDownloadShare");
+        if (!shareBox) {
+          shareBox = document.createElement("div");
+          shareBox.id = "scPostDownloadShare";
+          shareBox.style.marginTop = "8px";
+          toast.parentNode.insertBefore(shareBox, toast);
+        }
+        window.SC_UX.showWhatsAppShare(shareBox, document.title.split("(")[0].trim());
+      }
+    }
   }
 
   function isProActive() {

@@ -108,6 +108,9 @@
     { id: "image-to-jpg-converter", name: "Image to JPG Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🖼️", desc: "Turn WebP, PNG, BMP or GIF images into standard JPG.", href: "/image-to-jpg-converter", isLive: true, keywords: "image to jpg webp bmp convert" },
     { id: "pdf-to-jpg-converter", name: "PDF to JPG / PNG Converter", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🖼️", desc: "Render PDF pages to JPG or PNG locally at 150 or 300 DPI.", href: "/pdf-to-jpg-converter/", isLive: true, keywords: "pdf to jpg png image converter offline 150 300 dpi" },
     { id: "exam-photo-signature-resizer", name: "Exam Photo & Signature Resizer", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🪪", desc: "Resize photos (20KB/50KB) & signatures (10-20KB) for SSC/UPSC.", href: "/exam-photo-signature-resizer/", isLive: true, keywords: "exam photo signature resizer 20kb 50kb ssc upsc banking" },
+    { id: "name-date-on-photo", name: "Name & Date on Photo", category: "PDF & Image Tools", catKey: "pdf-image", icon: "🪪", desc: "Add Name & Date of Photo (DOP) strip onto passport/exam photos.", href: "/name-date-on-photo/", isLive: true, keywords: "name date dop passport photo ssc dsssb strip", recent: true },
+    { id: "signature-background-cleaner", name: "Signature Background Cleaner", category: "PDF & Image Tools", catKey: "pdf-image", icon: "✍️", desc: "Convert dim paper signatures into crisp white or transparent PNGs.", href: "/signature-background-cleaner/", isLive: true, keywords: "signature background cleaner transparent white png scan", recent: true },
+    { id: "id-card-a4-print", name: "ID Card A4 Print Sheet", category: "PDF & Image Tools", catKey: "pdf-image", icon: "📄", desc: "Arrange front & back ID cards at real size on an A4 PDF with watermark.", href: "/id-card-a4-print/", isLive: true, keywords: "id card a4 print front back kyc watermark pdf", recent: true },
     { id: "pdf-page-organizer", name: "PDF Page Organizer", category: "PDF & Image Tools", catKey: "pdf-image", icon: "📑", desc: "Rotate, delete, reorder & stamp page numbers on PDFs locally.", href: "/pdf-page-organizer/", isLive: true, keywords: "pdf rotate delete reorder page numbers organizer offline" },
 
     // ---- 4. Text Tools (8 Dedicated Live Pages) ----
@@ -780,7 +783,7 @@
 
     const pills = document.createElement("div");
     pills.className = "sc-workspace-pills";
-    const combined = [...favIds.map((id) => ({ id, fav: true })), ...recentIds.map((id) => ({ id, fav: false }))].slice(0, 8);
+    const combined = [...favIds.map((id) => ({ id, fav: true })), ...recentIds.slice(0, 4).map((id) => ({ id, fav: false }))].slice(0, favIds.length ? 8 : 4);
     combined.forEach(({ id, fav }) => {
       const t = TOOLS_CATALOG.find((x) => x.id === id);
       if (!t) return;
@@ -1538,7 +1541,27 @@
     initDropdownNavigation();
     initLiveSearch();
     registerServiceWorker();
-    window.SC_UX = { toggleFavorite, getFavorites, getRecents, getRecentCategories, applyTheme, clearTempData };
+    function showWhatsAppShare(container, toolLabel) {
+      if (!container) return;
+      const pageUrl = window.location.href.split("#")[0];
+      const msg = `I just used ${toolLabel || "JapiKit"} (100% private in-browser tool, zero uploads): ${pageUrl}`;
+      const href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      container.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:12.5px;color:#14532d;";
+      const span = document.createElement("span");
+      span.textContent = "Found this helpful? Share with a friend:";
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Share on WhatsApp →";
+      a.style.cssText = "font-weight:700;color:#15803d;text-decoration:none;white-space:nowrap;";
+      wrap.append(span, a);
+      container.appendChild(wrap);
+    }
+
+    window.SC_UX = { toggleFavorite, getFavorites, getRecents, getRecentCategories, applyTheme, clearTempData, showWhatsAppShare };
     const saved = getSavedJapiKitLang();
     const sel = document.getElementById("headerLangSelect");
     if (sel && sel.value !== saved) {
