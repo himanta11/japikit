@@ -132,7 +132,8 @@
     { id: "random-number-generator", name: "Random Number Generator", category: "QR & Utility Tools", catKey: "qr-utility", icon: "🎲", desc: "Pick unbiased random numbers within any custom range.", href: "/random-number-generator", isLive: true, keywords: "random number rng lottery range picker" },
     { id: "uuid-generator", name: "UUID Generator", category: "QR & Utility Tools", catKey: "qr-utility", icon: "🆔", desc: "Generate single or bulk RFC-compliant v4 UUIDs instantly.", href: "/uuid-generator", isLive: true, keywords: "uuid guid v4 developer unique id" },
 
-    // ---- 6. Education Tools (5 Dedicated Live Pages) ----
+    // ---- 6. Education Tools (6 Dedicated Live Pages) ----
+    { id: "typing-speed-test", name: "Typing Speed Test", category: "Education Tools", catKey: "education", icon: "⌨️", desc: "5-level Govt exam typing test in 13 languages with live WPM, KDPH & sound.", href: "/typing-speed-test/", isLive: true, keywords: "typing speed test wpm kdph hindi assamese ssc exam mock", popular: true, recent: true, featured: true },
     { id: "cgpa-calculator", name: "CGPA Calculator", category: "Education Tools", catKey: "education", icon: "🎓", desc: "Convert semester grades and CGPA to percentage.", href: "/cgpa-calculator", isLive: true, keywords: "cgpa sgpa college university grade percentage", recent: true, featured: true },
     { id: "gpa-calculator", name: "GPA Calculator", category: "Education Tools", catKey: "education", icon: "📚", desc: "Compute weighted 4.0 and 10.0 scale GPA accurately.", href: "/gpa-calculator", isLive: true, keywords: "gpa credit hours academic grade point" },
     { id: "marks-calculator", name: "Marks Calculator", category: "Education Tools", catKey: "education", icon: "✏️", desc: "Total exam subject marks and overall division fast.", href: "/marks-calculator", isLive: true, keywords: "marks exam score total student school" },

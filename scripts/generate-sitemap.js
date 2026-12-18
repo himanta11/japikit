@@ -15,7 +15,8 @@ const EXCLUDE_DIRS = new Set([
   "temp",
   "scratch",
   "templates",
-  "ai-assistant"
+  "ai-assistant",
+  "seo-manager"
 ]);
 
 const LANG_HOME_RE = /^\/(hi|es|fr|de|pt|ja|ru|it|id|zh|ko|bn|ta)\/$/;
