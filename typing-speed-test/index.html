@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-sc-root-prefix="../">
+<html lang="en" data-sc-root-prefix="/">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,14 +8,28 @@
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="" />
   <link rel="canonical" href="https://japikit.com/typing-speed-test/" />
+  <link rel="alternate" hreflang="en" href="https://japikit.com/typing-speed-test/" />
+  <link rel="alternate" hreflang="hi" href="https://japikit.com/typing-speed-test/hindi/" />
+  <link rel="alternate" hreflang="as" href="https://japikit.com/typing-speed-test/assamese/" />
+  <link rel="alternate" hreflang="bn" href="https://japikit.com/typing-speed-test/bengali/" />
+  <link rel="alternate" hreflang="mr" href="https://japikit.com/typing-speed-test/marathi/" />
+  <link rel="alternate" hreflang="pa" href="https://japikit.com/typing-speed-test/punjabi/" />
+  <link rel="alternate" hreflang="gu" href="https://japikit.com/typing-speed-test/gujarati/" />
+  <link rel="alternate" hreflang="ta" href="https://japikit.com/typing-speed-test/tamil/" />
+  <link rel="alternate" hreflang="te" href="https://japikit.com/typing-speed-test/telugu/" />
+  <link rel="alternate" hreflang="kn" href="https://japikit.com/typing-speed-test/kannada/" />
+  <link rel="alternate" hreflang="ml" href="https://japikit.com/typing-speed-test/malayalam/" />
+  <link rel="alternate" hreflang="or" href="https://japikit.com/typing-speed-test/odia/" />
+  <link rel="alternate" hreflang="ur" href="https://japikit.com/typing-speed-test/urdu/" />
+  <link rel="alternate" hreflang="x-default" href="https://japikit.com/typing-speed-test/" />
   <meta name="theme-color" content="#F0F9FF" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="icon" href="../favicon.ico?v=20261209d" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261209d" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=20261209d" />
-  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=20261209d" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=20261209d" />
-  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="icon" href="/favicon.ico?v=20261209d" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261209d" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261209d" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261209d" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261209d" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JapiKit" />
   <meta property="og:title" content="Free Typing Test: SSC, Railway, ADRE &amp; State Govt Exams" />
@@ -42,8 +56,8 @@
     .pro-label-mobile { display: none; }
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
-  <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../assets/tool-page.css" />
+  <link rel="stylesheet" href="/assets/platform-shell.css?v=20261216a" />
+  <link rel="stylesheet" href="/assets/tool-page.css" />
   <style>
     /* Studio-grade outer ambient canvas */
     body[data-tt-page-theme="studio-light"] {
@@ -316,6 +330,16 @@
     .tt-formula-table th, .tt-formula-table td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:left; }
     .tt-formula-table th { background:#f0f9ff; color:#0f172a; font-weight:700; }
 
+    /* Regional Language Hub Grid */
+    .tt-lang-hub { background:var(--tt-card-bg, #ffffff); border:1px solid var(--tt-card-border, #cbd5e1); border-radius:16px; padding:18px 20px; margin-bottom:24px; }
+    body[data-tt-page-theme="focus-dark"] .tt-lang-hub { background:#111827; border-color:#1E293B; color:#F8FAFC; }
+    .tt-lang-hub h2 { font-size:1.08rem; margin-bottom:10px; }
+    .tt-lang-grid { display:flex; flex-wrap:wrap; gap:8px; }
+    .tt-lang-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-size:12.5px; font-weight:700; text-decoration:none; transition:all 0.15s ease; }
+    body[data-tt-page-theme="focus-dark"] .tt-lang-pill { background:#162033; border-color:#263449; color:#CBD5E1; }
+    .tt-lang-pill:hover { border-color:#10B981; color:#10B981; }
+    .tt-lang-pill.active { background:#10B981; border-color:#10B981; color:#042F2E; }
+
     @media (max-width: 820px) {
       .tt-level-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tt-live-bar { grid-template-columns:repeat(3, minmax(0, 1fr)); }
@@ -342,7 +366,7 @@
   <nav class="ag-nav" id="mainNav" aria-label="Primary Navigation">
     <div class="ag-nav-inner">
       <a href="/" class="ag-brand" aria-label="JapiKit Home">
-        <img src="../assets/japikit-logo-64.png?v=20261209d" alt="JapiKit logo" width="34" height="34" class="ag-brand-mark" />
+        <img src="/assets/japikit-logo-64.png?v=20261209d" alt="JapiKit logo" width="34" height="34" class="ag-brand-mark" />
         <span>JapiKit</span>
       </a>
 
@@ -485,7 +509,7 @@
       </div>
     </header>
 
-    <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="focus-dark" aria-label="Typing Speed Test Studio">
+    <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="focus-dark" data-default-lang="en" aria-label="Typing Speed Test Studio">
       <div class="tt-top-controls">
         <div>
           <strong style="font-size:14px;">Govt Exam Level &amp; Studio Controls</strong>
@@ -659,12 +683,31 @@
       </section>
     </section>
 
+    <section class="tt-lang-hub" aria-label="Practice Typing in Your Language">
+      <h2>Practice Typing in Your Language (13 Dedicated Pages)</h2>
+      <div class="tt-lang-grid">
+        <a href="/typing-speed-test/" class="tt-lang-pill active" aria-current="page">English</a>
+        <a href="/typing-speed-test/hindi/" class="tt-lang-pill">Hindi · हिन्दी</a>
+        <a href="/typing-speed-test/assamese/" class="tt-lang-pill">Assamese · অসমীয়া</a>
+        <a href="/typing-speed-test/bengali/" class="tt-lang-pill">Bengali · বাংলা</a>
+        <a href="/typing-speed-test/marathi/" class="tt-lang-pill">Marathi · मराठी</a>
+        <a href="/typing-speed-test/punjabi/" class="tt-lang-pill">Punjabi · ਪੰਜਾਬੀ</a>
+        <a href="/typing-speed-test/gujarati/" class="tt-lang-pill">Gujarati · ગુજરાતી</a>
+        <a href="/typing-speed-test/tamil/" class="tt-lang-pill">Tamil · தமிழ்</a>
+        <a href="/typing-speed-test/telugu/" class="tt-lang-pill">Telugu · తెలుగు</a>
+        <a href="/typing-speed-test/kannada/" class="tt-lang-pill">Kannada · ಕನ್ನಡ</a>
+        <a href="/typing-speed-test/malayalam/" class="tt-lang-pill">Malayalam · മലയാളം</a>
+        <a href="/typing-speed-test/odia/" class="tt-lang-pill">Odia · ଓଡ଼ିଆ</a>
+        <a href="/typing-speed-test/urdu/" class="tt-lang-pill">Urdu · اردو</a>
+      </div>
+    </section>
+
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
         <h2 id="scAiSeoHeading">How the 5-Level Govt Exam Typing Test Works</h2>
         <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Uploads</span>
       </div>
-      <p class="sc-ai-def">Whether you are preparing for SSC CGL/CHSL, Railway RRB NTPC, ADRE (Assam Direct Recruitment Examination / SLRC Grade III &amp; Junior Assistant), High Court Clerk, or State PSC skill tests, consistent accuracy under real time limits matters most. Build speed step-by-step across five structured levels and 3 to 30-minute sessions without creating an account. All exam speed and duration criteria shown are typical practice benchmarks — always verify official notifications.</p>
+      <p class="sc-ai-def">Whether you are preparing for SSC CGL/CHSL, Railway RRB NTPC, ADRE (Assam Direct Recruitment Examination / SLRC Grade III &amp; Junior Assistant), High Court Clerk, or State PSC skill tests, consistent accuracy under real time limits matters most. Build speed step-by-step across five structured levels and 3 to 30-minute sessions without creating an account — or jump straight to dedicated <a href="/typing-speed-test/hindi/">Hindi</a>, <a href="/typing-speed-test/assamese/">Assamese</a>, <a href="/typing-speed-test/bengali/">Bengali</a>, <a href="/typing-speed-test/marathi/">Marathi</a>, <a href="/typing-speed-test/tamil/">Tamil</a>, and <a href="/typing-speed-test/telugu/">Telugu</a> typing pages. All exam speed and duration criteria shown are typical practice benchmarks — always verify official notifications.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card"><div class="sc-ai-example-title">1. Pick Level, Duration &amp; Language</div><p>Choose from Level 1 (Beginner) to Level 5 (Exam Mock), set 3–30 minutes, and select English, Hindi, Assamese, or 10 regional languages.</p></div>
         <div class="sc-ai-example-card"><div class="sc-ai-example-title">2. Type in Comfortable Split-View</div><p>Read the highlighted passage above and type in the large input box below with live Net WPM, KDPH, Accuracy, and Web Audio key feedback.</p></div>
@@ -778,7 +821,7 @@
       <div class="sc-footer-platform-grid">
         <div>
           <a href="/" class="ag-brand">
-            <img src="../assets/japikit-logo-64.png?v=20261209d" alt="JapiKit logo" width="34" height="34" class="ag-brand-mark" />
+            <img src="/assets/japikit-logo-64.png?v=20261209d" alt="JapiKit logo" width="34" height="34" class="ag-brand-mark" />
             <span>JapiKit</span>
           </a>
           <p class="sc-footer-tagline">
@@ -838,10 +881,10 @@
   </footer>
 
   <script>window.SC_TOOL_ID = "typing-speed-test";</script>
-  <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261218a"></script>
-  <script src="../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../assets/seo-analytics.js?v=20261209e"></script>
-  <script src="../assets/typing-test-engine.js?v=20261218c"></script>
+  <script src="/assets/i18n-14.js?v=20261209b"></script>
+  <script src="/assets/platform-shell.js?v=20261218a"></script>
+  <script src="/assets/pro-manager.js?v=20261209b"></script>
+  <script src="/assets/seo-analytics.js?v=20261209e"></script>
+  <script src="/assets/typing-test-engine.js?v=20261218d"></script>
 </body>
 </html>

@@ -103,7 +103,7 @@
 | **CGPA to Percentage Calculator** | 10-point CGPA/SGPA to percentage converter | [https://japikit.com/cgpa-calculator](https://japikit.com/cgpa-calculator) |
 | **Marks Calculator** | Total subject marks, percentage & exam division calculator | [https://japikit.com/marks-calculator](https://japikit.com/marks-calculator) |
 | **Study Time Calculator** | Plan daily study blocks and exam revision schedules | [https://japikit.com/study-time-calculator](https://japikit.com/study-time-calculator) |
-| **Typing Speed Test** | Dark Studio Govt exam typing test (SSC, Railway, ADRE, State Govt) in 13 languages with live WPM, KDPH & sound | [https://japikit.com/typing-speed-test/](https://japikit.com/typing-speed-test/) |
+| **Typing Speed Test (13 Languages)** | Dark Studio Govt exam typing test (SSC, Railway, ADRE, State Govt) with dedicated pages for English, Hindi, Assamese, Bengali, Marathi, Punjabi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia & Urdu | [https://japikit.com/typing-speed-test/](https://japikit.com/typing-speed-test/) |
 
 ---
 

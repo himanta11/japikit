@@ -1562,6 +1562,13 @@
       }
     });
 
+    // Resolve page default language from data-default-lang (overrides any stale state)
+    const rawDefaultLang = (els.ttStudioShell && els.ttStudioShell.getAttribute("data-default-lang")) || document.documentElement.getAttribute("lang") || "en";
+    const normDefaultLang = rawDefaultLang.toLowerCase().split("-")[0].trim();
+    if (LANGUAGES.some((l) => l.code === normDefaultLang)) {
+      state.lang = normDefaultLang;
+    }
+
     // Language dropdown
     if (els.ttLangSelect) {
       els.ttLangSelect.innerHTML = "";
@@ -1572,6 +1579,8 @@
         els.ttLangSelect.appendChild(opt);
       });
       els.ttLangSelect.value = state.lang;
+      const initLangObj = getCurrentLang();
+      if (els.ttIndicNote) els.ttIndicNote.hidden = !initLangObj.indic;
       els.ttLangSelect.addEventListener("change", () => {
         state.lang = els.ttLangSelect.value;
         const langObj = getCurrentLang();
