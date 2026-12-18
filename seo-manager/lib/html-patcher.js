@@ -1,5 +1,6 @@
 "use strict";
 
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -8,6 +9,11 @@ const ROOT = path.resolve(BASE_DIR, "..");
 const BACKUPS_DIR = path.join(BASE_DIR, "backups");
 const DATA_DIR = path.join(BASE_DIR, "data");
 const CHANGELOG_PATH = path.join(DATA_DIR, "change-log.json");
+
+const FORBIDDEN_SEGMENTS = new Set([".git", "node_modules", "seo-manager", "data", "backups"]);
+const V2_BACKUP_ID_RE = /^v2~([A-Za-z0-9_-]+)\.(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z(?:-\d+)?)\.bak$/;
+const LEGACY_BACKUP_ID_RE = /^([a-zA-Z0-9._-]+)\.(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z(?:-\d+)?)\.bak$/;
+const SHA256_LINE_RE = /^([a-f0-9]{64})(?:\s+\S.*)?$/i;
 
 function escAttr(s) {
   return String(s || "")
@@ -24,11 +30,179 @@ function escHtmlText(s) {
     .replace(/>/g, "&gt;");
 }
 
+function hasTraversalSegment(targetPath) {
+  return targetPath.split(/[\\/]+/).some((seg) => seg === "..");
+}
+
+function isInsideBase(baseDir, candidatePath) {
+  const rel = path.relative(baseDir, candidatePath);
+  return Boolean(rel) && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
+
+function resolveInsideDir(baseDir, targetPath) {
+  if (typeof targetPath !== "string" || !targetPath.trim() || targetPath.includes("\0")) {
+    throw new Error("Invalid file path");
+  }
+  if (hasTraversalSegment(targetPath)) {
+    throw new Error("Path traversal segment '..' is forbidden");
+  }
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.isAbsolute(targetPath)
+    ? path.resolve(targetPath)
+    : path.resolve(resolvedBase, targetPath);
+
+  if (!isInsideBase(resolvedBase, resolvedTarget)) {
+    throw new Error("Path escapes allowed directory");
+  }
+  if (!fs.existsSync(resolvedTarget)) {
+    throw new Error("Target file does not exist: " + targetPath);
+  }
+
+  const realBase = fs.realpathSync(resolvedBase);
+  const realTarget = fs.realpathSync(resolvedTarget);
+  if (!isInsideBase(realBase, realTarget)) {
+    throw new Error("Symlink target escapes allowed directory");
+  }
+
+  return {
+    realBase,
+    realTarget,
+    rel: path.relative(realBase, realTarget).replace(/\\/g, "/")
+  };
+}
+
+function getSafeBackupsDir(createIfMissing = false) {
+  if (createIfMissing && !fs.existsSync(BACKUPS_DIR)) {
+    fs.mkdirSync(BACKUPS_DIR, { recursive: true });
+  }
+  if (!fs.existsSync(BACKUPS_DIR)) {
+    return null;
+  }
+  const lstat = fs.lstatSync(BACKUPS_DIR);
+  if (lstat.isSymbolicLink()) {
+    throw new Error("Backup directory symlink is forbidden");
+  }
+  const realRoot = fs.realpathSync(ROOT);
+  const realBase = fs.realpathSync(BASE_DIR);
+  const realBackups = fs.realpathSync(BACKUPS_DIR);
+  if (!isInsideBase(realRoot, realBase) || !isInsideBase(realBase, realBackups)) {
+    throw new Error("Backup directory escapes allowed workspace");
+  }
+  if (!fs.statSync(realBackups).isDirectory()) {
+    throw new Error("Backup path is not a directory");
+  }
+  return realBackups;
+}
+
 function resolveTargetFile(relOrAbs) {
-  const full = path.isAbsolute(relOrAbs) ? path.normalize(relOrAbs) : path.resolve(ROOT, relOrAbs);
-  if (!full.startsWith(ROOT)) throw new Error("Path escapes workspace root");
-  if (!fs.existsSync(full)) throw new Error("Target file does not exist: " + relOrAbs);
-  return full;
+  const { realTarget, rel } = resolveInsideDir(ROOT, relOrAbs);
+  const segments = rel.split("/").filter(Boolean);
+  if (segments.some((seg) => FORBIDDEN_SEGMENTS.has(seg))) {
+    throw new Error("Access to restricted directory is forbidden: " + rel);
+  }
+  if (path.extname(realTarget).toLowerCase() !== ".html") {
+    throw new Error("Unsupported file type: only .html files are allowed");
+  }
+  if (!fs.statSync(realTarget).isFile()) {
+    throw new Error("Target path is not a regular file: " + rel);
+  }
+  return realTarget;
+}
+
+function sha256Buffer(buf) {
+  return crypto.createHash("sha256").update(buf).digest("hex");
+}
+
+function atomicReplaceFile(targetPath, dataBuf) {
+  const dir = path.dirname(targetPath);
+  const base = path.basename(targetPath);
+  const tmpPath = path.join(dir, `.${base}.tmp-${process.pid}-${crypto.randomBytes(6).toString("hex")}`);
+  try {
+    fs.writeFileSync(tmpPath, dataBuf, { flag: "wx" });
+    fs.renameSync(tmpPath, targetPath);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {}
+    throw err;
+  }
+}
+
+function isValidRelativeTarget(rel) {
+  if (!rel || typeof rel !== "string" || rel.includes("\0") || rel.startsWith("/") || rel.endsWith("/")) {
+    return false;
+  }
+  const segs = rel.split("/");
+  if (segs.some((s) => !s || s === "." || s === ".." || FORBIDDEN_SEGMENTS.has(s))) {
+    return false;
+  }
+  return rel.toLowerCase().endsWith(".html");
+}
+
+function decodeLegacyBackupTarget(encoded) {
+  const parts = encoded.split("__");
+  if (parts.some((p) => !p)) {
+    throw new Error("Malformed legacy backup target path");
+  }
+  const directRel = parts.join("/");
+  if (!isValidRelativeTarget(directRel)) {
+    throw new Error("Invalid legacy backup target path");
+  }
+  if (parts.length > 1) {
+    if (parts.length - 1 > 6) {
+      throw new Error("Ambiguous or unsupported legacy backup ID (too many segments): " + encoded);
+    }
+    // Exhaustively check if an alternative interpretation with literal "__" also exists on disk
+    let validAltCount = 0;
+    const total = 1 << (parts.length - 1);
+    for (let mask = 0; mask < total; mask++) {
+      let candidate = parts[0];
+      for (let i = 0; i < parts.length - 1; i++) {
+        candidate += ((mask >> i) & 1 ? "__" : "/") + parts[i + 1];
+      }
+      if (isValidRelativeTarget(candidate)) {
+        try {
+          resolveTargetFile(candidate);
+          validAltCount++;
+        } catch {}
+      }
+      if (validAltCount > 1) {
+        throw new Error("Ambiguous legacy backup ID: " + encoded);
+      }
+    }
+  }
+  return directRel;
+}
+
+function parseBackupId(backupId) {
+  if (typeof backupId !== "string" || !backupId.trim() || backupId.includes("\0") || backupId.includes("/") || backupId.includes("\\") || backupId.includes("..")) {
+    throw new Error("Invalid backup ID format");
+  }
+
+  const v2Match = V2_BACKUP_ID_RE.exec(backupId);
+  if (v2Match) {
+    let rel;
+    try {
+      rel = Buffer.from(v2Match[1], "base64url").toString("utf8");
+    } catch {
+      throw new Error("Invalid backup ID encoding");
+    }
+    if (Buffer.from(rel, "utf8").toString("base64url") !== v2Match[1]) {
+      throw new Error("Non-canonical or malformed backup ID encoding");
+    }
+    if (!isValidRelativeTarget(rel)) {
+      throw new Error("Invalid backup target path");
+    }
+    return { safeId: backupId, rel, format: "v2" };
+  }
+
+  const legacyMatch = LEGACY_BACKUP_ID_RE.exec(backupId);
+  if (legacyMatch && !backupId.startsWith("v2~")) {
+    const rel = decodeLegacyBackupTarget(legacyMatch[1]);
+    return { safeId: backupId, rel, format: "legacy" };
+  }
+
+  throw new Error("Invalid backup ID format");
 }
 
 function extractCurrentSeo(html) {
@@ -182,26 +356,66 @@ function applyHtmlPatch(relOrAbs, updates, opts = {}) {
     throw new Error("Explicit confirmSave: true is required before modifying any file.");
   }
   const full = resolveTargetFile(relOrAbs);
-  const origHtml = fs.readFileSync(full, "utf8");
+  const origBuf = fs.readFileSync(full);
   const preview = previewHtmlPatch(full, updates);
   if (!preview.hasChanges) {
     return { status: "NO_CHANGES", file: preview.file, backupId: null };
   }
 
-  fs.mkdirSync(BACKUPS_DIR, { recursive: true });
+  const safeBackupsDir = getSafeBackupsDir(true);
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const safeName = preview.file.replace(/[\\/]/g, "__");
-  const backupId = `${safeName}.${ts}.bak`;
-  const backupPath = path.join(BACKUPS_DIR, backupId);
+  const encodedRel = Buffer.from(preview.file, "utf8").toString("base64url");
+  const sha256 = sha256Buffer(origBuf);
 
-  fs.writeFileSync(backupPath, origHtml, "utf8");
-  fs.writeFileSync(full, preview.nextHtml, "utf8");
+  let backupId = null;
+  let backupPath = null;
+  let checksumPath = null;
+
+  for (let suffix = 0; suffix < 1000; suffix++) {
+    const candidateId = suffix === 0
+      ? `v2~${encodedRel}.${ts}.bak`
+      : `v2~${encodedRel}.${ts}-${suffix}.bak`;
+    if (!V2_BACKUP_ID_RE.test(candidateId)) {
+      throw new Error("Generated backup ID failed validation");
+    }
+    const candidateBackupPath = path.join(safeBackupsDir, candidateId);
+    const candidateChecksumPath = `${candidateBackupPath}.sha256`;
+
+    try {
+      fs.writeFileSync(candidateBackupPath, origBuf, { flag: "wx" });
+    } catch (err) {
+      if (err && err.code === "EEXIST") continue;
+      throw err;
+    }
+
+    try {
+      fs.writeFileSync(candidateChecksumPath, `${sha256}  ${candidateId}\n`, { flag: "wx" });
+      backupId = candidateId;
+      backupPath = candidateBackupPath;
+      checksumPath = candidateChecksumPath;
+      break;
+    } catch (err) {
+      try {
+        if (fs.existsSync(candidateBackupPath)) fs.unlinkSync(candidateBackupPath);
+      } catch {}
+      if (err && err.code === "EEXIST") continue;
+      throw err;
+    }
+  }
+
+  if (!backupId || !backupPath || !checksumPath) {
+    throw new Error("Unable to allocate unique exclusive backup file");
+  }
+
+  const writeTarget = resolveTargetFile(full);
+  atomicReplaceFile(writeTarget, Buffer.from(preview.nextHtml, "utf8"));
 
   appendChangeLog({
     timestamp: new Date().toISOString(),
     action: "html_patch",
     file: preview.file,
     backupId,
+    sha256,
     changedFields: preview.changedFields.map((c) => c.field)
   });
 
@@ -209,21 +423,37 @@ function applyHtmlPatch(relOrAbs, updates, opts = {}) {
     status: "SAVED",
     file: preview.file,
     backupId,
+    sha256,
     changedFields: preview.changedFields,
     warnings: preview.warnings
   };
 }
 
 function listBackups() {
-  if (!fs.existsSync(BACKUPS_DIR)) return [];
-  return fs.readdirSync(BACKUPS_DIR)
-    .filter((f) => f.endsWith(".bak"))
+  const safeBackupsDir = getSafeBackupsDir(false);
+  if (!safeBackupsDir) return [];
+  return fs.readdirSync(safeBackupsDir)
+    .filter((f) => V2_BACKUP_ID_RE.test(f) || LEGACY_BACKUP_ID_RE.test(f))
     .sort()
     .reverse()
-    .map((id) => {
-      const stat = fs.statSync(path.join(BACKUPS_DIR, id));
-      const rel = id.replace(/\.[^.]+\.bak$/, "").replace(/__/g, "/");
-      return { backupId: id, targetFile: rel, size: stat.size, createdAt: stat.mtime.toISOString() };
+    .flatMap((id) => {
+      try {
+        const { realTarget } = resolveInsideDir(safeBackupsDir, id);
+        if (!fs.statSync(realTarget).isFile()) return [];
+        const stat = fs.statSync(realTarget);
+        const { rel, format } = parseBackupId(id);
+        const hasChecksum = fs.existsSync(`${realTarget}.sha256`);
+        return [{
+          backupId: id,
+          targetFile: rel,
+          format,
+          size: stat.size,
+          createdAt: stat.mtime.toISOString(),
+          hasChecksum
+        }];
+      } catch {
+        return [];
+      }
     });
 }
 
@@ -231,25 +461,66 @@ function restoreBackup(backupId, opts = {}) {
   if (opts.confirmRestore !== true) {
     throw new Error("Explicit confirmRestore: true is required to restore a backup.");
   }
-  const safeId = path.basename(backupId);
-  const backupPath = path.join(BACKUPS_DIR, safeId);
-  if (!fs.existsSync(backupPath)) throw new Error("Backup not found: " + safeId);
+  const safeBackupsDir = getSafeBackupsDir(false);
+  if (!safeBackupsDir) {
+    throw new Error("Backup directory does not exist");
+  }
 
-  const rel = safeId.replace(/\.[^.]+\.bak$/, "").replace(/__/g, "/");
-  const targetFull = path.resolve(ROOT, rel);
-  if (!targetFull.startsWith(ROOT)) throw new Error("Invalid backup target path");
+  const { safeId, rel, format } = parseBackupId(backupId);
+  const { realTarget: backupPath } = resolveInsideDir(safeBackupsDir, safeId);
+  if (!fs.statSync(backupPath).isFile()) {
+    throw new Error("Backup is not a regular file: " + safeId);
+  }
 
-  const content = fs.readFileSync(backupPath, "utf8");
-  fs.writeFileSync(targetFull, content, "utf8");
+  resolveTargetFile(rel);
+  const contentBuf = fs.readFileSync(backupPath);
+  const actualSha256 = sha256Buffer(contentBuf);
+
+  const checksumFileName = `${safeId}.sha256`;
+  const checksumCandidate = path.join(safeBackupsDir, checksumFileName);
+  let integrity = "unverified";
+  let warning = null;
+
+  if (fs.existsSync(checksumCandidate)) {
+    const checksumResolved = resolveInsideDir(safeBackupsDir, checksumFileName);
+    if (!fs.statSync(checksumResolved.realTarget).isFile()) {
+      throw new Error("Backup checksum path is not a regular file: " + safeId);
+    }
+    const rawLine = fs.readFileSync(checksumResolved.realTarget, "utf8").trim();
+    const m = SHA256_LINE_RE.exec(rawLine);
+    if (!m) {
+      throw new Error("Backup checksum file is malformed for: " + safeId);
+    }
+    const expectedSha256 = m[1].toLowerCase();
+    if (actualSha256 !== expectedSha256) {
+      throw new Error("Backup integrity check failed (SHA-256 mismatch) for: " + safeId);
+    }
+    integrity = "verified";
+  } else {
+    warning = `Backup (${format}) has no SHA-256 checksum; integrity could not be verified.`;
+  }
+
+  const targetFull = resolveTargetFile(rel);
+  atomicReplaceFile(targetFull, contentBuf);
 
   appendChangeLog({
     timestamp: new Date().toISOString(),
     action: "restore_backup",
     file: rel,
-    backupId: safeId
+    backupId: safeId,
+    integrity,
+    sha256: actualSha256
   });
 
-  return { status: "RESTORED", file: rel, backupId: safeId };
+  const res = {
+    status: "RESTORED",
+    file: rel,
+    backupId: safeId,
+    integrity,
+    sha256: actualSha256
+  };
+  if (warning) res.warning = warning;
+  return res;
 }
 
 module.exports = {

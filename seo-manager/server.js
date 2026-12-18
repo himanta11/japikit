@@ -15,10 +15,21 @@ const { getGitStatus, runNpmCheck, createSeoBranch, prepareCommit } = require(".
 
 const HOST = "127.0.0.1";
 const PORT = 4321;
+const EXPECTED_HOST = `${HOST}:${PORT}`;
+const EXPECTED_ORIGIN = `http://${HOST}:${PORT}`;
+const MAX_JSON_BYTES = 2 * 1024 * 1024;
 const BASE_DIR = __dirname;
 const PUBLIC_DIR = path.join(BASE_DIR, "public");
 const DATA_DIR = path.join(BASE_DIR, "data");
 const INVENTORY_PATH = path.join(DATA_DIR, "seo-inventory.json");
+const FORBIDDEN_ROOT_DIRS = new Set(["seo-manager", ".git", "node_modules"]);
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -76,14 +87,123 @@ function getInventory() {
   return buildInventory();
 }
 
+function resolveInsideDir(baseDir, targetPath) {
+  if (typeof targetPath !== "string" || !targetPath.trim() || targetPath.includes("\0")) {
+    return null;
+  }
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, targetPath);
+  const rel = path.relative(resolvedBase, resolvedTarget);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return null;
+  }
+  return { resolvedBase, resolvedTarget, rel };
+}
+
+function resolveSafeHtmlTarget(file) {
+  if (typeof file !== "string" || !file.trim()) {
+    throw new HttpError(400, "Target file path is required");
+  }
+  if (path.isAbsolute(file)) {
+    throw new HttpError(400, "Absolute file paths are not allowed");
+  }
+  const resolved = resolveInsideDir(ROOT, file);
+  if (!resolved) {
+    throw new HttpError(403, "Path traversal outside workspace root is forbidden");
+  }
+  const firstSegment = resolved.rel.split(path.sep)[0];
+  if (FORBIDDEN_ROOT_DIRS.has(firstSegment)) {
+    throw new HttpError(403, "Access to internal or restricted directories is forbidden");
+  }
+  if (path.extname(resolved.resolvedTarget).toLowerCase() !== ".html") {
+    throw new HttpError(400, "Unsupported file type: only .html files are allowed");
+  }
+  if (!fs.existsSync(resolved.resolvedTarget) || !fs.statSync(resolved.resolvedTarget).isFile()) {
+    throw new HttpError(404, "File not found");
+  }
+  const realBase = fs.realpathSync(resolved.resolvedBase);
+  const realTarget = fs.realpathSync(resolved.resolvedTarget);
+  const realRel = path.relative(realBase, realTarget);
+  if (!realRel || realRel.startsWith("..") || path.isAbsolute(realRel)) {
+    throw new HttpError(403, "Symlink target escapes workspace root");
+  }
+  return realTarget;
+}
+
+function requireJsonContentType(req) {
+  const ct = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (ct !== "application/json") {
+    throw new HttpError(415, "Content-Type must be application/json");
+  }
+}
+
+function validateRequestSecurity(req, pathname) {
+  const host = String(req.headers.host || "").trim().toLowerCase();
+  if (host !== EXPECTED_HOST) {
+    throw new HttpError(403, "Invalid Host header");
+  }
+
+  const isApi = pathname.startsWith("/api/");
+  const origin = req.headers.origin;
+
+  if (req.method === "OPTIONS") {
+    throw new HttpError(405, "Method Not Allowed");
+  }
+
+  if (origin !== undefined && origin !== EXPECTED_ORIGIN) {
+    throw new HttpError(403, "Cross-origin request rejected");
+  }
+
+  if (isApi && req.method === "POST") {
+    if (!origin || origin !== EXPECTED_ORIGIN) {
+      throw new HttpError(403, "Missing or untrusted Origin header");
+    }
+  }
+}
+
 function readJsonBody(req) {
+  requireJsonContentType(req);
   return new Promise((resolve, reject) => {
-    let raw = "";
-    req.on("data", (c) => { raw += c; if (raw.length > 2e6) reject(new Error("Payload too large")); });
-    req.on("end", () => {
-      try { resolve(raw ? JSON.parse(raw) : {}); } catch (e) { reject(e); }
+    const chunks = [];
+    let totalBytes = 0;
+    let settled = false;
+    let oversized = false;
+
+    const fail = (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    };
+
+    req.on("data", (chunk) => {
+      if (oversized || settled) return;
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_JSON_BYTES) {
+        oversized = true;
+        chunks.length = 0;
+        fail(new HttpError(413, "Payload too large"));
+        return;
+      }
+      chunks.push(chunk);
     });
-    req.on("error", reject);
+
+    req.on("end", () => {
+      if (oversized || settled) return;
+      settled = true;
+      try {
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+          reject(new HttpError(400, "JSON body must be an object"));
+          return;
+        }
+        resolve(parsed);
+      } catch {
+        reject(new HttpError(400, "Invalid JSON payload"));
+      }
+    });
+
+    req.on("error", (err) => fail(new HttpError(400, err.message || "Request stream error")));
   });
 }
 
@@ -93,10 +213,17 @@ function sendJson(res, status, data) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const urlObj = new URL(req.url || "/", `http://${HOST}:${PORT}`);
+  let urlObj;
+  try {
+    urlObj = new URL(req.url || "/", EXPECTED_ORIGIN);
+  } catch {
+    return sendJson(res, 400, { error: "Malformed request URL" });
+  }
   const pathname = urlObj.pathname;
 
   try {
+    validateRequestSecurity(req, pathname);
+
     if (pathname === "/api/inventory" && req.method === "GET") {
       return sendJson(res, 200, getInventory());
     }
@@ -105,17 +232,18 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === "/api/page-seo" && req.method === "GET") {
       const file = urlObj.searchParams.get("file") || "";
-      const full = path.resolve(ROOT, file);
-      if (!full.startsWith(ROOT) || !fs.existsSync(full)) return sendJson(res, 404, { error: "File not found" });
-      return sendJson(res, 200, { file, seo: extractCurrentSeo(fs.readFileSync(full, "utf8")) });
+      const safeFull = resolveSafeHtmlTarget(file);
+      return sendJson(res, 200, { file, seo: extractCurrentSeo(fs.readFileSync(safeFull, "utf8")) });
     }
     if (pathname === "/api/preview-html" && req.method === "POST") {
       const body = await readJsonBody(req);
+      resolveSafeHtmlTarget(body.file);
       const preview = previewHtmlPatch(body.file, body.updates);
       return sendJson(res, 200, { file: preview.file, hasChanges: preview.hasChanges, changedFields: preview.changedFields, warnings: preview.warnings });
     }
     if (pathname === "/api/save-html" && req.method === "POST") {
       const body = await readJsonBody(req);
+      resolveSafeHtmlTarget(body.file);
       const result = applyHtmlPatch(body.file, body.updates, { confirmSave: body.confirmSave === true });
       buildInventory();
       return sendJson(res, 200, result);
@@ -165,25 +293,66 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === "/api/git/commit" && req.method === "POST") {
       const body = await readJsonBody(req);
-      return sendJson(res, 200, prepareCommit(body.message, { confirmCommit: body.confirmCommit === true }));
+      if (body.confirmCommit !== true) {
+        throw new HttpError(400, "Explicit confirmCommit: true is required before creating any commit.");
+      }
+      if (typeof body.message !== "string" || !body.message.trim()) {
+        throw new HttpError(400, "A non-empty commit message is required.");
+      }
+      if (!Array.isArray(body.files) || body.files.length === 0) {
+        throw new HttpError(400, "At least one file must be explicitly selected in files.");
+      }
+      if (body.files.length > 50) {
+        throw new HttpError(400, "Too many files selected (maximum 50 per commit).");
+      }
+      if (!body.files.every((f) => typeof f === "string" && f.trim().length > 0)) {
+        throw new HttpError(400, "Every entry in files must be a non-empty string.");
+      }
+      const normalizedSet = new Set(body.files.map((f) => f.replace(/\\/g, "/").replace(/^\.\//, "")));
+      if (normalizedSet.size !== body.files.length) {
+        throw new HttpError(400, "Duplicate file paths are not allowed.");
+      }
+      return sendJson(res, 200, prepareCommit(body.message, {
+        confirmCommit: true,
+        files: body.files
+      }));
+    }
+    if (pathname.startsWith("/api/")) {
+      return sendJson(res, 404, { error: "API endpoint not found" });
     }
   } catch (err) {
-    return sendJson(res, 400, { error: err.message || String(err) });
+    const status = err instanceof HttpError ? err.status : 400;
+    return sendJson(res, status, { error: err.message || String(err) });
   }
 
-  const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-  const safePath = path.normalize(rel).replace(/^(\.\.[/\\])+/, "");
-  const filePath = path.join(PUBLIC_DIR, safePath);
+  let decodedRel;
+  try {
+    decodedRel = decodeURIComponent(pathname === "/" ? "index.html" : pathname.replace(/^\/+/, ""));
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("400 Bad Request");
+    return;
+  }
 
-  if (!filePath.startsWith(PUBLIC_DIR) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  const resolvedStatic = resolveInsideDir(PUBLIC_DIR, decodedRel);
+  if (!resolvedStatic || !fs.existsSync(resolvedStatic.resolvedTarget) || !fs.statSync(resolvedStatic.resolvedTarget).isFile()) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("404 Not Found");
     return;
   }
 
-  const ext = path.extname(filePath).toLowerCase();
+  const realPublic = fs.realpathSync(resolvedStatic.resolvedBase);
+  const realStatic = fs.realpathSync(resolvedStatic.resolvedTarget);
+  const realStaticRel = path.relative(realPublic, realStatic);
+  if (!realStaticRel || realStaticRel.startsWith("..") || path.isAbsolute(realStaticRel)) {
+    res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("403 Forbidden");
+    return;
+  }
+
+  const ext = path.extname(realStatic).toLowerCase();
   res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
-  fs.createReadStream(filePath).pipe(res);
+  fs.createReadStream(realStatic).pipe(res);
 });
 
 if (require.main === module) {

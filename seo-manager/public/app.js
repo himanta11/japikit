@@ -258,36 +258,120 @@
     const d = await fetch("/api/recommendations").then((r) => r.json());
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <div><h2 style="font-size:16px;">AI SEO Recommendations (${d.totalRecommendations})</h2><p class="muted">${esc(d.mode)} • ${esc(d.note)}</p></div>
-        <select id="advPriorityFilter" style="background:#0d141b;color:#e6edf3;border:1px solid #273746;border-radius:8px;padding:7px 10px;">
-          <option value="all">All Priorities</option><option value="High">High Only</option><option value="Medium">Medium Only</option><option value="Low">Low Only</option>
-        </select>
+        <div>
+          <h2 style="font-size:16px;">AI SEO Recommendations (${d.totalRecommendations})</h2>
+          <p class="muted">${esc(d.mode)} • ${esc(d.note)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="advPriorityFilter" style="background:#0d141b;color:#e6edf3;border:1px solid #273746;border-radius:8px;padding:7px 10px;">
+            <option value="all">All Priorities</option>
+            <option value="Critical">Critical Only</option>
+            <option value="High">High Only</option>
+            <option value="Medium">Medium Only</option>
+            <option value="Low">Low Only</option>
+          </select>
+          <select id="advSourceFilter" style="background:#0d141b;color:#e6edf3;border:1px solid #273746;border-radius:8px;padding:7px 10px;">
+            <option value="all">All Data Sources</option>
+            <option value="GSC Actual Metrics">GSC Actual Metrics</option>
+            <option value="GSC + On-Page Audit">GSC + On-Page Audit</option>
+            <option value="Rule-Based On-Page Audit">Rule-Based On-Page Audit</option>
+          </select>
+        </div>
       </div>
       <div id="advList"></div>
     `;
     const listEl = document.getElementById("advList");
-    const renderAdv = (pri) => {
-      const items = d.recommendations.filter((r) => pri === "all" || r.priority === pri);
-      listEl.innerHTML = items.map((r) => `
-        <div class="rule-row rule-${r.priority === "High" ? "fail" : r.priority === "Medium" ? "warn" : "info"}" style="display:block;">
-          <div style="display:flex;justify-content:space-between;"><strong>[${esc(r.priority)}] <code>${esc(r.urlPath)}</code> — ${esc(r.issue)}</strong><span class="muted">${esc(r.source)}</span></div>
-          <div class="muted" style="margin-top:4px;"><strong>Evidence:</strong> ${esc(r.evidence)}</div>
-          <div style="margin-top:4px;color:#cbd5e1;"><strong>Suggestion:</strong> ${esc(r.suggestedImprovement)}</div>
-          <div class="muted" style="margin-top:2px;"><strong>Reason:</strong> ${esc(r.reason)}</div>
-        </div>
-      `).join("");
+    const priSel = document.getElementById("advPriorityFilter");
+    const srcSel = document.getElementById("advSourceFilter");
+
+    const renderAdv = () => {
+      const pri = priSel.value;
+      const src = srcSel.value;
+      const items = d.recommendations.filter((r) => {
+        const priOk = pri === "all" || r.priority === pri;
+        const ds = String(r.dataSource || r.source || "");
+        const srcOk = src === "all" || ds === src;
+        return priOk && srcOk;
+      });
+      if (items.length === 0) {
+        listEl.innerHTML = '<p class="muted">No recommendations match the selected filters.</p>';
+        return;
+      }
+      listEl.innerHTML = items.map((r) => {
+        const ruleCls = (r.priority === "Critical" || r.priority === "High") ? "fail" : r.priority === "Medium" ? "warn" : "info";
+        const ds = r.dataSource || r.source || "Rule-Based On-Page Audit";
+        const approval = r.approvalStatus || "Read-Only — Pending Manual Approval";
+        const conf = r.confidence || "Medium";
+        const kind = r.kind || "SEO Opportunity";
+        const detailsList = Array.isArray(r.affectedDetails) && r.affectedDetails.length > 1
+          ? `<details style="margin-top:6px;"><summary style="cursor:pointer;color:#93c5fd;">Show all ${r.affectedDetails.length} affected URLs &amp; evidence</summary><ul style="margin:6px 0 0 18px;padding:0;">${r.affectedDetails.map((d) => `<li style="margin:3px 0;"><code>${esc(d.urlPath)}</code> — <span class="muted">${esc(d.detail)}</span></li>`).join("")}</ul></details>`
+          : (Array.isArray(r.affectedUrls) && r.affectedUrls.length > 1
+            ? `<details style="margin-top:6px;"><summary style="cursor:pointer;color:#93c5fd;">Show all ${r.affectedUrls.length} affected URLs</summary><div class="muted" style="margin-top:4px;">${r.affectedUrls.map((u) => `<code>${esc(u)}</code>`).join(", ")}</div></details>`
+            : "");
+        return `
+          <div class="rule-row rule-${ruleCls}" style="display:block;">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <strong>[${esc(r.priority)}] <code>${esc(r.urlPath)}</code> — ${esc(r.issue)}</strong>
+              <span class="muted"><strong>Confidence:</strong> ${esc(conf)} • <strong>Type:</strong> ${esc(kind)} • <strong>Data Source:</strong> ${esc(ds)}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;"><strong>Evidence:</strong> ${esc(r.evidence)}</div>
+            ${detailsList}
+            <div class="muted" style="margin-top:2px;"><strong>Why it matters:</strong> ${esc(r.reason)}</div>
+            <div style="margin-top:4px;color:#cbd5e1;"><strong>Recommended action:</strong> ${esc(r.suggestedImprovement)}</div>
+            <div class="muted" style="margin-top:4px;"><strong>Manual approval status:</strong> <span class="badge">${esc(approval)}</span></div>
+          </div>
+        `;
+      }).join("");
     };
-    renderAdv("all");
-    document.getElementById("advPriorityFilter").addEventListener("change", (e) => renderAdv(e.target.value));
+    renderAdv();
+    priSel.addEventListener("change", renderAdv);
+    srcSel.addEventListener("change", renderAdv);
   }
 
-  async function loadGitTab() {
+  function isRestrictedUiPath(filePath) {
+    const segs = String(filePath || "").replace(/\\/g, "/").split("/").filter(Boolean).map((s) => s.toLowerCase());
+    if (segs.length === 0) return true;
+    if (segs.some((s) => s === ".git" || s === "node_modules")) return true;
+    if (segs[0] === "seo-manager" && (segs[1] === "data" || segs[1] === "backups")) return true;
+    const base = segs[segs.length - 1];
+    if ((base === ".env" || base.startsWith(".env.")) && base !== ".env.example") return true;
+    if (/credentials|token/i.test(base) && /\.(json|ya?ml|txt|env)$/i.test(base)) return true;
+    if (/\.(pem|key|p12|pfx)$/i.test(base)) return true;
+    return false;
+  }
+
+  async function loadGitTab(statusMessage) {
     const el = document.getElementById("tab-git");
     const d = await fetch("/api/git/status").then((r) => r.json());
+    const headState = d.unborn
+      ? '<span style="color:#fbbf24;">Unborn HEAD (no commits yet)</span>'
+      : d.detached
+        ? '<span style="color:#f87171;">Detached HEAD (create/switch to a seo-* branch before committing)</span>'
+        : '<span style="color:#4ade80;">Attached Branch</span>';
+
+    const allChanged = [
+      ...(d.modifiedFiles || []).map((m) => ({ file: m.file, tag: m.code || "M" })),
+      ...(d.untrackedFiles || []).map((f) => ({ file: f, tag: "??" }))
+    ];
+    const selectableFiles = allChanged.filter((item) => !isRestrictedUiPath(item.file));
+    const excludedCount = allChanged.length - selectableFiles.length;
+
+    const fileListHtml = selectableFiles.length === 0
+      ? '<p class="muted" style="margin:8px 0;">No selectable modified or untracked files.</p>'
+      : `<div style="max-height:220px;overflow:auto;border:1px solid #273746;border-radius:8px;padding:8px;background:#0d141b;margin:8px 0;">
+          ${selectableFiles.map((item, idx) => `
+            <label style="display:flex;align-items:center;gap:8px;padding:4px 2px;cursor:pointer;">
+              <input type="checkbox" class="git-file-cb" value="${esc(item.file)}" id="gitFileCb_${idx}" />
+              <span class="badge" style="min-width:28px;text-align:center;">${esc(item.tag)}</span>
+              <code>${esc(item.file)}</code>
+            </label>
+          `).join("")}
+        </div>`;
+
     el.innerHTML = `
       <h2 style="font-size:16px;margin-bottom:10px;">Safe Git Workflow Manager</h2>
       <div class="insp-meta-box">
-        <div><strong>Branch:</strong> <code>${esc(d.branch)}</code> • <strong>Git CLI Available:</strong> ${d.gitAvailable}</div>
+        <div><strong>Branch:</strong> <code>${esc(d.branch)}</code> • <strong>HEAD State:</strong> ${headState} • <strong>Git CLI Available:</strong> ${d.gitAvailable}</div>
         <div class="muted"><strong>Diff Summary:</strong> ${esc(d.diffPreview)}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
@@ -295,7 +379,15 @@
         <input id="newBranchName" placeholder="seo-title-improvements" style="background:#0d141b;color:#e6edf3;border:1px solid #273746;border-radius:8px;padding:7px 10px;" />
         <button type="button" id="createBranchBtn" class="btn-primary">Create SEO Branch (No Push)</button>
       </div>
-      <pre id="gitOut" class="diff-box" style="white-space:pre-wrap;margin-top:10px;">Ready.</pre>
+      <div style="margin-top:14px;">
+        <h3 style="font-size:14px;margin-bottom:4px;">Select Files to Commit Locally (${selectableFiles.length} selectable${excludedCount > 0 ? `, ${excludedCount} restricted excluded` : ""})</h3>
+        ${fileListHtml}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <input id="commitMessage" placeholder="SEO: update page titles and descriptions" style="flex:1;min-width:240px;background:#0d141b;color:#e6edf3;border:1px solid #273746;border-radius:8px;padding:7px 10px;" />
+          <button type="button" id="commitSelectedBtn" class="btn-primary">Commit Selected Files (Local Only)</button>
+        </div>
+      </div>
+      <pre id="gitOut" class="diff-box" style="white-space:pre-wrap;margin-top:10px;">${esc(statusMessage || "Ready.")}</pre>
     `;
     const out = document.getElementById("gitOut");
     document.getElementById("runCheckBtn").addEventListener("click", async () => {
@@ -305,9 +397,46 @@
     });
     document.getElementById("createBranchBtn").addEventListener("click", async () => {
       const branchName = document.getElementById("newBranchName").value.trim();
+      if (!branchName) {
+        out.textContent = "Error: Enter a branch name starting with seo- (e.g. seo-title-improvements).";
+        return;
+      }
       if (!window.confirm(`Create local branch ${branchName}? (Does NOT push or touch main)`)) return;
-      const r = await fetch("/api/git/branch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ branchName, confirmCreate: true }) }).then((x) => x.json());
-      out.textContent = JSON.stringify(r, null, 2);
+      const res = await fetch("/api/git/branch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ branchName, confirmCreate: true })
+      });
+      const r = await res.json();
+      if (!res.ok || r.error) {
+        out.textContent = "Branch creation failed: " + (r.error || res.status);
+        return;
+      }
+      await loadGitTab(JSON.stringify(r, null, 2));
+    });
+    document.getElementById("commitSelectedBtn").addEventListener("click", async () => {
+      const selectedFiles = [...document.querySelectorAll(".git-file-cb:checked")].map((cb) => cb.value);
+      const message = document.getElementById("commitMessage").value.trim();
+      if (selectedFiles.length === 0) {
+        out.textContent = "Validation error: Select at least one file to commit.";
+        return;
+      }
+      if (!message) {
+        out.textContent = "Validation error: Enter a non-empty commit message.";
+        return;
+      }
+      if (!window.confirm(`Commit ${selectedFiles.length} selected file(s) locally on ${d.branch}?\n\n${selectedFiles.join("\n")}\n\n(Does NOT push)`)) return;
+      const res = await fetch("/api/git/commit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, files: selectedFiles, confirmCommit: true })
+      });
+      const r = await res.json();
+      if (!res.ok || r.error) {
+        out.textContent = "Commit failed: " + (r.error || res.status);
+        return;
+      }
+      await loadGitTab(JSON.stringify(r, null, 2));
     });
   }
 
