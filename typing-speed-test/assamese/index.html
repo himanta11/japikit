@@ -88,7 +88,11 @@
     body.tt-focus-active .tool-info-section,
     body.tt-focus-active .sc-footer { display: none !important; }
 
-    .tt-main-wrap { max-width: 1080px; margin: 0 auto; }
+    .tt-main-wrap { max-width: 1120px; margin: 0 auto; }
+    .tt-main-wrap .tool-breadcrumb { margin-bottom: 8px; }
+    .tt-main-wrap .tool-hero-header { padding: 14px 20px; margin-bottom: 12px; }
+    .tt-main-wrap .tool-hero-header h1 { font-size: clamp(1.3rem, 2.2vw, 1.72rem); margin-bottom: 3px; }
+    .tt-main-wrap .tool-hero-header p { font-size: 0.9rem; line-height: 1.42; }
 
     /* Workspace card + Theme variables */
     .tt-workspace-card {
@@ -149,70 +153,112 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
-    .tt-top-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-    .tt-theme-switcher { display:inline-flex; background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:10px; padding:3px; gap:3px; }
-    .tt-theme-btn { border:none; background:transparent; color:var(--tt-ink-muted); font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px; cursor:pointer; }
-    .tt-theme-btn.active { background:var(--tt-card-bg); color:var(--tt-ink); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+    /* Single Clean Toolbar Row + Active-Typing Dimming */
+    .tt-toolbar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--tt-surface-muted);
+      border: 1px solid var(--tt-paper-border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      transition: opacity 0.2s ease;
+      position: relative;
+    }
+    .tt-workspace-card.tt-is-typing .tt-toolbar-row { opacity: 0.72; }
+    .tt-workspace-card.tt-is-typing .tt-toolbar-row:hover,
+    .tt-workspace-card.tt-is-typing .tt-toolbar-row:focus-within { opacity: 1; }
 
-    .tt-level-bar { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin-bottom:12px; }
-    .tt-level-btn { text-align:left; background:var(--tt-surface-muted); border:1.5px solid var(--tt-paper-border); border-radius:12px; padding:10px 11px; cursor:pointer; display:flex; flex-direction:column; gap:6px; transition:all 0.15s ease; color:var(--tt-ink-muted); }
-    .tt-level-btn:hover { border-color:#34D399; }
-    .tt-level-btn.active { background:rgba(16,185,129,0.18); border-color:#10B981; box-shadow:0 0 0 2px rgba(16,185,129,0.22), 0 6px 18px rgba(16,185,129,0.14); color:var(--tt-ink); }
-    .tt-level-btn.passed { border-color:#16a34a; }
-    .tt-lvl-top { font-size:13px; font-weight:800; color:var(--tt-ink); }
-    .tt-lvl-target-pill { display:inline-block; align-self:flex-start; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(16,185,129,0.16); color:var(--tt-accent); border:1px solid rgba(16,185,129,0.35); }
+    .tt-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 135px; }
+    .tt-field-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tt-ink-muted); }
+    .tt-field select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--tt-paper-border);
+      border-radius: 9px;
+      background: var(--tt-paper-bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tt-ink);
+      cursor: pointer;
+    }
+    .tt-field select:focus { outline: none; border-color: #10B981; }
+    .tt-field select option, .tt-pop-row select option { background: #0F172A; color: #F8FAFC; }
 
-    /* Duration Pills */
-    .tt-duration-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-    .tt-duration-label { font-size:12.5px; font-weight:700; color:var(--tt-ink-muted); }
-    .tt-duration-pills { display:flex; gap:6px; flex-wrap:wrap; }
-    .tt-dur-pill { padding:6px 13px; border-radius:999px; border:1px solid var(--tt-paper-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12.5px; font-weight:700; cursor:pointer; transition:all 0.15s ease; }
-    .tt-dur-pill:hover { border-color:#10B981; }
-    .tt-dur-pill.active { background:#10B981; color:#042F2E; border-color:#10B981; font-weight:800; }
+    .tt-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tt-bs-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .tt-bs-btn.on { background: rgba(16,185,129,0.18); color: #34D399; border-color: rgba(16,185,129,0.45); }
+    .tt-bs-btn.locked { background: rgba(251,113,133,0.18); color: #FB7185; border-color: rgba(251,113,133,0.45); }
 
-    /* Exam Presets */
-    .tt-exam-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-    .tt-exam-bar { display:flex; gap:6px; flex-wrap:wrap; }
-    .tt-exam-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:10px; border:1px solid var(--tt-paper-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12.5px; font-weight:700; cursor:pointer; transition:all 0.15s ease; }
-    .tt-exam-pill:hover { border-color:#38BDF8; }
-    .tt-exam-pill.active { background:#0284c7; color:#ffffff; border-color:#38BDF8; }
-    .tt-exam-badge { font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(16,185,129,0.2); color:#34D399; border:1px solid rgba(16,185,129,0.4); }
-    .tt-exam-pill.active .tt-exam-badge { background:rgba(255,255,255,0.2); color:#ffffff; border-color:rgba(255,255,255,0.4); }
-    .tt-exam-note { font-size:12.5px; color:var(--tt-ink-muted); background:var(--tt-surface-muted); border:1px solid var(--tt-paper-border); border-radius:10px; padding:9px 12px; margin-bottom:10px; line-height:1.48; }
-    .tt-adre-quick { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; font-size:12.5px; font-weight:700; color:var(--tt-ink-muted); }
-    .tt-adre-quick button { padding:5px 11px; border-radius:999px; border:1px solid var(--tt-paper-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12px; font-weight:700; cursor:pointer; }
-    .tt-adre-quick button.active { background:#10B981; color:#042F2E; border-color:#10B981; }
-    .tt-res-card.tt-kdph-highlight { border:2px solid #10b981; box-shadow:0 0 0 2px rgba(16,185,129,0.16); }
+    .tt-settings-wrap { position: relative; }
+    .tt-btn-sm { padding: 8px 12px; border-radius: 9px; border: 1px solid var(--tt-paper-border); background: var(--tt-paper-bg); font-size: 12.5px; font-weight: 700; color: var(--tt-ink); cursor: pointer; white-space: nowrap; }
+    .tt-btn-sm:hover { border-color: #10B981; }
 
-    .tt-settings-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 14px; background:var(--tt-surface-muted); border:1px solid var(--tt-paper-border); border-radius:12px; margin-bottom:12px; }
-    .tt-ctrl-group { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--tt-ink); }
-    .tt-ctrl-group select { padding:6px 10px; border:1px solid var(--tt-paper-border); border-radius:8px; background:var(--tt-paper-bg); font-size:13px; font-weight:600; color:var(--tt-ink); }
-    .tt-ctrl-group select option { background:#0F172A; color:#F8FAFC; }
-    .tt-ctrl-group input[type="range"] { accent-color:#10B981; cursor:pointer; }
-    .tt-bs-pill { font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; letter-spacing:0.03em; }
-    .tt-bs-pill.on { background:rgba(16,185,129,0.2); color:#34D399; border:1px solid rgba(16,185,129,0.45); }
-    .tt-bs-pill.locked { background:rgba(251,113,133,0.18); color:#FB7185; border:1px solid rgba(251,113,133,0.45); }
-    .tt-btn-sm { padding:6px 11px; border-radius:8px; border:1px solid var(--tt-paper-border); background:var(--tt-paper-bg); font-size:12.5px; font-weight:700; color:var(--tt-ink); cursor:pointer; }
-    .tt-btn-sm:hover { border-color:#10B981; }
+    .tt-settings-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 300px;
+      max-width: calc(100vw - 36px);
+      background: var(--tt-card-bg);
+      border: 1px solid var(--tt-paper-border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      z-index: 60;
+      display: grid;
+      gap: 12px;
+    }
+    .tt-settings-popover[hidden] { display: none; }
+    .tt-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--tt-ink); }
+    .tt-pop-row select { padding: 5px 8px; border: 1px solid var(--tt-paper-border); border-radius: 8px; background: var(--tt-paper-bg); color: var(--tt-ink); font-size: 12.5px; font-weight: 600; }
+    .tt-pop-row input[type="range"] { accent-color: #10B981; cursor: pointer; width: 120px; }
+    .tt-theme-switcher { display: flex; background: var(--tt-surface-muted); border: 1px solid var(--tt-paper-border); border-radius: 9px; padding: 3px; gap: 3px; }
+    .tt-theme-btn { flex: 1; border: none; background: transparent; color: var(--tt-ink-muted); font-size: 11.5px; font-weight: 700; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+    .tt-theme-btn.active { background: var(--tt-paper-bg); color: var(--tt-ink); box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 
-    .tt-indic-note { background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); color:var(--tt-ink); font-size:12.5px; padding:8px 12px; border-radius:10px; margin-bottom:12px; line-height:1.45; }
+    .tt-helper-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--tt-ink-muted); margin-bottom: 10px; padding: 0 2px; }
+    .tt-adre-quick { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .tt-adre-quick button { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--tt-paper-border); background: var(--tt-surface-muted); color: var(--tt-ink); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .tt-adre-quick button.active { background: #10B981; color: #042F2E; border-color: #10B981; }
+    .tt-indic-note { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: var(--tt-ink); font-size: 12px; padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .tt-res-card.tt-kdph-highlight { border: 2px solid #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.16); }
 
-    /* Highlighted Live Metrics HUD */
-    .tt-live-bar { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
-    .tt-metric-box { background:var(--tt-chip-bg); border:1px solid var(--tt-chip-border); border-top:3px solid #38BDF8; border-radius:12px; padding:10px 10px; text-align:center; }
-    .tt-metric-box.hud-net { border-color:#34D399; border-top:3px solid #34D399; background:rgba(16,185,129,0.12); }
-    .tt-metric-box.hud-timer { border-top-color:#38BDF8; }
-    .tt-metric-box.hud-timer.hud-warn-amber { border-top-color:#FBBF24; }
-    .tt-metric-box.hud-timer.hud-warn-rose { border-top-color:#FB7185; }
-    .tt-metric-box.hud-gross { border-top-color:#818CF8; }
-    .tt-metric-box.hud-acc { border-top-color:#2DD4BF; }
-    .tt-metric-box.hud-acc.hud-warn-amber { border-top-color:#FBBF24; }
-    .tt-metric-box.hud-acc.hud-warn-rose { border-top-color:#FB7185; }
-    .tt-metric-box.hud-err { border-top-color:#FB7185; }
-    .tt-metric-box.hud-err.hud-has-errors { background:rgba(251,113,133,0.14); border-color:#FB7185; }
-    .tt-metric-box.hud-bs { border-top-color:#FBBF24; }
-    .tt-metric-lbl { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--tt-ink-muted); letter-spacing:0.04em; }
-    .tt-metric-val { font-size:1.6rem; font-weight:800; color:var(--tt-ink); margin-top:3px; font-variant-numeric:tabular-nums; line-height:1.15; }
+    /* Slim Live Metrics HUD Strip */
+    .tt-hud-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tt-hud-primary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 540px; }
+    .tt-metric-box { background: var(--tt-chip-bg); border: 1px solid var(--tt-chip-border); border-left: 3px solid #38BDF8; border-radius: 10px; padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .tt-metric-box.hud-net { border-color: #34D399; border-left: 3px solid #34D399; background: rgba(16,185,129,0.12); }
+    .tt-metric-box.hud-timer { border-left-color: #38BDF8; }
+    .tt-metric-box.hud-timer.hud-warn-amber { border-left-color: #FBBF24; }
+    .tt-metric-box.hud-timer.hud-warn-rose { border-left-color: #FB7185; }
+    .tt-metric-box.hud-acc { border-left-color: #2DD4BF; }
+    .tt-metric-box.hud-acc.hud-warn-amber { border-left-color: #FBBF24; }
+    .tt-metric-box.hud-acc.hud-warn-rose { border-left-color: #FB7185; }
+    .tt-metric-box.hud-err { border-left-color: #FB7185; }
+    .tt-metric-box.hud-err.hud-has-errors { background: rgba(251,113,133,0.14); border-color: #FB7185; }
+    .tt-metric-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--tt-ink-muted); letter-spacing: 0.04em; }
+    .tt-metric-val { font-size: 1.35rem; font-weight: 800; color: var(--tt-ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .tt-hud-sub { display: flex; align-items: center; gap: 14px; font-size: 12.5px; color: var(--tt-ink-muted); padding: 4px 8px; font-variant-numeric: tabular-nums; }
+    .tt-hud-sub strong { color: var(--tt-ink); font-weight: 700; }
 
     /* Timer Progress Bar */
     .tt-timer-track { width:100%; height:6px; background:var(--tt-surface-muted); border-radius:999px; overflow:hidden; margin-bottom:12px; border:1px solid var(--tt-card-border); }
@@ -220,17 +266,17 @@
     .tt-timer-fill.warn-amber { background:#f59e0b; }
     .tt-timer-fill.warn-rose { background:#f43f5e; }
 
-    /* Split-view Typing Arena */
+    /* Enlarged Split-View Typing Arena */
     .tt-passage-display {
-      min-height: 235px;
-      max-height: 265px;
+      min-height: 270px;
+      max-height: 340px;
       overflow-y: auto;
       background: var(--tt-paper-bg);
       border: 2px solid var(--tt-paper-border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      font-size: 20.5px;
-      line-height: 1.9;
+      border-radius: 16px;
+      padding: 24px 28px;
+      font-size: 21.5px;
+      line-height: 1.95;
       color: var(--tt-ink-passage);
       user-select: none;
       word-wrap: break-word;
@@ -250,14 +296,14 @@
 
     .tt-typing-input {
       width: 100%;
-      min-height: 155px;
-      padding: 16px 18px;
-      font-size: 20px;
-      line-height: 1.75;
+      min-height: 205px;
+      padding: 20px 24px;
+      font-size: 20.5px;
+      line-height: 1.8;
       color: var(--tt-ink);
       background: var(--tt-input-bg, var(--tt-paper-bg));
       border: 2px solid var(--tt-paper-border);
-      border-radius: 14px;
+      border-radius: 16px;
       resize: vertical;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -341,20 +387,20 @@
     .tt-lang-pill.active { background:#10B981; border-color:#10B981; color:#042F2E; }
 
     @media (max-width: 820px) {
-      .tt-level-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .tt-live-bar { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+      .tt-hud-primary { grid-template-columns:repeat(2, minmax(0, 1fr)); flex:1 1 100%; }
       .tt-kpi-grid, .tt-breakdown-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .tt-visuals-row { grid-template-columns:1fr; }
     }
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .tt-workspace-card { padding:14px 12px; border-radius:14px; }
-      .tt-live-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-      .tt-passage-display { min-height:190px; max-height:210px; font-size:18px; padding:14px; }
-      .tt-typing-input { min-height:125px; font-size:17.5px; padding:12px 14px; }
+      .tt-toolbar-row { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; padding:10px; }
+      .tt-toolbar-actions { grid-column:1 / -1; justify-content:space-between; }
+      .tt-passage-display { min-height:210px; max-height:250px; font-size:18.5px; line-height:1.85; padding:16px 18px; }
+      .tt-typing-input { min-height:150px; font-size:18px; padding:14px 16px; }
     }
     @media print {
-      .ag-nav, .tool-breadcrumb, .tool-hero-header, .tt-top-controls, .tt-level-bar,
-      .tt-duration-row, .tt-settings-row, .tt-live-bar, .tt-timer-track,
+      .ag-nav, .tool-breadcrumb, .tool-hero-header, .tt-toolbar-row,
+      .tt-helper-line, .tt-hud-strip, .tt-timer-track,
       .tt-passage-display, .tt-typing-input, .tt-start-hint, .tt-actions-bar,
       .sc-ai-seo-block, .tool-info-section, .sc-footer { display:none !important; }
       .tt-workspace-card, .tt-result-panel { border:none !important; box-shadow:none !important; }
@@ -510,83 +556,89 @@
     </header>
 
     <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="focus-dark" data-default-lang="as" aria-label="Typing Speed Test Studio">
-      <div class="tt-top-controls">
-        <div>
-          <strong style="font-size:14px;">Govt Exam Level &amp; Studio Controls</strong>
-          <span id="ttLevelProgressSummary" style="margin-left:8px;font-size:12.5px;font-weight:700;color:#34D399;">0 / 5 Levels Completed</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <div class="tt-theme-switcher" id="ttThemeSwitcher" role="group" aria-label="Display Theme">
-            <button type="button" class="tt-theme-btn" data-theme="studio-light" aria-pressed="false">Studio Light</button>
-            <button type="button" class="tt-theme-btn" data-theme="exam-paper" aria-pressed="false">Exam Paper</button>
-            <button type="button" class="tt-theme-btn active" data-theme="focus-dark" aria-pressed="true">Focus Dark</button>
-          </div>
-          <button type="button" class="tt-btn-sm" id="ttFocusModeBtn" aria-pressed="false">⛶ Focus Mode</button>
-          <div id="ttSupportWrap" hidden>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="tt-btn-sm">Support JapiKit</a>
-          </div>
-          <button type="button" class="tt-btn-sm" id="ttResetProgressBtn">Reset Progress</button>
-        </div>
-      </div>
-
-      <div class="tt-exam-row">
-        <span class="tt-duration-label">Target Exam Preset:</span>
-        <div class="tt-exam-bar" id="ttExamPresetBar" role="group" aria-label="Target Exam Presets"></div>
-      </div>
-      <div class="tt-exam-note" id="ttExamNote"></div>
-      <div class="tt-adre-quick" id="ttAdreQuickLang" hidden>
-        <span>ADRE Quick Language:</span>
-        <button type="button" id="ttAdreEnBtn">English</button>
-        <button type="button" id="ttAdreAsBtn">অসমীয়া (Assamese Unicode)</button>
-      </div>
-
-      <div class="tt-level-bar" id="ttLevelBar" role="group" aria-label="Typing Levels"></div>
-
-      <div class="tt-duration-row">
-        <span class="tt-duration-label">Exam Duration:</span>
-        <div class="tt-duration-pills" id="ttDurationPills" role="group" aria-label="Exam Duration Selector"></div>
-      </div>
-
-      <div class="tt-settings-row">
-        <label class="tt-ctrl-group">
-          <span>Language:</span>
+      <div class="tt-toolbar-row" role="region" aria-label="Typing Test Controls">
+        <label class="tt-field">
+          <span class="tt-field-lbl">Exam</span>
+          <select id="ttExamSelect" aria-label="Target Exam Preset"></select>
+        </label>
+        <label class="tt-field">
+          <span class="tt-field-lbl">Level</span>
+          <select id="ttLevelSelect" aria-label="Typing Level"></select>
+        </label>
+        <label class="tt-field">
+          <span class="tt-field-lbl">Duration</span>
+          <select id="ttDurationSelect" aria-label="Exam Duration"></select>
+        </label>
+        <label class="tt-field">
+          <span class="tt-field-lbl">Language</span>
           <select id="ttLangSelect" aria-label="Typing Language"></select>
         </label>
 
-        <label class="tt-ctrl-group" id="ttBackspaceToggleWrap" hidden>
-          <input type="checkbox" id="ttBackspaceToggle" />
-          <span>Allow Backspace</span>
-          <span class="tt-bs-pill on" id="ttBackspaceStatePill">ON</span>
-        </label>
+        <div class="tt-toolbar-actions">
+          <button type="button" class="tt-bs-btn on" id="ttBackspaceToggleBtn" aria-pressed="true">Backspace: ON</button>
+          <div class="tt-settings-wrap" id="ttSettingsWrap">
+            <button type="button" class="tt-btn-sm" id="ttSettingsBtn" aria-expanded="false" aria-controls="ttSettingsPopover">⚙ Settings</button>
+            <div class="tt-settings-popover" id="ttSettingsPopover" hidden role="dialog" aria-label="Studio Settings">
+              <div class="tt-pop-row">
+                <span>Sound Mode</span>
+                <select id="ttSoundMode" aria-label="Typing Sound Mode">
+                  <option value="soft">Soft Mechanical</option>
+                  <option value="typewriter">Classic Typewriter</option>
+                  <option value="off">Off (Exam Silence)</option>
+                </select>
+              </div>
+              <div class="tt-pop-row">
+                <span>Volume</span>
+                <input type="range" id="ttVolume" min="5" max="100" value="45" aria-label="Sound Volume" />
+              </div>
+              <div class="tt-pop-row">
+                <span>Audio</span>
+                <button type="button" class="tt-btn-sm" id="ttMuteBtn" aria-pressed="false">🔊 Mute</button>
+              </div>
+              <div style="display:grid;gap:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--tt-ink-muted);">Display Theme</span>
+                <div class="tt-theme-switcher" id="ttThemeSwitcher" role="group" aria-label="Display Theme">
+                  <button type="button" class="tt-theme-btn active" data-theme="focus-dark" aria-pressed="true">Dark</button>
+                  <button type="button" class="tt-theme-btn" data-theme="studio-light" aria-pressed="false">Light</button>
+                  <button type="button" class="tt-theme-btn" data-theme="exam-paper" aria-pressed="false">Paper</button>
+                </div>
+              </div>
+              <div class="tt-pop-row" style="padding-top:6px;border-top:1px solid var(--tt-paper-border);">
+                <button type="button" class="tt-btn-sm" id="ttNextPassageBtn">Shuffle Passage</button>
+                <button type="button" class="tt-btn-sm" id="ttResetProgressBtn">Reset Progress</button>
+              </div>
+              <div id="ttSupportWrap" hidden>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="tt-btn-sm" style="display:block;text-align:center;">Support JapiKit</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        <label class="tt-ctrl-group">
-          <span>Sound:</span>
-          <select id="ttSoundMode" aria-label="Typing Sound Mode">
-            <option value="soft">Soft Mechanical</option>
-            <option value="typewriter">Classic Typewriter</option>
-            <option value="off">Off (Exam Silence)</option>
-          </select>
-        </label>
-
-        <label class="tt-ctrl-group">
-          <span>Vol:</span>
-          <input type="range" id="ttVolume" min="5" max="100" value="45" aria-label="Sound Volume" style="width:78px;" />
-        </label>
-
-        <button type="button" class="tt-btn-sm" id="ttMuteBtn" aria-pressed="false">🔊 Mute</button>
+      <div class="tt-helper-line">
+        <span id="ttExamNote"></span>
+        <div class="tt-adre-quick" id="ttAdreQuickLang" hidden>
+          <span>Quick Lang:</span>
+          <button type="button" id="ttAdreEnBtn">English</button>
+          <button type="button" id="ttAdreAsBtn">অসমীয়া</button>
+        </div>
       </div>
 
       <div class="tt-indic-note" id="ttIndicNote" hidden>
-        <strong>Indic / Regional Unicode Note:</strong> Practice passages use standard Unicode text. Please enable your OS/system keyboard layout (e.g., Inscript, Phonetic, or Urdu). Note that legacy exam-hall layouts like KrutiDev or Remington may map keys differently.
+        <strong>Indic Unicode Tip:</strong> Enable your OS keyboard layout (Inscript, Phonetic, or Urdu RTL). Legacy exam layouts like KrutiDev/Remington map keys differently.
       </div>
 
-      <div class="tt-live-bar" aria-live="polite">
-        <div class="tt-metric-box hud-net"><div class="tt-metric-lbl">Net WPM</div><div class="tt-metric-val" id="ttNetWpm">0</div></div>
-        <div class="tt-metric-box hud-timer" id="ttHudTimerBox"><div class="tt-metric-lbl">Time Left</div><div class="tt-metric-val" id="ttTimer">03:00</div></div>
-        <div class="tt-metric-box hud-gross"><div class="tt-metric-lbl">Gross WPM</div><div class="tt-metric-val" id="ttGrossWpm">0</div></div>
-        <div class="tt-metric-box hud-acc" id="ttHudAccBox"><div class="tt-metric-lbl">Accuracy</div><div class="tt-metric-val" id="ttAccuracy">100%</div></div>
-        <div class="tt-metric-box hud-err" id="ttHudErrBox"><div class="tt-metric-lbl">Errors</div><div class="tt-metric-val" id="ttErrors">0</div></div>
-        <div class="tt-metric-box hud-bs"><div class="tt-metric-lbl">Backspaces</div><div class="tt-metric-val" id="ttBackspaces">0</div></div>
+      <div class="tt-hud-strip" aria-live="polite">
+        <div class="tt-hud-primary">
+          <div class="tt-metric-box hud-timer" id="ttHudTimerBox"><span class="tt-metric-lbl">Time Left</span><span class="tt-metric-val" id="ttTimer">03:00</span></div>
+          <div class="tt-metric-box hud-net"><span class="tt-metric-lbl">Net WPM</span><span class="tt-metric-val" id="ttNetWpm">0</span></div>
+          <div class="tt-metric-box hud-acc" id="ttHudAccBox"><span class="tt-metric-lbl">Accuracy</span><span class="tt-metric-val" id="ttAccuracy">100%</span></div>
+          <div class="tt-metric-box hud-err" id="ttHudErrBox"><span class="tt-metric-lbl">Errors</span><span class="tt-metric-val" id="ttErrors">0</span></div>
+        </div>
+        <div class="tt-hud-sub">
+          <span>Gross WPM: <strong id="ttGrossWpm">0</strong></span>
+          <span>Backspaces: <strong id="ttBackspaces">0</strong></span>
+        </div>
       </div>
 
       <div class="tt-timer-track" aria-hidden="true">
@@ -595,16 +647,16 @@
 
       <div class="tt-passage-display" id="ttPassageDisplay" tabindex="0" aria-label="Reference typing passage"></div>
 
-      <textarea id="ttTypingInput" class="tt-typing-input" placeholder="Start typing the passage above here — timer starts on your first keypress..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input box"></textarea>
-      <div class="tt-start-hint" id="ttStartHint">Timer starts automatically on your first keypress. Supports 3–30 min continuous cycling &amp; Indic IME keyboards.</div>
+      <textarea id="ttTypingInput" class="tt-typing-input" placeholder="Start typing here — timer begins on your first key press" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input box"></textarea>
+      <div class="tt-start-hint" id="ttStartHint">Supports 3–30 min continuous cycling &amp; Indic IME keyboards.</div>
 
       <div class="tt-actions-bar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="t-act-btn primary" id="ttRestartBtn">↻ Restart Level</button>
-          <button type="button" class="t-act-btn" id="ttNextPassageBtn">Shuffle Passage</button>
-          <button type="button" class="t-act-btn" id="ttSubmitBtn">✓ Submit / Finish Test</button>
+          <button type="button" class="t-act-btn primary" id="ttSubmitBtn">✓ Finish / Submit Test</button>
+          <button type="button" class="t-act-btn" id="ttRestartBtn">↻ Restart</button>
+          <button type="button" class="t-act-btn" id="ttFocusModeBtn" aria-pressed="false">⛶ Focus Mode</button>
         </div>
-        <span style="font-size:12.5px;color:var(--tt-ink-muted);">100% Client-Side • Zero Uploads</span>
+        <span style="font-size:12px;color:var(--tt-ink-muted);">100% Client-Side • Zero Uploads</span>
       </div>
 
       <p class="tt-disclaimer">
@@ -874,6 +926,6 @@
   <script src="/assets/platform-shell.js?v=20261218a"></script>
   <script src="/assets/pro-manager.js?v=20261209b"></script>
   <script src="/assets/seo-analytics.js?v=20261209e"></script>
-  <script src="/assets/typing-test-engine.js?v=20261218d"></script>
+  <script src="/assets/typing-test-engine.js?v=20261218e"></script>
 </body>
 </html>

@@ -661,11 +661,11 @@
   const els = {};
   function cacheEls() {
     const ids = [
-      "ttStudioShell", "ttExamPresetBar", "ttExamNote", "ttAdreQuickLang",
-      "ttAdreEnBtn", "ttAdreAsBtn", "ttKdphCard", "ttBackspaceStatePill",
-      "ttHudTimerBox", "ttHudAccBox", "ttHudErrBox",
-      "ttLevelBar", "ttDurationPills", "ttThemeSwitcher",
-      "ttFocusModeBtn", "ttLangSelect", "ttBackspaceToggleWrap", "ttBackspaceToggle",
+      "ttStudioShell", "ttExamSelect", "ttLevelSelect", "ttDurationSelect",
+      "ttExamNote", "ttAdreQuickLang", "ttAdreEnBtn", "ttAdreAsBtn",
+      "ttKdphCard", "ttBackspaceToggleBtn", "ttSettingsWrap", "ttSettingsBtn",
+      "ttSettingsPopover", "ttHudTimerBox", "ttHudAccBox", "ttHudErrBox",
+      "ttThemeSwitcher", "ttFocusModeBtn", "ttLangSelect",
       "ttSoundMode", "ttVolume", "ttMuteBtn", "ttIndicNote", "ttSupportWrap",
       "ttTimerProgressFill", "ttTimer", "ttGrossWpm", "ttNetWpm", "ttAccuracy",
       "ttErrors", "ttBackspaces", "ttPassageDisplay", "ttTypingInput",
@@ -677,8 +677,7 @@
       "ttResTotalKeys", "ttResCorrectWrong", "ttResWordErrors", "ttResExtraMissed",
       "ttResBackspaces", "ttResTimeTaken", "ttResLangLevel", "ttResBackspaceRule",
       "ttNextLevelBtn", "ttRetryBtn", "ttDownloadCardBtn", "ttPrintReportBtn",
-      "ttShareWrap", "ttTrendBars", "ttHistoryList", "ttClearHistoryBtn",
-      "ttLevelProgressSummary"
+      "ttShareWrap", "ttTrendBars", "ttHistoryList", "ttClearHistoryBtn"
     ];
     ids.forEach((id) => {
       els[id] = document.getElementById(id);
@@ -752,24 +751,17 @@
      Rendering: Exam Presets, Levels, Duration Pills, Passage, Live HUD
      ------------------------------------------------------------------------ */
   function renderExamPresets() {
-    if (!els.ttExamPresetBar) return;
-    els.ttExamPresetBar.innerHTML = "";
-    EXAM_PRESETS.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const active = state.examPreset === p.id;
-      btn.className = "tt-exam-pill" + (active ? " active" : "");
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.textContent = p.label;
-      if (p.badge) {
-        const b = document.createElement("span");
-        b.className = "tt-exam-badge";
-        b.textContent = p.badge;
-        btn.appendChild(b);
+    if (els.ttExamSelect) {
+      if (!els.ttExamSelect.options.length) {
+        EXAM_PRESETS.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.badge ? `${p.label} (${p.badge})` : p.label;
+          els.ttExamSelect.appendChild(opt);
+        });
       }
-      btn.addEventListener("click", () => applyExamPreset(p.id));
-      els.ttExamPresetBar.appendChild(btn);
-    });
+      els.ttExamSelect.value = state.examPreset;
+    }
     const cur = EXAM_PRESETS.find((p) => p.id === state.examPreset) || EXAM_PRESETS[EXAM_PRESETS.length - 1];
     if (els.ttExamNote) {
       els.ttExamNote.textContent = cur.note;
@@ -794,14 +786,8 @@
       state.durationSec = preset.durationSec;
       state.userPickedDuration = false;
     }
-    if (els.ttBackspaceToggleWrap && els.ttBackspaceToggle) {
-      const lvl = getCurrentLevel();
-      const canToggle = preset.id === "custom" ? true : preset.backspaceToggleable;
-      els.ttBackspaceToggleWrap.hidden = !canToggle;
-      const bsVal = preset.backspaceAllowed !== null ? preset.backspaceAllowed : lvl.backspaceAllowed;
-      els.ttBackspaceToggle.checked = bsVal;
-      state.backspaceAllowed = bsVal;
-    }
+    const lvl = getCurrentLevel();
+    state.backspaceAllowed = preset.backspaceAllowed !== null ? preset.backspaceAllowed : lvl.backspaceAllowed;
     renderExamPresets();
     renderLevelButtons();
     renderDurationPills();
@@ -810,54 +796,29 @@
   }
 
   function renderLevelButtons() {
-    if (!els.ttLevelBar) return;
-    els.ttLevelBar.innerHTML = "";
+    if (!els.ttLevelSelect) return;
+    els.ttLevelSelect.innerHTML = "";
     LEVELS.forEach((lvl) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const isActive = lvl.id === state.levelId;
       const isPassed = state.progress.passedLevels.includes(lvl.id);
-      const best = state.progress.bestByLevel[lvl.id];
-      btn.className = "tt-level-btn" + (isActive ? " active" : "") + (isPassed ? " passed" : "");
-      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-
-      const top = document.createElement("span");
-      top.className = "tt-lvl-top";
-      top.textContent = `${lvl.code} ${lvl.badge}` + (isPassed ? " ✓" : "");
-
-      const meta = document.createElement("span");
-      meta.className = "tt-lvl-target-pill";
-      meta.textContent = best ? `Best: ${best.netWpm} WPM` : `Target: ${lvl.targetWpm}+ WPM`;
-
-      btn.append(top, meta);
-      btn.addEventListener("click", () => selectLevel(lvl.id));
-      els.ttLevelBar.appendChild(btn);
+      const opt = document.createElement("option");
+      opt.value = String(lvl.id);
+      opt.textContent = `${lvl.code} — ${lvl.badge} (${lvl.targetWpm}+ WPM)${isPassed ? " ✓" : ""}`;
+      els.ttLevelSelect.appendChild(opt);
     });
-
-    if (els.ttLevelProgressSummary) {
-      els.ttLevelProgressSummary.textContent = `${state.progress.passedLevels.length} / ${LEVELS.length} Levels Completed`;
-    }
+    els.ttLevelSelect.value = String(state.levelId);
   }
 
   function renderDurationPills() {
-    if (!els.ttDurationPills) return;
-    els.ttDurationPills.innerHTML = "";
-    DURATION_PILLS.forEach((d) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const active = state.durationSec === d.sec;
-      btn.className = "tt-dur-pill" + (active ? " active" : "");
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.textContent = d.label;
-      btn.addEventListener("click", () => {
-        state.durationSec = d.sec;
-        state.userPickedDuration = true;
-        renderDurationPills();
-        resetSession(false);
-        focusTypingInput();
+    if (!els.ttDurationSelect) return;
+    if (!els.ttDurationSelect.options.length) {
+      DURATION_PILLS.forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = String(d.sec);
+        opt.textContent = d.label;
+        els.ttDurationSelect.appendChild(opt);
       });
-      els.ttDurationPills.appendChild(btn);
-    });
+    }
+    els.ttDurationSelect.value = String(state.durationSec);
   }
 
   function renderPassage() {
@@ -1027,9 +988,10 @@
     if (els.ttHudErrBox) {
       els.ttHudErrBox.classList.toggle("hud-has-errors", m.wordErrors > 0);
     }
-    if (els.ttBackspaceStatePill) {
-      els.ttBackspaceStatePill.textContent = state.backspaceAllowed ? "ON" : "STRICT LOCK";
-      els.ttBackspaceStatePill.className = "tt-bs-pill " + (state.backspaceAllowed ? "on" : "locked");
+    if (els.ttBackspaceToggleBtn) {
+      els.ttBackspaceToggleBtn.textContent = state.backspaceAllowed ? "Backspace: ON" : "Backspace: LOCKED";
+      els.ttBackspaceToggleBtn.className = "tt-bs-btn " + (state.backspaceAllowed ? "on" : "locked");
+      els.ttBackspaceToggleBtn.setAttribute("aria-pressed", state.backspaceAllowed ? "true" : "false");
     }
     updateTimerBar();
   }
@@ -1042,18 +1004,9 @@
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
-    const lvl = getCurrentLevel();
-    const preset = EXAM_PRESETS.find((p) => p.id === state.examPreset);
-    if (preset && preset.id !== "custom") {
-      if (preset.backspaceToggleable && els.ttBackspaceToggle) {
-        state.backspaceAllowed = els.ttBackspaceToggle.checked;
-      } else if (preset.backspaceAllowed !== null) {
-        state.backspaceAllowed = preset.backspaceAllowed;
-      }
-    } else if (els.ttBackspaceToggle && !els.ttBackspaceToggleWrap.hidden) {
-      state.backspaceAllowed = els.ttBackspaceToggle.checked;
-    } else {
-      state.backspaceAllowed = lvl.backspaceAllowed;
+
+    if (els.ttStudioShell) {
+      els.ttStudioShell.classList.remove("tt-is-typing");
     }
 
     state.started = false;
@@ -1089,12 +1042,7 @@
     if (!state.userPickedDuration) {
       state.durationSec = lvl.defaultDurationSec;
     }
-    if (els.ttBackspaceToggleWrap && els.ttBackspaceToggle) {
-      const preset = EXAM_PRESETS.find((p) => p.id === state.examPreset);
-      const canToggle = (preset && preset.id === "custom") || lvl.backspaceToggleable;
-      els.ttBackspaceToggleWrap.hidden = !canToggle;
-      els.ttBackspaceToggle.checked = lvl.backspaceAllowed;
-    }
+    state.backspaceAllowed = lvl.backspaceAllowed;
     renderLevelButtons();
     renderDurationPills();
     resetSession(false);
@@ -1106,6 +1054,7 @@
     state.started = true;
     state.startTimeMs = Date.now();
     if (els.ttStartHint) els.ttStartHint.hidden = true;
+    if (els.ttStudioShell) els.ttStudioShell.classList.add("tt-is-typing");
 
     state.timerHandle = setInterval(() => {
       const elapsed = Math.floor((Date.now() - state.startTimeMs) / 1000);
@@ -1234,6 +1183,7 @@
       state.timerHandle = null;
     }
     if (els.ttTypingInput) els.ttTypingInput.disabled = true;
+    if (els.ttStudioShell) els.ttStudioShell.classList.remove("tt-is-typing");
     if (state.focusMode) toggleFocusMode(false);
 
     const m = computeMetrics();
@@ -1628,9 +1578,50 @@
       });
     }
 
-    if (els.ttBackspaceToggle) {
-      els.ttBackspaceToggle.addEventListener("change", () => {
-        state.backspaceAllowed = els.ttBackspaceToggle.checked;
+    // Exam, Level, Duration dropdown listeners
+    if (els.ttExamSelect) {
+      els.ttExamSelect.addEventListener("change", () => applyExamPreset(els.ttExamSelect.value));
+    }
+    if (els.ttLevelSelect) {
+      els.ttLevelSelect.addEventListener("change", () => selectLevel(Number(els.ttLevelSelect.value)));
+    }
+    if (els.ttDurationSelect) {
+      els.ttDurationSelect.addEventListener("change", () => {
+        state.durationSec = Number(els.ttDurationSelect.value) || 180;
+        state.userPickedDuration = true;
+        resetSession(false);
+        focusTypingInput();
+      });
+    }
+
+    // Settings popover open/close (outside click + Esc)
+    if (els.ttSettingsBtn && els.ttSettingsPopover) {
+      const closePopover = () => {
+        els.ttSettingsPopover.hidden = true;
+        els.ttSettingsBtn.setAttribute("aria-expanded", "false");
+      };
+      els.ttSettingsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = els.ttSettingsPopover.hidden;
+        els.ttSettingsPopover.hidden = !willOpen;
+        els.ttSettingsBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!els.ttSettingsPopover.hidden && els.ttSettingsWrap && !els.ttSettingsWrap.contains(e.target)) {
+          closePopover();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !els.ttSettingsPopover.hidden) {
+          closePopover();
+        }
+      });
+    }
+
+    // Backspace pill toggle button
+    if (els.ttBackspaceToggleBtn) {
+      els.ttBackspaceToggleBtn.addEventListener("click", () => {
+        state.backspaceAllowed = !state.backspaceAllowed;
         updateLiveBar();
         focusTypingInput();
       });
