@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Typing Test: SSC, Railway, ADRE &amp; State Govt Exams</title>
-  <meta name="description" content="Practice SSC, RRB NTPC, ADRE (Assam Govt) &amp; state clerk typing tests in 13 languages incl. English, Hindi &amp; Assamese with WPM, KDPH, sound &amp; score cards." />
+  <title>Free Typing Speed Test Online — WPM, Accuracy &amp; Exam Prep</title>
+  <meta name="description" content="Free online typing speed test in 13 languages with live WPM, accuracy, KDPH, sounds &amp; score cards. For beginners, office jobs &amp; SSC, RRB, ADRE exams." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="" />
   <link rel="canonical" href="https://japikit.com/typing-speed-test/" />
@@ -32,15 +32,15 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JapiKit" />
-  <meta property="og:title" content="Free Typing Test: SSC, Railway, ADRE &amp; State Govt Exams" />
-  <meta property="og:description" content="Practice SSC, RRB NTPC, ADRE (Assam Govt) &amp; state clerk typing tests in 13 languages incl. English, Hindi &amp; Assamese with WPM, KDPH, sound &amp; score cards." />
+  <meta property="og:title" content="Free Typing Speed Test Online — WPM, Accuracy &amp; Exam Prep" />
+  <meta property="og:description" content="Free online typing speed test in 13 languages with live WPM, accuracy, KDPH, sounds &amp; score cards. For beginners, office jobs &amp; SSC, RRB, ADRE exams." />
   <meta property="og:url" content="https://japikit.com/typing-speed-test/" />
   <meta property="og:image" content="https://japikit.com/assets/og-typing-test.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Typing Test: SSC, Railway, ADRE &amp; State Govt Exams" />
-  <meta name="twitter:description" content="Practice SSC, RRB NTPC, ADRE (Assam Govt) &amp; state clerk typing tests in 13 languages incl. English, Hindi &amp; Assamese with WPM, KDPH, sound &amp; score cards." />
+  <meta name="twitter:title" content="Free Typing Speed Test Online — WPM, Accuracy &amp; Exam Prep" />
+  <meta name="twitter:description" content="Free online typing speed test in 13 languages with live WPM, accuracy, KDPH, sounds &amp; score cards. For beginners, office jobs &amp; SSC, RRB, ADRE exams." />
   <meta name="twitter:image" content="https://japikit.com/assets/og-typing-test.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,11 +59,9 @@
   <link rel="stylesheet" href="/assets/platform-shell.css?v=20261216a" />
   <link rel="stylesheet" href="/assets/tool-page.css" />
   <style>
-    /* Studio-grade outer ambient canvas */
+    /* Studio-grade outer ambient canvas (Light Mode Default) */
     body[data-tt-page-theme="studio-light"] {
-      background: radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 42%),
-                  radial-gradient(circle at 88% 12%, rgba(2, 132, 199, 0.08), transparent 40%),
-                  #f1f5f9;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.06), transparent 52%), #F8FAFC;
     }
     body[data-tt-page-theme="exam-paper"] {
       background: radial-gradient(circle at 20% 10%, rgba(180, 130, 60, 0.08), transparent 45%), #f3ead8;
@@ -94,26 +92,36 @@
     .tt-main-wrap .tool-hero-header h1 { font-size: clamp(1.3rem, 2.2vw, 1.72rem); margin-bottom: 3px; }
     .tt-main-wrap .tool-hero-header p { font-size: 0.9rem; line-height: 1.42; }
 
-    /* Workspace card + Theme variables */
+    /* Workspace card + Theme variables (Studio Light Default) */
     .tt-workspace-card {
-      --tt-card-bg: #ffffff;
-      --tt-card-border: #cbd5e1;
-      --tt-surface-muted: #f8fafc;
-      --tt-paper-bg: #ffffff;
-      --tt-paper-border: #cbd5e1;
-      --tt-ink: #0f172a;
+      --tt-card-bg: #FFFFFF;
+      --tt-card-border: #E2E8F0;
+      --tt-surface-muted: #F8FAFC;
+      --tt-paper-bg: #FFFFFF;
+      --tt-paper-border: #CBD5E1;
+      --tt-input-bg: #FFFFFF;
+      --tt-ink: #0F172A;
       --tt-ink-muted: #475569;
-      --tt-ink-passage: #64748b;
-      --tt-accent: #163300;
-      --tt-active-bg: #e0f2fe;
-      --tt-chip-bg: #f0f9ff;
-      --tt-chip-border: #bae6fd;
+      --tt-ink-passage: #475569;
+      --tt-accent: #047857;
+      --tt-active-bg: #D1FAE5;
+      --tt-chip-bg: #F8FAFC;
+      --tt-chip-border: #E2E8F0;
+      --tt-ok: #059669;
+      --tt-err: #E11D48;
+      --tt-err-bg: rgba(225, 29, 72, 0.1);
+      --tt-net-bg: #ECFDF5;
+      --tt-net-border: #10B981;
+      --tt-net-ink: #047857;
+      --tt-timer-accent: #0369A1;
+      --tt-acc-accent: #0F766E;
+      --tt-err-accent: #BE123C;
       background: var(--tt-card-bg);
       color: var(--tt-ink);
       border: 1px solid var(--tt-card-border);
       border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
       margin-bottom: 24px;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
@@ -145,6 +153,15 @@
       --tt-active-bg: rgba(16, 185, 129, 0.18);
       --tt-chip-bg: #131D30;
       --tt-chip-border: #263449;
+      --tt-ok: #34D399;
+      --tt-err: #FB7185;
+      --tt-err-bg: rgba(251, 113, 133, 0.18);
+      --tt-net-bg: rgba(16, 185, 129, 0.14);
+      --tt-net-border: #34D399;
+      --tt-net-ink: #34D399;
+      --tt-timer-accent: #38BDF8;
+      --tt-acc-accent: #2DD4BF;
+      --tt-err-accent: #FB7185;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .tt-workspace-card.tt-focus-mode {
@@ -185,9 +202,11 @@
       cursor: pointer;
     }
     .tt-field select:focus { outline: none; border-color: #10B981; }
-    .tt-field select option, .tt-pop-row select option { background: #0F172A; color: #F8FAFC; }
+    .tt-field select option, .tt-pop-row select option { background: #FFFFFF; color: #0F172A; }
+    .tt-workspace-card[data-tt-theme="focus-dark"] .tt-field select option,
+    .tt-workspace-card[data-tt-theme="focus-dark"] .tt-pop-row select option { background: #0F172A; color: #F8FAFC; }
 
-    .tt-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tt-toolbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
     .tt-bs-btn {
       padding: 8px 12px;
       border-radius: 9px;
@@ -198,8 +217,10 @@
       border: 1px solid transparent;
       transition: all 0.15s ease;
     }
-    .tt-bs-btn.on { background: rgba(16,185,129,0.18); color: #34D399; border-color: rgba(16,185,129,0.45); }
-    .tt-bs-btn.locked { background: rgba(251,113,133,0.18); color: #FB7185; border-color: rgba(251,113,133,0.45); }
+    .tt-bs-btn.on { background: #ECFDF5; color: #047857; border-color: #6EE7B7; }
+    .tt-bs-btn.locked { background: #FFF1F2; color: #BE123C; border-color: #FDA4AF; }
+    .tt-workspace-card[data-tt-theme="focus-dark"] .tt-bs-btn.on { background: rgba(16,185,129,0.18); color: #34D399; border-color: rgba(16,185,129,0.45); }
+    .tt-workspace-card[data-tt-theme="focus-dark"] .tt-bs-btn.locked { background: rgba(251,113,133,0.18); color: #FB7185; border-color: rgba(251,113,133,0.45); }
 
     .tt-settings-wrap { position: relative; }
     .tt-btn-sm { padding: 8px 12px; border-radius: 9px; border: 1px solid var(--tt-paper-border); background: var(--tt-paper-bg); font-size: 12.5px; font-weight: 700; color: var(--tt-ink); cursor: pointer; white-space: nowrap; }
@@ -245,16 +266,17 @@
       margin-bottom: 8px;
     }
     .tt-hud-primary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 540px; }
-    .tt-metric-box { background: var(--tt-chip-bg); border: 1px solid var(--tt-chip-border); border-left: 3px solid #38BDF8; border-radius: 10px; padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .tt-metric-box.hud-net { border-color: #34D399; border-left: 3px solid #34D399; background: rgba(16,185,129,0.12); }
-    .tt-metric-box.hud-timer { border-left-color: #38BDF8; }
-    .tt-metric-box.hud-timer.hud-warn-amber { border-left-color: #FBBF24; }
-    .tt-metric-box.hud-timer.hud-warn-rose { border-left-color: #FB7185; }
-    .tt-metric-box.hud-acc { border-left-color: #2DD4BF; }
-    .tt-metric-box.hud-acc.hud-warn-amber { border-left-color: #FBBF24; }
-    .tt-metric-box.hud-acc.hud-warn-rose { border-left-color: #FB7185; }
-    .tt-metric-box.hud-err { border-left-color: #FB7185; }
-    .tt-metric-box.hud-err.hud-has-errors { background: rgba(251,113,133,0.14); border-color: #FB7185; }
+    .tt-metric-box { background: var(--tt-chip-bg); border: 1px solid var(--tt-chip-border); border-left: 3px solid var(--tt-timer-accent, #0369A1); border-radius: 10px; padding: 7px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .tt-metric-box.hud-net { border-color: var(--tt-net-border, #10B981); border-left: 3px solid var(--tt-net-border, #10B981); background: var(--tt-net-bg, #ECFDF5); }
+    .tt-metric-box.hud-net .tt-metric-lbl, .tt-metric-box.hud-net .tt-metric-val { color: var(--tt-net-ink, #047857); }
+    .tt-metric-box.hud-timer { border-left-color: var(--tt-timer-accent, #0369A1); }
+    .tt-metric-box.hud-timer.hud-warn-amber { border-left-color: #D97706; }
+    .tt-metric-box.hud-timer.hud-warn-rose { border-left-color: #E11D48; }
+    .tt-metric-box.hud-acc { border-left-color: var(--tt-acc-accent, #0F766E); }
+    .tt-metric-box.hud-acc.hud-warn-amber { border-left-color: #D97706; }
+    .tt-metric-box.hud-acc.hud-warn-rose { border-left-color: #E11D48; }
+    .tt-metric-box.hud-err { border-left-color: var(--tt-err-accent, #BE123C); }
+    .tt-metric-box.hud-err.hud-has-errors { background: var(--tt-err-bg, rgba(225,29,72,0.1)); border-color: var(--tt-err, #E11D48); }
     .tt-metric-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--tt-ink-muted); letter-spacing: 0.04em; }
     .tt-metric-val { font-size: 1.35rem; font-weight: 800; color: var(--tt-ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
     .tt-hud-sub { display: flex; align-items: center; gap: 14px; font-size: 12.5px; color: var(--tt-ink-muted); padding: 4px 8px; font-variant-numeric: tabular-nums; }
@@ -285,13 +307,13 @@
     .tt-passage-display.tt-rtl, .tt-typing-input.tt-rtl { text-align: right; font-size: 22px; line-height: 2.05; }
     .tt-word { display:inline-block; padding:0 3px; border-radius:5px; }
     .tt-word-active { background:var(--tt-active-bg); color:var(--tt-ink); font-weight:700; border-bottom:2px solid #10B981; }
-    .tt-word-ok { color:#34D399; }
-    .tt-word-err { color:#FB7185; text-decoration:underline wavy #FB7185; }
-    .tt-ch-ok { color:#34D399; }
-    .tt-ch-err { color:#FB7185; background:rgba(251,113,133,0.18); border-radius:2px; }
+    .tt-word-ok { color:var(--tt-ok, #059669); }
+    .tt-word-err { color:var(--tt-err, #E11D48); text-decoration:underline wavy var(--tt-err, #E11D48); }
+    .tt-ch-ok { color:var(--tt-ok, #059669); }
+    .tt-ch-err { color:var(--tt-err, #E11D48); background:var(--tt-err-bg, rgba(225,29,72,0.1)); border-radius:2px; }
     .tt-ch-curr { border-left:2px solid #10B981; animation:ttBlink 1s step-end infinite; }
     .tt-caret-end { display:inline-block; width:2px; height:1.1em; vertical-align:text-bottom; background:#10B981; animation:ttBlink 1s step-end infinite; }
-    .tt-ch-extra { color:#FB7185; background:rgba(251,113,133,0.22); border-radius:2px; }
+    .tt-ch-extra { color:var(--tt-err, #E11D48); background:var(--tt-err-bg, rgba(225,29,72,0.14)); border-radius:2px; }
     @keyframes ttBlink { 50% { opacity:0; } }
 
     .tt-typing-input {
@@ -309,7 +331,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .tt-typing-input::placeholder { color: var(--tt-ink-muted); opacity: 0.72; }
-    .tt-typing-input:focus { border-color:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,0.22); }
+    .tt-typing-input:focus { border-color:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,0.16); }
     .tt-start-hint { margin-top:8px; font-size:12.5px; font-weight:600; color:#0284c7; text-align:center; }
     .tt-actions-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; }
     .tt-disclaimer { font-size:12px; color:var(--tt-ink-muted); margin-top:10px; line-height:1.5; }
@@ -408,7 +430,7 @@
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit Typing Speed Test","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://japikit.com/typing-speed-test/","description":"Practice SSC, RRB NTPC, ADRE (Assam Govt) & state clerk typing tests in 13 languages incl. English, Hindi & Assamese with WPM, KDPH, sound & score cards.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What typing speed is typically required for SSC CGL, CHSL, and RRB NTPC?","acceptedAnswer":{"@type":"Answer","text":"SSC CGL/CHSL data entry and clerical tests typically expect around 35 WPM in English or 30 WPM in Hindi (roughly 10,500 or 9,000 KDPH). Railway RRB NTPC typing tests typically expect around 30 WPM in English or 25 WPM in Hindi. Always verify the exact speed and error rules in the latest official notification."}},{"@type":"Question","name":"How can I practice for the ADRE (Assam Govt SLRC Grade III & Junior Assistant) typing test?","acceptedAnswer":{"@type":"Answer","text":"Select the ADRE (Assam Govt) preset or open /typing-speed-test/?exam=adre. It starts with a 10-minute formal passage (switchable to 15 minutes) and lets you toggle quickly between English and Assamese (Unicode). Typical Grade III and Junior Assistant typing rules, speeds, and layouts vary by post and official SLRC notification — always verify the latest advertisement."}},{"@type":"Question","name":"How are Gross WPM, Net WPM, and KDPH calculated (with a 1,800 keystrokes example)?","acceptedAnswer":{"@type":"Answer","text":"One standard word equals 5 characters. If you type 1,800 keystrokes in 10 minutes with 4 word errors: Gross WPM = (1,800 / 5) / 10 = 36 WPM; Net WPM = 36 - (4 / 10) = 35.6 (36 WPM); KDPH = (1,800 / 600) * 3,600 = 10,800 KDPH."}},{"@type":"Question","name":"Can I disable Backspace to match strict government exam hall rules?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Railway (RRB NTPC) preset and Level 5 (Hard Exam Mock) lock Backspace off by default. Level 4 and the SSC, ADRE, State Govt, High Court, and Data Entry presets let you toggle Backspace on or off."}},{"@type":"Question","name":"Which regional Indian languages are supported for typing practice?","acceptedAnswer":{"@type":"Answer","text":"You can practice in 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with automatic right-to-left RTL layout)."}},{"@type":"Question","name":"Do I need Mangal/Inscript or legacy KrutiDev fonts for Hindi and Assamese?","acceptedAnswer":{"@type":"Answer","text":"JapiKit uses standard Unicode passages so they render cleanly on any device. Enable your OS Unicode keyboard (such as Inscript or Phonetic). Legacy non-Unicode exam layouts like KrutiDev or Remington may map keys differently."}},{"@type":"Question","name":"What test durations are available and will long tests run out of words?","acceptedAnswer":{"@type":"Answer","text":"You can choose 3, 5, 10, 15, 20, or 30-minute durations independently of Levels 1–5. Fresh paragraphs cycle automatically as you type so 20 and 30-minute mock sessions never run out of text."}},{"@type":"Question","name":"What is the difference between full mistakes and half mistakes in typing exams?","acceptedAnswer":{"@type":"Answer","text":"In many government skill tests, omitting, substituting, or adding a whole word counts as a full mistake, while minor spacing, capitalization, or single-letter punctuation slips may count as half mistakes depending on the board. JapiKit reports both Word Errors and Wrong/Extra/Missed keystrokes for full transparency."}},{"@type":"Question","name":"Is this typing speed test completely free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 5 levels, 13 languages, Web Audio sounds, and HD PNG Certificate Scorecards are 100% free with zero signup. Everything runs locally in your browser and your history is saved only in localStorage."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Typing Speed Test","item":"https://japikit.com/typing-speed-test/"}]}]}</script>
 </head>
-<body data-tt-page-theme="focus-dark">
+<body data-tt-page-theme="studio-light">
   <nav class="ag-nav" id="mainNav" aria-label="Primary Navigation">
     <div class="ag-nav-inner">
       <a href="/" class="ag-brand" aria-label="JapiKit Home">
@@ -544,19 +566,15 @@
 
     <header class="tool-hero-header">
       <div>
-        <h1>Free Typing Test: SSC, Railway, ADRE &amp; State Govt Exams</h1>
-        <p>100% client-side typing practice in 13 Unicode languages with live WPM, KDPH, Web Audio sounds &amp; PNG Scorecards.</p>
-      </div>
-      <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ Free &amp; Offline</span>
-        <span class="tool-trust-badge">✓ 13 Languages</span>
+        <h1>Free Online Typing Speed Test</h1>
+        <p>Practice typing in 13 languages with live WPM, accuracy &amp; sound feedback. Built for beginners, students, office jobs &amp; govt exams (SSC, Railway, ADRE).</p>
       </div>
     </header>
 
-    <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="focus-dark" data-default-lang="en" aria-label="Typing Speed Test Studio">
+    <section class="tt-workspace-card" id="ttStudioShell" data-tt-theme="studio-light" data-default-lang="en" aria-label="Typing Speed Test Studio">
       <div class="tt-toolbar-row" role="region" aria-label="Typing Test Controls">
         <label class="tt-field">
-          <span class="tt-field-lbl">Exam</span>
+          <span class="tt-field-lbl">Mode / Exam</span>
           <select id="ttExamSelect" aria-label="Target Exam Preset"></select>
         </label>
         <label class="tt-field">
@@ -574,6 +592,7 @@
 
         <div class="tt-toolbar-actions">
           <button type="button" class="tt-bs-btn on" id="ttBackspaceToggleBtn" aria-pressed="true">Backspace: ON</button>
+          <button type="button" class="tt-btn-sm" id="ttQuickThemeBtn" aria-pressed="false" title="Switch to Dark Mode">🌙 Dark</button>
           <div class="tt-settings-wrap" id="ttSettingsWrap">
             <button type="button" class="tt-btn-sm" id="ttSettingsBtn" aria-expanded="false" aria-controls="ttSettingsPopover">⚙ Settings</button>
             <div class="tt-settings-popover" id="ttSettingsPopover" hidden role="dialog" aria-label="Studio Settings">
@@ -596,9 +615,9 @@
               <div style="display:grid;gap:6px;">
                 <span style="font-size:12px;font-weight:700;color:var(--tt-ink-muted);">Display Theme</span>
                 <div class="tt-theme-switcher" id="ttThemeSwitcher" role="group" aria-label="Display Theme">
-                  <button type="button" class="tt-theme-btn active" data-theme="focus-dark" aria-pressed="true">Dark</button>
-                  <button type="button" class="tt-theme-btn" data-theme="studio-light" aria-pressed="false">Light</button>
+                  <button type="button" class="tt-theme-btn active" data-theme="studio-light" aria-pressed="true">Light</button>
                   <button type="button" class="tt-theme-btn" data-theme="exam-paper" aria-pressed="false">Paper</button>
+                  <button type="button" class="tt-theme-btn" data-theme="focus-dark" aria-pressed="false">Dark</button>
                 </div>
               </div>
               <div class="tt-pop-row" style="padding-top:6px;border-top:1px solid var(--tt-paper-border);">
@@ -654,7 +673,7 @@
           <button type="button" class="t-act-btn" id="ttRestartBtn">↻ Restart</button>
           <button type="button" class="t-act-btn" id="ttFocusModeBtn" aria-pressed="false">⛶ Focus Mode</button>
         </div>
-        <span style="font-size:12px;color:var(--tt-ink-muted);">100% Client-Side • Zero Uploads</span>
+        <span style="font-size:12px;color:var(--tt-ink-muted);">Runs privately in your browser with no file or text uploads • Web Audio key sounds • PNG score card export</span>
       </div>
 
       <p class="tt-disclaimer">
@@ -935,6 +954,6 @@
   <script src="/assets/platform-shell.js?v=20261218a"></script>
   <script src="/assets/pro-manager.js?v=20261209b"></script>
   <script src="/assets/seo-analytics.js?v=20261209e"></script>
-  <script src="/assets/typing-test-engine.js?v=20261218e"></script>
+  <script src="/assets/typing-test-engine.js?v=20261218f"></script>
 </body>
 </html>

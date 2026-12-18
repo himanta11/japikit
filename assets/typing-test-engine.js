@@ -99,13 +99,13 @@
     },
     {
       id: "custom",
-      label: "Custom / Free",
+      label: "General / Free Practice",
       levelId: null,
       durationSec: null,
       backspaceAllowed: null,
       backspaceToggleable: true,
       highlightKdph: false,
-      note: "Custom / Free Mode: Full independent control of Levels 1–5, 3–30 min duration, 13 languages, and Backspace rules."
+      note: "General / Free Practice: Choose any level, 3–30 min duration, and language freely."
     }
   ];
 
@@ -613,10 +613,10 @@
     soundMode: "soft",
     volume: 0.45,
     muted: false,
-    typingThemeV2: "focus-dark"
+    typingThemeV3: "studio-light"
   });
-  if (!savedPrefs.typingThemeV2) {
-    savedPrefs.typingThemeV2 = "focus-dark";
+  if (!savedPrefs.typingThemeV3) {
+    savedPrefs.typingThemeV3 = "studio-light";
   }
   const savedProgress = loadJson(STORAGE_KEY_PROGRESS, {
     bestByLevel: {},
@@ -635,7 +635,7 @@
     userPickedDuration: false,
     backspaceAllowed: true,
     focusMode: false,
-    theme: savedPrefs.typingThemeV2 || "focus-dark",
+    theme: savedPrefs.typingThemeV3 || "studio-light",
     started: false,
     finished: false,
     startTimeMs: 0,
@@ -663,7 +663,7 @@
     const ids = [
       "ttStudioShell", "ttExamSelect", "ttLevelSelect", "ttDurationSelect",
       "ttExamNote", "ttAdreQuickLang", "ttAdreEnBtn", "ttAdreAsBtn",
-      "ttKdphCard", "ttBackspaceToggleBtn", "ttSettingsWrap", "ttSettingsBtn",
+      "ttKdphCard", "ttBackspaceToggleBtn", "ttQuickThemeBtn", "ttSettingsWrap", "ttSettingsBtn",
       "ttSettingsPopover", "ttHudTimerBox", "ttHudAccBox", "ttHudErrBox",
       "ttThemeSwitcher", "ttFocusModeBtn", "ttLangSelect",
       "ttSoundMode", "ttVolume", "ttMuteBtn", "ttIndicNote", "ttSupportWrap",
@@ -713,15 +713,22 @@
      Theme & Focus Mode
      ------------------------------------------------------------------------ */
   function applyTheme(themeId) {
-    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "focus-dark";
+    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "studio-light";
     state.theme = valid;
-    state.prefs.typingThemeV2 = valid;
+    state.prefs.typingThemeV3 = valid;
     saveJson(STORAGE_KEY_PREFS, state.prefs);
 
     if (els.ttStudioShell) {
       els.ttStudioShell.setAttribute("data-tt-theme", valid);
     }
     document.body.setAttribute("data-tt-page-theme", valid);
+
+    if (els.ttQuickThemeBtn) {
+      const isDark = valid === "focus-dark";
+      els.ttQuickThemeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      els.ttQuickThemeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      els.ttQuickThemeBtn.title = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+    }
 
     if (els.ttThemeSwitcher) {
       els.ttThemeSwitcher.querySelectorAll("button[data-theme]").forEach((btn) => {
@@ -1491,7 +1498,14 @@
     cacheEls();
     if (!els.ttPassageDisplay) return;
 
-    // Theme switcher
+    // Theme switcher + quick Moon/Sun toggle
+    applyTheme(state.theme);
+    if (els.ttQuickThemeBtn) {
+      els.ttQuickThemeBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "focus-dark" ? "studio-light" : "focus-dark");
+        focusTypingInput();
+      });
+    }
     applyTheme(state.theme);
     if (els.ttThemeSwitcher) {
       els.ttThemeSwitcher.querySelectorAll("button[data-theme]").forEach((btn) => {
