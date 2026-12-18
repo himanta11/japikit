@@ -57,6 +57,17 @@
       note: "Railway (RRB NTPC) Preset: 10 min neutral prose with Backspace locked Off by default (switch to Custom / Free to toggle). Typical benchmark: ~30 WPM Eng / ~25 WPM Hindi (verify latest notification)."
     },
     {
+      id: "adre",
+      label: "ADRE (Assam Govt)",
+      badge: "Assam SLRC",
+      levelId: 4,
+      durationSec: 600,
+      backspaceAllowed: true,
+      backspaceToggleable: true,
+      highlightKdph: false,
+      note: "ADRE (Assam Direct Recruitment / SLRC Grade III & Jr. Asst.) Preset: 10 min default (switch to 15 min anytime), formal administrative passage, Backspace toggleable. Note: Typical Grade III / Junior Assistant typing rules, durations, speeds, and layouts vary by post and official SLRC notification — always verify the latest advertisement."
+    },
+    {
       id: "state-govt",
       label: "State Govt (LDC / Clerk)",
       levelId: 4,
@@ -602,8 +613,11 @@
     soundMode: "soft",
     volume: 0.45,
     muted: false,
-    theme: "studio-light"
+    typingThemeV2: "focus-dark"
   });
+  if (!savedPrefs.typingThemeV2) {
+    savedPrefs.typingThemeV2 = "focus-dark";
+  }
   const savedProgress = loadJson(STORAGE_KEY_PROGRESS, {
     bestByLevel: {},
     bestByLevelDuration: {},
@@ -621,7 +635,7 @@
     userPickedDuration: false,
     backspaceAllowed: true,
     focusMode: false,
-    theme: savedPrefs.theme || "studio-light",
+    theme: savedPrefs.typingThemeV2 || "focus-dark",
     started: false,
     finished: false,
     startTimeMs: 0,
@@ -647,7 +661,9 @@
   const els = {};
   function cacheEls() {
     const ids = [
-      "ttStudioShell", "ttExamPresetBar", "ttExamNote", "ttKdphCard",
+      "ttStudioShell", "ttExamPresetBar", "ttExamNote", "ttAdreQuickLang",
+      "ttAdreEnBtn", "ttAdreAsBtn", "ttKdphCard", "ttBackspaceStatePill",
+      "ttHudTimerBox", "ttHudAccBox", "ttHudErrBox",
       "ttLevelBar", "ttDurationPills", "ttThemeSwitcher",
       "ttFocusModeBtn", "ttLangSelect", "ttBackspaceToggleWrap", "ttBackspaceToggle",
       "ttSoundMode", "ttVolume", "ttMuteBtn", "ttIndicNote", "ttSupportWrap",
@@ -698,9 +714,9 @@
      Theme & Focus Mode
      ------------------------------------------------------------------------ */
   function applyTheme(themeId) {
-    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "studio-light";
+    const valid = THEMES.some((t) => t.id === themeId) ? themeId : "focus-dark";
     state.theme = valid;
-    state.prefs.theme = valid;
+    state.prefs.typingThemeV2 = valid;
     saveJson(STORAGE_KEY_PREFS, state.prefs);
 
     if (els.ttStudioShell) {
@@ -745,12 +761,23 @@
       btn.className = "tt-exam-pill" + (active ? " active" : "");
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.textContent = p.label;
+      if (p.badge) {
+        const b = document.createElement("span");
+        b.className = "tt-exam-badge";
+        b.textContent = p.badge;
+        btn.appendChild(b);
+      }
       btn.addEventListener("click", () => applyExamPreset(p.id));
       els.ttExamPresetBar.appendChild(btn);
     });
     const cur = EXAM_PRESETS.find((p) => p.id === state.examPreset) || EXAM_PRESETS[EXAM_PRESETS.length - 1];
     if (els.ttExamNote) {
       els.ttExamNote.textContent = cur.note;
+    }
+    if (els.ttAdreQuickLang) {
+      els.ttAdreQuickLang.hidden = cur.id !== "adre";
+      if (els.ttAdreEnBtn) els.ttAdreEnBtn.classList.toggle("active", state.lang === "en");
+      if (els.ttAdreAsBtn) els.ttAdreAsBtn.classList.toggle("active", state.lang === "as");
     }
     if (els.ttKdphCard) {
       els.ttKdphCard.classList.toggle("tt-kdph-highlight", !!cur.highlightKdph);
@@ -796,17 +823,13 @@
 
       const top = document.createElement("span");
       top.className = "tt-lvl-top";
-      top.textContent = lvl.code + (isPassed ? " ✓" : "");
-
-      const title = document.createElement("span");
-      title.className = "tt-lvl-name";
-      title.textContent = lvl.badge;
+      top.textContent = `${lvl.code} ${lvl.badge}` + (isPassed ? " ✓" : "");
 
       const meta = document.createElement("span");
-      meta.className = "tt-lvl-meta";
+      meta.className = "tt-lvl-target-pill";
       meta.textContent = best ? `Best: ${best.netWpm} WPM` : `Target: ${lvl.targetWpm}+ WPM`;
 
-      btn.append(top, title, meta);
+      btn.append(top, meta);
       btn.addEventListener("click", () => selectLevel(lvl.id));
       els.ttLevelBar.appendChild(btn);
     });
@@ -991,6 +1014,23 @@
     if (els.ttAccuracy) els.ttAccuracy.textContent = m.accuracy + "%";
     if (els.ttErrors) els.ttErrors.textContent = String(m.wordErrors);
     if (els.ttBackspaces) els.ttBackspaces.textContent = String(m.backspaces);
+
+    if (els.ttHudTimerBox) {
+      const pct = state.durationSec > 0 ? (state.remainingSec / state.durationSec) * 100 : 100;
+      els.ttHudTimerBox.classList.toggle("hud-warn-rose", state.started && state.remainingSec <= 30);
+      els.ttHudTimerBox.classList.toggle("hud-warn-amber", state.started && state.remainingSec > 30 && pct <= 20);
+    }
+    if (els.ttHudAccBox) {
+      els.ttHudAccBox.classList.toggle("hud-warn-rose", state.totalKeystrokes > 0 && m.accuracy < 85);
+      els.ttHudAccBox.classList.toggle("hud-warn-amber", state.totalKeystrokes > 0 && m.accuracy >= 85 && m.accuracy < 92);
+    }
+    if (els.ttHudErrBox) {
+      els.ttHudErrBox.classList.toggle("hud-has-errors", m.wordErrors > 0);
+    }
+    if (els.ttBackspaceStatePill) {
+      els.ttBackspaceStatePill.textContent = state.backspaceAllowed ? "ON" : "STRICT LOCK";
+      els.ttBackspaceStatePill.className = "tt-bs-pill " + (state.backspaceAllowed ? "on" : "locked");
+    }
     updateTimerBar();
   }
 
@@ -1582,8 +1622,25 @@
     if (els.ttBackspaceToggle) {
       els.ttBackspaceToggle.addEventListener("change", () => {
         state.backspaceAllowed = els.ttBackspaceToggle.checked;
+        updateLiveBar();
         focusTypingInput();
       });
+    }
+
+    const switchQuickLang = (code) => {
+      state.lang = code;
+      if (els.ttLangSelect) els.ttLangSelect.value = code;
+      const langObj = getCurrentLang();
+      if (els.ttIndicNote) els.ttIndicNote.hidden = !langObj.indic;
+      renderExamPresets();
+      resetSession(false);
+      focusTypingInput();
+    };
+    if (els.ttAdreEnBtn) {
+      els.ttAdreEnBtn.addEventListener("click", () => switchQuickLang("en"));
+    }
+    if (els.ttAdreAsBtn) {
+      els.ttAdreAsBtn.addEventListener("click", () => switchQuickLang("as"));
     }
 
     // Split-view textarea input handlers (with IME composition support)
