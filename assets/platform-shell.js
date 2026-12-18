@@ -1530,8 +1530,40 @@
     }
   }
 
+  function injectTypingNavLink() {
+    const desktopMenu = document.querySelector(".sc-nav-menu");
+    if (desktopMenu && !desktopMenu.querySelector('[data-nav-typing="true"]')) {
+      const li = document.createElement("li");
+      li.className = "sc-nav-item";
+      li.setAttribute("role", "none");
+      const a = document.createElement("a");
+      a.href = "/typing-speed-test/";
+      a.className = "sc-nav-typing-pill";
+      a.setAttribute("data-nav-typing", "true");
+      a.textContent = "⌨️ Typing Test";
+      li.appendChild(a);
+      desktopMenu.appendChild(li);
+    }
+
+    const mobileInner = document.querySelector("#mobileNavDrawer .ag-mobile-drawer-inner");
+    if (mobileInner && !mobileInner.querySelector('[data-nav-typing="true"]')) {
+      const a = document.createElement("a");
+      a.href = "/typing-speed-test/";
+      a.className = "mobile-direct-link mobile-typing-link";
+      a.setAttribute("data-nav-typing", "true");
+      a.textContent = "⌨️ Typing Test";
+      const firstLink = mobileInner.firstElementChild;
+      if (firstLink && firstLink.nextSibling) {
+        mobileInner.insertBefore(a, firstLink.nextSibling);
+      } else {
+        mobileInner.prepend(a);
+      }
+    }
+  }
+
   function bootPlatformShell() {
     syncToolRegistryCount();
+    injectTypingNavLink();
     initThemeToggle();
     normalizeStaticIcons();
     injectAccuracyCallout();

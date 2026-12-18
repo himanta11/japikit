@@ -21,13 +21,13 @@
   <meta property="og:title" content="Free Typing Speed Test Online — Govt Exam Levels &amp; Sound" />
   <meta property="og:description" content="Practice English, Hindi, Assamese &amp; regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound &amp; no-signup results." />
   <meta property="og:url" content="https://japikit.com/typing-speed-test/" />
-  <meta property="og:image" content="https://japikit.com/og-image.png" />
+  <meta property="og:image" content="https://japikit.com/assets/og-typing-test.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Typing Speed Test Online — Govt Exam Levels &amp; Sound" />
   <meta name="twitter:description" content="Practice English, Hindi, Assamese &amp; regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound &amp; no-signup results." />
-  <meta name="twitter:image" content="https://japikit.com/og-image.png" />
+  <meta name="twitter:image" content="https://japikit.com/assets/og-typing-test.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -144,6 +144,15 @@
     .tt-dur-pill { padding:6px 12px; border-radius:999px; border:1px solid var(--tt-card-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12.5px; font-weight:700; cursor:pointer; transition:all 0.15s ease; }
     .tt-dur-pill:hover { border-color:#10b981; }
     .tt-dur-pill.active { background:#163300; color:#ffffff; border-color:#163300; }
+
+    /* Exam Presets */
+    .tt-exam-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tt-exam-bar { display:flex; gap:6px; flex-wrap:wrap; }
+    .tt-exam-pill { padding:6px 11px; border-radius:10px; border:1px solid var(--tt-card-border); background:var(--tt-surface-muted); color:var(--tt-ink); font-size:12.5px; font-weight:700; cursor:pointer; transition:all 0.15s ease; }
+    .tt-exam-pill:hover { border-color:#0284c7; }
+    .tt-exam-pill.active { background:#0284c7; color:#ffffff; border-color:#0284c7; }
+    .tt-exam-note { font-size:12.5px; color:var(--tt-ink-muted); background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:10px; padding:8px 12px; margin-bottom:12px; line-height:1.45; }
+    .tt-res-card.tt-kdph-highlight { border:2px solid #10b981; box-shadow:0 0 0 2px rgba(16,185,129,0.16); }
 
     .tt-settings-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; background:var(--tt-surface-muted); border:1px solid var(--tt-card-border); border-radius:12px; margin-bottom:12px; }
     .tt-ctrl-group { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--tt-ink); }
@@ -294,7 +303,7 @@
       .tt-workspace-card, .tt-result-panel { border:none !important; box-shadow:none !important; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit Typing Speed Test","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://japikit.com/typing-speed-test/","description":"Practice English, Hindi, Assamese & regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound & no-signup results.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is Net WPM and KDPH calculated in Govt Exam typing tests?","acceptedAnswer":{"@type":"Answer","text":"Gross WPM equals (total typed characters divided by 5) divided by minutes elapsed. Net WPM subtracts word errors per minute from Gross WPM. KDPH (Key Depressions Per Hour) scales your total keystrokes to an hourly rate."}},{"@type":"Question","name":"Which languages are supported in this typing speed test?","acceptedAnswer":{"@type":"Answer","text":"It supports 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with RTL layout)."}},{"@type":"Question","name":"Can I practice without Backspace like in SSC or State PSC exams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and works with 3, 5, 10, 15, 20, and 30-minute exam durations. Level 4 also lets you toggle Backspace on or off."}},{"@type":"Question","name":"Does the typing sound engine work offline without MP3 downloads?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keystroke clicks, error ticks, and completion chimes are synthesized locally using the browser Web Audio API with Soft Mechanical, Classic Typewriter, and Off (Exam Silence) modes."}},{"@type":"Question","name":"Is my typing data or progress uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs 100% client-side in your browser. Your level progress and last 10 attempts are stored only in your browser localStorage."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Typing Speed Test","item":"https://japikit.com/typing-speed-test/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit Typing Speed Test","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://japikit.com/typing-speed-test/","description":"Practice English, Hindi, Assamese & regional typing tests from Beginner to Hard Govt Exam levels with live WPM, KDPH, accuracy, sound & no-signup results.","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What typing speed is typically required for SSC CGL, CHSL, and RRB NTPC?","acceptedAnswer":{"@type":"Answer","text":"SSC CGL/CHSL data entry and clerical tests typically expect around 35 WPM in English or 30 WPM in Hindi (roughly 10,500 or 9,000 KDPH). Railway RRB NTPC typing tests typically expect around 30 WPM in English or 25 WPM in Hindi. Always verify the exact speed and error rules in the latest official notification."}},{"@type":"Question","name":"How are Gross WPM, Net WPM, and KDPH calculated (with a 1,800 keystrokes example)?","acceptedAnswer":{"@type":"Answer","text":"One standard word equals 5 characters. If you type 1,800 keystrokes in 10 minutes with 4 word errors: Gross WPM = (1,800 / 5) / 10 = 36 WPM; Net WPM = 36 - (4 / 10) = 35.6 (36 WPM); KDPH = (1,800 / 600) * 3,600 = 10,800 KDPH."}},{"@type":"Question","name":"Can I disable Backspace to match strict government exam hall rules?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Railway (RRB NTPC) preset and Level 5 (Hard Exam Mock) lock Backspace off by default. Level 4 and the SSC, State Govt, High Court, and Data Entry presets let you toggle Backspace on or off."}},{"@type":"Question","name":"Which regional Indian languages are supported for typing practice?","acceptedAnswer":{"@type":"Answer","text":"You can practice in 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with automatic right-to-left RTL layout)."}},{"@type":"Question","name":"Do I need Mangal/Inscript or legacy KrutiDev fonts for Hindi and Assamese?","acceptedAnswer":{"@type":"Answer","text":"JapiKit uses standard Unicode passages so they render cleanly on any device. Enable your OS Unicode keyboard (such as Inscript or Phonetic). Legacy non-Unicode exam layouts like KrutiDev or Remington may map keys differently."}},{"@type":"Question","name":"What test durations are available and will long tests run out of words?","acceptedAnswer":{"@type":"Answer","text":"You can choose 3, 5, 10, 15, 20, or 30-minute durations independently of Levels 1–5. Fresh paragraphs cycle automatically as you type so 20 and 30-minute mock sessions never run out of text."}},{"@type":"Question","name":"What is the difference between full mistakes and half mistakes in typing exams?","acceptedAnswer":{"@type":"Answer","text":"In many government skill tests, omitting, substituting, or adding a whole word counts as a full mistake, while minor spacing, capitalization, or single-letter punctuation slips may count as half mistakes depending on the board. JapiKit reports both Word Errors and Wrong/Extra/Missed keystrokes for full transparency."}},{"@type":"Question","name":"Is this typing speed test completely free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 5 levels, 13 languages, Web Audio sounds, and HD PNG Certificate Scorecards are 100% free with zero signup. Everything runs locally in your browser and your history is saved only in localStorage."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"All Tools","item":"https://japikit.com/all-tools/"},{"@type":"ListItem","position":3,"name":"Typing Speed Test","item":"https://japikit.com/typing-speed-test/"}]}]}</script>
 </head>
 <body data-tt-page-theme="studio-light">
   <nav class="ag-nav" id="mainNav" aria-label="Primary Navigation">
@@ -463,6 +472,12 @@
         </div>
       </div>
 
+      <div class="tt-exam-row">
+        <span class="tt-duration-label">Target Exam Preset:</span>
+        <div class="tt-exam-bar" id="ttExamPresetBar" role="group" aria-label="Target Exam Presets"></div>
+      </div>
+      <div class="tt-exam-note" id="ttExamNote"></div>
+
       <div class="tt-level-bar" id="ttLevelBar" role="group" aria-label="Typing Levels"></div>
 
       <div class="tt-duration-row">
@@ -550,7 +565,7 @@
         <div class="tt-kpi-grid">
           <div class="tt-res-card"><span>Net WPM</span><strong id="ttResNetWpm">0</strong></div>
           <div class="tt-res-card"><span>Accuracy</span><strong id="ttResAccuracy">100%</strong></div>
-          <div class="tt-res-card"><span>KDPH</span><strong id="ttResKdph">0</strong></div>
+          <div class="tt-res-card" id="ttKdphCard"><span>KDPH</span><strong id="ttResKdph">0</strong></div>
           <div class="tt-res-card"><span>Gross WPM</span><strong id="ttResGrossWpm">0</strong></div>
         </div>
 
@@ -638,7 +653,7 @@
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card"><div class="sc-ai-example-title">Master Accuracy Before Speed</div><p>In Level 5 Exam Mode, Backspace is locked off by default. Keeping accuracy above 95% prevents heavy error penalties.</p></div>
         <div class="sc-ai-example-card"><div class="sc-ai-example-title">Train Endurance with 15–30 Min Mocks</div><p>Use Exam Paper or Focus Dark theme during 15, 20, and 30-minute tests to reduce eye strain and build stamina.</p></div>
-        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Prepare Exam Documents Locally</div><p>Need to format your admit photo or signature too? Use our private <a href="/name-date-on-photo/">Name &amp; Date on Photo</a> and <a href="/exam-photo-signature-resizer/">Exam Photo Resizer</a> tools.</p></div>
+        <div class="sc-ai-example-card"><div class="sc-ai-example-title">Prepare Exam Documents Locally</div><p>Read our <a href="/blog/ssc-railway-state-govt-typing-test-guide/">SSC, Railway &amp; State Govt Typing Guide</a>, or format your admit photo with <a href="/name-date-on-photo/">Name &amp; Date on Photo</a> and <a href="/exam-photo-signature-resizer/">Exam Photo Resizer</a>.</p></div>
       </div>
     </section>
 
@@ -646,24 +661,36 @@
       <h2 id="secFaqTitle">Frequently Asked Questions</h2>
       <div class="ag-faq-list">
         <details class="tool-faq-item" open>
-          <summary>How is Net WPM and KDPH calculated in Govt Exam typing tests?</summary>
-          <p>Gross WPM equals (total typed characters divided by 5) divided by minutes elapsed. Net WPM subtracts word errors per minute from Gross WPM. KDPH (Key Depressions Per Hour) scales your total keystrokes to an hourly rate.</p>
+          <summary>What typing speed is typically required for SSC CGL, CHSL, and RRB NTPC?</summary>
+          <p>SSC CGL/CHSL data entry and clerical tests typically expect around 35 WPM in English or 30 WPM in Hindi (roughly 10,500 or 9,000 KDPH). Railway RRB NTPC typing tests typically expect around 30 WPM in English or 25 WPM in Hindi. Always verify the exact speed and error rules in the latest official notification.</p>
         </details>
         <details class="tool-faq-item">
-          <summary>Which languages are supported in this typing speed test?</summary>
-          <p>It supports 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with RTL layout).</p>
+          <summary>How are Gross WPM, Net WPM, and KDPH calculated (with a 1,800 keystrokes example)?</summary>
+          <p>One standard word equals 5 characters. If you type 1,800 keystrokes in 10 minutes with 4 word errors: Gross WPM = (1,800 / 5) / 10 = 36 WPM; Net WPM = 36 - (4 / 10) = 35.6 (36 WPM); KDPH = (1,800 / 600) * 3,600 = 10,800 KDPH.</p>
         </details>
         <details class="tool-faq-item">
-          <summary>Can I practice without Backspace like in SSC or State PSC exams?</summary>
-          <p>Yes. Level 5 (Hard Govt Exam Mock Mode) disables Backspace by default and works with 3, 5, 10, 15, 20, and 30-minute exam durations. Level 4 also lets you toggle Backspace on or off.</p>
+          <summary>Can I disable Backspace to match strict government exam hall rules?</summary>
+          <p>Yes. The Railway (RRB NTPC) preset and Level 5 (Hard Exam Mock) lock Backspace off by default. Level 4 and the SSC, State Govt, High Court, and Data Entry presets let you toggle Backspace on or off.</p>
         </details>
         <details class="tool-faq-item">
-          <summary>Does the typing sound engine work offline without MP3 downloads?</summary>
-          <p>Yes. Keystroke clicks, error ticks, and completion chimes are synthesized locally using the browser Web Audio API with Soft Mechanical, Classic Typewriter, and Off (Exam Silence) modes.</p>
+          <summary>Which regional Indian languages are supported for typing practice?</summary>
+          <p>You can practice in 13 Unicode languages: English, Hindi, Assamese, Marathi, Punjabi, Bengali, Gujarati, Tamil, Telugu, Kannada, Malayalam, Odia, and Urdu (with automatic right-to-left RTL layout).</p>
         </details>
         <details class="tool-faq-item">
-          <summary>Is my typing data or progress uploaded to a server?</summary>
-          <p>No. Everything runs 100% client-side in your browser. Your level progress and last 10 attempts are stored only in your browser localStorage.</p>
+          <summary>Do I need Mangal/Inscript or legacy KrutiDev fonts for Hindi and Assamese?</summary>
+          <p>JapiKit uses standard Unicode passages so they render cleanly on any device. Enable your OS Unicode keyboard (such as Inscript or Phonetic). Legacy non-Unicode exam layouts like KrutiDev or Remington may map keys differently.</p>
+        </details>
+        <details class="tool-faq-item">
+          <summary>What test durations are available and will long tests run out of words?</summary>
+          <p>You can choose 3, 5, 10, 15, 20, or 30-minute durations independently of Levels 1–5. Fresh paragraphs cycle automatically as you type so 20 and 30-minute mock sessions never run out of text.</p>
+        </details>
+        <details class="tool-faq-item">
+          <summary>What is the difference between full mistakes and half mistakes in typing exams?</summary>
+          <p>In many government skill tests, omitting, substituting, or adding a whole word counts as a full mistake, while minor spacing, capitalization, or single-letter punctuation slips may count as half mistakes depending on the board. JapiKit reports both Word Errors and Wrong/Extra/Missed keystrokes for full transparency.</p>
+        </details>
+        <details class="tool-faq-item">
+          <summary>Is this typing speed test completely free and private?</summary>
+          <p>Yes. All 5 levels, 13 languages, Web Audio sounds, and HD PNG Certificate Scorecards are 100% free with zero signup. Everything runs locally in your browser and your history is saved only in localStorage.</p>
         </details>
       </div>
     </section>

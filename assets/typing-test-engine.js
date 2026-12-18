@@ -35,6 +35,69 @@
     { id: "focus-dark", label: "Focus Dark" }
   ];
 
+  const EXAM_PRESETS = [
+    {
+      id: "ssc",
+      label: "SSC (CGL / CHSL / Steno)",
+      levelId: 4,
+      durationSec: 900,
+      backspaceAllowed: true,
+      backspaceToggleable: true,
+      highlightKdph: true,
+      note: "SSC Practice Preset: 15 min formal office/editorial passage, Backspace toggleable (Strict Off switch available), KDPH highlighted. Typical benchmark: ~35 WPM Eng / ~30 WPM Hindi (~10,500 / ~9,000 KDPH; verify latest notification)."
+    },
+    {
+      id: "railway",
+      label: "Railway (RRB NTPC)",
+      levelId: 2,
+      durationSec: 600,
+      backspaceAllowed: false,
+      backspaceToggleable: false,
+      highlightKdph: false,
+      note: "Railway (RRB NTPC) Preset: 10 min neutral prose with Backspace locked Off by default (switch to Custom / Free to toggle). Typical benchmark: ~30 WPM Eng / ~25 WPM Hindi (verify latest notification)."
+    },
+    {
+      id: "state-govt",
+      label: "State Govt (LDC / Clerk)",
+      levelId: 4,
+      durationSec: 600,
+      backspaceAllowed: true,
+      backspaceToggleable: true,
+      highlightKdph: false,
+      note: "State Govt Jobs (LDC / Clerk / Jr. Asst.) Preset: 10 min default (switch to 15 or 20 min anytime) in your chosen regional Unicode language (Assamese, Hindi, Bengali, Marathi, etc.)."
+    },
+    {
+      id: "high-court",
+      label: "High Court / Judicial Clerk",
+      levelId: 4,
+      durationSec: 900,
+      backspaceAllowed: true,
+      backspaceToggleable: true,
+      highlightKdph: false,
+      note: "High Court / Judicial Clerk Preset: 15 min formal legal/editorial text with high-accuracy focus (~95%+ target). Verify exact court notification for speed and error rules."
+    },
+    {
+      id: "data-entry",
+      label: "CPCT / Police / Data Entry",
+      levelId: 3,
+      durationSec: 900,
+      backspaceAllowed: true,
+      backspaceToggleable: true,
+      highlightKdph: true,
+      note: "CPCT / Police / Data Entry Preset: 15 min numbers, dates & punctuation-heavy passage with KDPH tracking. Verify official notification for exact qualifying rules."
+    },
+    {
+      id: "custom",
+      label: "Custom / Free",
+      levelId: null,
+      durationSec: null,
+      backspaceAllowed: null,
+      backspaceToggleable: true,
+      highlightKdph: false,
+      note: "Custom / Free Mode: Full independent control of Levels 1–5, 3–30 min duration, 13 languages, and Backspace rules."
+    }
+  ];
+
   const LEVELS = [
     {
       id: 1,
@@ -549,6 +612,7 @@
   if (!savedProgress.bestByLevelDuration) savedProgress.bestByLevelDuration = {};
 
   const state = {
+    examPreset: "custom",
     levelId: 1,
     lang: "en",
     passageIndex: 0,
@@ -583,7 +647,8 @@
   const els = {};
   function cacheEls() {
     const ids = [
-      "ttStudioShell", "ttLevelBar", "ttDurationPills", "ttThemeSwitcher",
+      "ttStudioShell", "ttExamPresetBar", "ttExamNote", "ttKdphCard",
+      "ttLevelBar", "ttDurationPills", "ttThemeSwitcher",
       "ttFocusModeBtn", "ttLangSelect", "ttBackspaceToggleWrap", "ttBackspaceToggle",
       "ttSoundMode", "ttVolume", "ttMuteBtn", "ttIndicNote", "ttSupportWrap",
       "ttTimerProgressFill", "ttTimer", "ttGrossWpm", "ttNetWpm", "ttAccuracy",
@@ -668,8 +733,55 @@
   }
 
   /* ------------------------------------------------------------------------
-     Rendering: Levels, Duration Pills, Passage, Live HUD
+     Rendering: Exam Presets, Levels, Duration Pills, Passage, Live HUD
      ------------------------------------------------------------------------ */
+  function renderExamPresets() {
+    if (!els.ttExamPresetBar) return;
+    els.ttExamPresetBar.innerHTML = "";
+    EXAM_PRESETS.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const active = state.examPreset === p.id;
+      btn.className = "tt-exam-pill" + (active ? " active" : "");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => applyExamPreset(p.id));
+      els.ttExamPresetBar.appendChild(btn);
+    });
+    const cur = EXAM_PRESETS.find((p) => p.id === state.examPreset) || EXAM_PRESETS[EXAM_PRESETS.length - 1];
+    if (els.ttExamNote) {
+      els.ttExamNote.textContent = cur.note;
+    }
+    if (els.ttKdphCard) {
+      els.ttKdphCard.classList.toggle("tt-kdph-highlight", !!cur.highlightKdph);
+    }
+  }
+
+  function applyExamPreset(examId) {
+    const preset = EXAM_PRESETS.find((p) => p.id === examId) || EXAM_PRESETS[EXAM_PRESETS.length - 1];
+    state.examPreset = preset.id;
+    if (preset.levelId !== null) {
+      state.levelId = preset.levelId;
+    }
+    if (preset.durationSec !== null) {
+      state.durationSec = preset.durationSec;
+      state.userPickedDuration = false;
+    }
+    if (els.ttBackspaceToggleWrap && els.ttBackspaceToggle) {
+      const lvl = getCurrentLevel();
+      const canToggle = preset.id === "custom" ? true : preset.backspaceToggleable;
+      els.ttBackspaceToggleWrap.hidden = !canToggle;
+      const bsVal = preset.backspaceAllowed !== null ? preset.backspaceAllowed : lvl.backspaceAllowed;
+      els.ttBackspaceToggle.checked = bsVal;
+      state.backspaceAllowed = bsVal;
+    }
+    renderExamPresets();
+    renderLevelButtons();
+    renderDurationPills();
+    resetSession(false);
+    focusTypingInput();
+  }
+
   function renderLevelButtons() {
     if (!els.ttLevelBar) return;
     els.ttLevelBar.innerHTML = "";
@@ -891,7 +1003,14 @@
       state.timerHandle = null;
     }
     const lvl = getCurrentLevel();
-    if (lvl.backspaceToggleable && els.ttBackspaceToggle) {
+    const preset = EXAM_PRESETS.find((p) => p.id === state.examPreset);
+    if (preset && preset.id !== "custom") {
+      if (preset.backspaceToggleable && els.ttBackspaceToggle) {
+        state.backspaceAllowed = els.ttBackspaceToggle.checked;
+      } else if (preset.backspaceAllowed !== null) {
+        state.backspaceAllowed = preset.backspaceAllowed;
+      }
+    } else if (els.ttBackspaceToggle && !els.ttBackspaceToggleWrap.hidden) {
       state.backspaceAllowed = els.ttBackspaceToggle.checked;
     } else {
       state.backspaceAllowed = lvl.backspaceAllowed;
@@ -931,7 +1050,9 @@
       state.durationSec = lvl.defaultDurationSec;
     }
     if (els.ttBackspaceToggleWrap && els.ttBackspaceToggle) {
-      els.ttBackspaceToggleWrap.hidden = !lvl.backspaceToggleable;
+      const preset = EXAM_PRESETS.find((p) => p.id === state.examPreset);
+      const canToggle = (preset && preset.id === "custom") || lvl.backspaceToggleable;
+      els.ttBackspaceToggleWrap.hidden = !canToggle;
       els.ttBackspaceToggle.checked = lvl.backspaceAllowed;
     }
     renderLevelButtons();
@@ -1543,7 +1664,23 @@
     renderSupportPlaceholder();
     renderHistory();
     renderTrendBars();
-    selectLevel(1);
+
+    // Check URL ?exam= parameter for direct exam preset pre-selection
+    let initialExam = "custom";
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qExam = (params.get("exam") || "").toLowerCase().trim();
+      if (EXAM_PRESETS.some((p) => p.id === qExam)) {
+        initialExam = qExam;
+      }
+    } catch (_) {}
+
+    if (initialExam !== "custom") {
+      applyExamPreset(initialExam);
+    } else {
+      renderExamPresets();
+      selectLevel(1);
+    }
   }
 
   if (document.readyState === "loading") {

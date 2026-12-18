@@ -76,7 +76,7 @@
 - [SIP & Step-Up Mutual Fund Calculator](https://japikit.com/sip-calculator) | [Compound Interest Calculator](https://japikit.com/compound-interest-calculator)
 - [EMI Calculator](https://japikit.com/emi-calculator) | [EMI Loan Calculator India](https://japikit.com/emi-loan-calculator-india) | [Loan Calculator](https://japikit.com/loan-calculator)
 - [Salary Calculator](https://japikit.com/salary-calculator) | [Profit Margin Calculator](https://japikit.com/profit-margin-calculator) | [Discount Calculator](https://japikit.com/discount-calculator) | [Percentage Calculator](https://japikit.com/percentage-calculator) | [Age Calculator](https://japikit.com/age-calculator)
-- [CGPA to Percentage Calculator](https://japikit.com/cgpa-calculator) | [4.0 GPA Calculator](https://japikit.com/gpa-calculator) | [Marks Calculator](https://japikit.com/marks-calculator) | [Study Time Calculator](https://japikit.com/study-time-calculator)
+- [CGPA to Percentage Calculator](https://japikit.com/cgpa-calculator) | [4.0 GPA Calculator](https://japikit.com/gpa-calculator) | [Marks Calculator](https://japikit.com/marks-calculator) | [Study Time Calculator](https://japikit.com/study-time-calculator) | [Typing Speed Test (Govt Exam Levels & 13 Languages)](https://japikit.com/typing-speed-test/)
 
 ## QR, Barcode, Text & Security Utilities
 - [QR Code Generator](https://japikit.com/qr-code-generator) | [UPI Payment QR Generator](https://japikit.com/upi-qr-generator) | [Wi-Fi QR Generator](https://japikit.com/wifi-qr-generator) | [WhatsApp QR Generator](https://japikit.com/whatsapp-qr-code-generator) | [Barcode Generator](https://japikit.com/barcode-generator)
@@ -88,6 +88,7 @@
 - [Free GST Invoice Generator Without Signup](https://japikit.com/guides/free-gst-invoice-generator-without-signup)
 - [Offline PDF Tools for Sensitive Documents](https://japikit.com/guides/offline-pdf-tools-for-sensitive-documents)
 - [SSC & UPSC Exam Photo & Signature Size Guide](https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide)
+- [SSC, Railway & State Govt Typing Test Guide](https://japikit.com/blog/ssc-railway-state-govt-typing-test-guide/)
 - [Compress PDF Under 100KB Offline Guide](https://japikit.com/blog/compress-pdf-under-100kb-offline-guide)
 - [FY 2026–27 New Tax Regime Slabs & Marginal Relief](https://japikit.com/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief)
 - [Step-Up SIP vs. Regular SIP Calculator Guide](https://japikit.com/blog/step-up-sip-vs-regular-sip-calculator-guide)
