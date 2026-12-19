@@ -2,7 +2,7 @@
   "name": "japikit",
   "version": "1.0.0",
   "private": true,
-  "description": "JapiKit — Standalone 100% client-side browser utility hub with 49+ business document, calculator, PDF/image, text, QR/barcode, and education tools in 14 languages.",
+  "description": "JapiKit — Standalone 100% client-side browser utility hub with 60+ business document, calculator, PDF/image, text, QR/barcode, and education tools in 14 languages.",
   "engines": {
     "node": ">=18.0.0"
   },

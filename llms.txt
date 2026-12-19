@@ -1,113 +1,58 @@
 # JapiKit
 
-> JapiKit (https://japikit.com) is a 100% client-side, privacy-first browser utility platform offering 56+ free tools across PDF & Image Processing, Exam Photo & Signature Resizing, GST Invoices & Business Documents, QR & Barcode Generators, and Tax/Financial & Education Calculators. Every tool executes locally in the user's browser with zero server uploads, zero sign-ups, and support for 14 languages.
+> JapiKit (https://japikit.com/) is a free, browser-based utility suite built for students, job applicants, and office workflows; files are processed locally inside the browser without server uploads or mandatory signup. It offers 60+ live client-side tools across Exam & PDF Processing, Typing Speed Tests (13 languages), Office & Business Documents, Student & Financial Calculators, Text & SEO Utilities, and QR/Barcode Generators.
+
+**Last Updated:** 2026-12-19
 
 ## Core Architecture & Privacy
-- **100% Client-Side Processing**: PDF merging/splitting/compressing/organizing, PDF-to-JPG, image compression/resizing, exam photo KB presets, GST/EMI/SIP/FY 2026–27 income-tax calculations, invoices, and QR/barcode renders run strictly inside browser memory. Files and inputs are never uploaded to remote servers.
-- **Zero Sign-Up Walls**: Open any tool URL and export immediately without creating an account.
-- **Pricing Tiers**:
-  - **Free Forever ($0)**: All 11 Financial Calculators, 8 Text Tools, 5 Education Tools, 3 Random/Code Generators (`Password`, `Random Number`, `UUID`), plus standard previews and exports across Business, PDF/Image, and QR tools.
-  - **JapiKit Solo Pro ($7 USD / ₹499 INR One-Time)**: Lifetime browser unlock (no recurring subscriptions) adding 1 brand profile, watermark removal, custom logo & signature/stamp, high-res QR/print sheets, 25-file batch queues, and an ad-free workspace.
-  - **JapiKit Agency / Team Pack ($19 USD / ₹1,299 INR One-Time)**: Everything in Solo Pro plus Multi-Brand Switcher (up to 15 client profiles), Saved Client & Vendor Directory (up to 200 contacts), custom numbering & terms, `.json` workspace backup/transfer, and a 50-file batch queue.
-- **Contact & Support**: `japikitconverter@gmail.com` ([Contact Page](https://japikit.com/contact))
+- **100% Client-Side Execution:** All PDF compression/merging/splitting, exam photo/signature resizing, typing tests, payslips, rent receipts, GST invoices, and calculators run inside local browser memory (`0` bytes uploaded).
+- **Zero Mandatory Signup:** Open any URL and export immediately without creating an account.
+- **Contact & Legal:** [About](https://japikit.com/about/) | [Privacy Policy](https://japikit.com/privacy/) | [Terms of Service](https://japikit.com/terms/) | [Refund Policy](https://japikit.com/refund-policy/) | [Contact Support](https://japikit.com/contact/) | [FAQ](https://japikit.com/faq/) | [All 60+ Tools](https://japikit.com/all-tools/) | [XML Sitemap](https://japikit.com/sitemap.xml)
 
-## 14 Supported Languages (Live Crawlable Routes)
-- **English (Default)**: https://japikit.com/
-- **Hindi (`hi`)**: https://japikit.com/hi/
-- **Spanish (`es`)**: https://japikit.com/es/
-- **French (`fr`)**: https://japikit.com/fr/
-- **German (`de`)**: https://japikit.com/de/
-- **Portuguese (`pt`)**: https://japikit.com/pt/
-- **Japanese (`ja`)**: https://japikit.com/ja/
-- **Russian (`ru`)**: https://japikit.com/ru/
-- **Italian (`it`)**: https://japikit.com/it/
-- **Indonesian (`id`)**: https://japikit.com/id/
-- **Chinese Simplified (`zh`)**: https://japikit.com/zh/
-- **Korean (`ko`)**: https://japikit.com/ko/
-- **Bengali (`bn`)**: https://japikit.com/bn/
-- **Tamil (`ta`)**: https://japikit.com/ta/
+## Exam & PDF Tools (Zero Server Uploads)
+- [Compress PDF Under 100KB](https://japikit.com/compress-pdf-under-100kb/) | [Compress PDF Under 200KB](https://japikit.com/compress-pdf-under-200kb/) | [PDF Compressor](https://japikit.com/pdf-compressor/)
+- [PDF Merger](https://japikit.com/pdf-merger/) | [Merge PDF Without Upload](https://japikit.com/merge-pdf-without-upload/) | [PDF Splitter](https://japikit.com/pdf-splitter/) | [PDF Page Organizer](https://japikit.com/pdf-page-organizer/)
+- [PDF to JPG / PNG Converter](https://japikit.com/pdf-to-jpg-converter/) | [JPG to PDF Converter](https://japikit.com/jpg-to-pdf-converter/)
+- [Exam Photo & Signature Resizer (20KB–50KB / 10KB–20KB)](https://japikit.com/exam-photo-signature-resizer/)
+- [SSC Photo & Signature Resizer](https://japikit.com/ssc-photo-signature-resizer/) | [UPSC Photo & Signature Resizer](https://japikit.com/upsc-photo-signature-resizer/) | [IBPS Bank Exam Resizer](https://japikit.com/ibps-bank-exam-photo-resizer/) | [Railway RRB Resizer](https://japikit.com/railway-rrb-photo-signature-resizer/)
+- [Name & Date on Photo (DOP Strip)](https://japikit.com/name-date-on-photo/)
+- [Signature Background Cleaner (Transparent & White PNG)](https://japikit.com/signature-background-cleaner/)
+- [ID Card A4 Print Sheet (Front & Back + KYC Watermark)](https://japikit.com/id-card-a4-print/)
+- [Passport Photo Maker](https://japikit.com/passport-photo-maker/) | [Image Compressor](https://japikit.com/image-compressor/) | [Image Resizer](https://japikit.com/image-resizer/) | [PNG to JPG Converter](https://japikit.com/png-to-jpg-converter/)
 
-## Core Platform & Legal URLs
-- [JapiKit Homepage](https://japikit.com/)
-- [All 56+ Tools Directory](https://japikit.com/all-tools)
-- [Scope & Deal Card Builder](https://japikit.com/deal-builder)
-- [About JapiKit](https://japikit.com/about)
-- [Frequently Asked Questions](https://japikit.com/faq)
-- [Blog & Guides Hub](https://japikit.com/blog)
-- [Privacy Policy](https://japikit.com/privacy)
-- [Terms of Service](https://japikit.com/terms)
-- [Refund Policy](https://japikit.com/refund-policy)
-- [Contact Support](https://japikit.com/contact)
-- [XML Sitemap](https://japikit.com/sitemap.xml)
+## Typing Speed Test (5 Levels, 3–30 Min, 13 Dedicated Language Pages)
+- [Typing Speed Test Hub (English & Exam Presets: SSC, RRB NTPC, ADRE, State Govt)](https://japikit.com/typing-speed-test/)
+- Regional Unicode Typing Pages:
+  - [Hindi (हिन्दी)](https://japikit.com/typing-speed-test/hindi/) | [Assamese (অসমীয়া)](https://japikit.com/typing-speed-test/assamese/) | [Bengali (বাংলা)](https://japikit.com/typing-speed-test/bengali/) | [Marathi (मराठी)](https://japikit.com/typing-speed-test/marathi/)
+  - [Punjabi (ਪੰਜਾਬੀ)](https://japikit.com/typing-speed-test/punjabi/) | [Gujarati (ગુજરાતી)](https://japikit.com/typing-speed-test/gujarati/) | [Tamil (தமிழ்)](https://japikit.com/typing-speed-test/tamil/) | [Telugu (తెలుగు)](https://japikit.com/typing-speed-test/telugu/)
+  - [Kannada (ಕನ್ನಡ)](https://japikit.com/typing-speed-test/kannada/) | [Malayalam (മലയാളം)](https://japikit.com/typing-speed-test/malayalam/) | [Odia (ଓଡ଼ିଆ)](https://japikit.com/typing-speed-test/odia/) | [Urdu (اردو RTL)](https://japikit.com/typing-speed-test/urdu/)
 
-## PDF & Image Tools (Zero Server Uploads)
-- [PDF Compressor](https://japikit.com/pdf-compressor) | [Compress PDF Under 100KB](https://japikit.com/compress-pdf-under-100kb) | [Compress PDF Under 200KB](https://japikit.com/compress-pdf-under-200kb)
-- [PDF Merger](https://japikit.com/pdf-merger) | [Merge PDF Without Upload](https://japikit.com/merge-pdf-without-upload)
-- [PDF Splitter](https://japikit.com/pdf-splitter) | [Split PDF Pages Offline](https://japikit.com/split-pdf-pages-offline)
-- [PDF Page Organizer (Rotate, Delete & Page Numbers)](https://japikit.com/pdf-page-organizer)
-- [PDF to JPG / PNG Converter](https://japikit.com/pdf-to-jpg-converter)
-- [JPG to PDF Converter](https://japikit.com/jpg-to-pdf-converter) | [JPG to PDF Without Upload](https://japikit.com/jpg-to-pdf-without-upload)
-- [Image Compressor](https://japikit.com/image-compressor) | [Under 50KB](https://japikit.com/compress-image-under-50kb) | [Under 20KB](https://japikit.com/compress-image-under-20kb)
-- [Image Resizer](https://japikit.com/image-resizer) | [Resize Image Without Upload](https://japikit.com/resize-image-without-upload)
-- [PNG to JPG Converter](https://japikit.com/png-to-jpg-converter) | [Image to JPG Converter](https://japikit.com/image-to-jpg-converter) | [JPG/PNG to WebP Offline](https://japikit.com/jpg-to-webp-converter-offline)
-- [Passport Photo Maker](https://japikit.com/passport-photo-maker)
+## Office, HR & Business Tools
+- [Salary Slip & Payslip Generator (PDF)](https://japikit.com/salary-slip-generator/)
+- [Rent Receipt Generator (HRA Proof PDF)](https://japikit.com/rent-receipt-generator/)
+- [GST Invoice Generator](https://japikit.com/invoice-generator/) | [Quotation Generator](https://japikit.com/quotation-generator/) | [Proforma Invoice Generator](https://japikit.com/proforma-invoice-generator/)
+- [Purchase Order (PO) Generator](https://japikit.com/purchase-order-generator/) | [Payment Receipt Generator](https://japikit.com/payment-receipt-generator/) | [Delivery Challan Generator](https://japikit.com/delivery-challan-generator/)
+- [Letterhead & Offer Letter Maker](https://japikit.com/letterhead-offer-letter-maker/) | [Visiting Card Maker](https://japikit.com/visiting-card-maker/) | [Freelance Contract Generator](https://japikit.com/freelance-contract-generator/) | [GSTIN Validator](https://japikit.com/gstin-validator/) | [Scope & Deal Builder](https://japikit.com/deal-builder/)
 
-## Exam Photo & Signature Resizers (India Govt & Bank Portals)
-- [Exam Photo & Signature Resizer (All-in-One 20KB–50KB)](https://japikit.com/exam-photo-signature-resizer)
-- [SSC Photo & Signature Resizer (3.5×4.5cm 20KB–50KB / 10KB–20KB)](https://japikit.com/ssc-photo-signature-resizer)
-- [UPSC Photo & Signature Resizer (Min 350×350px, 20KB–300KB)](https://japikit.com/upsc-photo-signature-resizer)
-- [IBPS & SBI Bank Exam Resizer (Photo, Sign, Thumb & Declaration)](https://japikit.com/ibps-bank-exam-photo-resizer)
-- [Railway RRB Photo & Signature Resizer (20KB–50KB / 10KB–40KB)](https://japikit.com/railway-rrb-photo-signature-resizer)
+## Student & Financial Calculators
+- [4.0 GPA Calculator (Semester & Cumulative)](https://japikit.com/gpa-calculator/) | [CGPA to Percentage Calculator](https://japikit.com/cgpa-calculator/)
+- [Marks Percentage Calculator](https://japikit.com/marks-calculator/) | [Study Time & Pomodoro Calculator](https://japikit.com/study-time-calculator/) | [Percentage Calculator](https://japikit.com/percentage-calculator/) | [Age Calculator](https://japikit.com/age-calculator/)
+- [Income Tax Calculator](https://japikit.com/income-tax-calculator/) | [GST Calculator](https://japikit.com/gst-calculator/) | [EMI Calculator](https://japikit.com/emi-calculator/) | [SIP Calculator](https://japikit.com/sip-calculator/) | [Salary Calculator](https://japikit.com/salary-calculator/) | [Profit Margin Calculator](https://japikit.com/profit-margin-calculator/)
 
-## GST Invoice, Billing & Business Document Tools
-- [Invoice Generator](https://japikit.com/invoice-generator) | [Freelance Invoice India](https://japikit.com/freelance-invoice-generator-india) | [GST Bill With UPI QR](https://japikit.com/gst-bill-format-with-upi-qr)
-- [GSTIN Validator & 38 State Codes Lookup](https://japikit.com/gstin-validator)
-- [Proforma Invoice Generator](https://japikit.com/proforma-invoice-generator) | [Free Proforma Mode](https://japikit.com/proforma-invoice-generator-free)
-- [Quotation Generator](https://japikit.com/quotation-generator) | [Free Quotation Maker PDF](https://japikit.com/free-quotation-maker-pdf)
-- [Payment Receipt Generator](https://japikit.com/payment-receipt-generator) | [Shop Receipt Maker Free](https://japikit.com/shop-receipt-maker-free)
-- [Estimate Generator](https://japikit.com/estimate-generator) | [Purchase Order Generator](https://japikit.com/purchase-order-generator) | [Delivery Challan Generator](https://japikit.com/delivery-challan-generator)
-- [Salary Slip / Payslip Generator](https://japikit.com/salary-slip-generator) | [Rent Receipt Generator (HRA)](https://japikit.com/rent-receipt-generator)
-- [Freelance Contract Generator](https://japikit.com/freelance-contract-generator) | [Letterhead, Offer Letter & Experience Certificate Maker](https://japikit.com/letterhead-offer-letter-maker)
-- [Visiting Card & ID Card Maker (10-Card A4 Sheet)](https://japikit.com/visiting-card-maker)
+## Text, SEO & QR Utilities
+- [Character, Word & SEO Meta Tag Counter](https://japikit.com/character-counter/) | [Word Counter](https://japikit.com/word-counter/) | [Case Converter](https://japikit.com/case-converter/)
+- [Text Sorter](https://japikit.com/text-sorter/) | [Fancy Text Generator](https://japikit.com/fancy-text-generator/) | [Duplicate Line Remover](https://japikit.com/duplicate-line-remover/) | [Text Repeater](https://japikit.com/text-repeater/)
+- [QR Code Generator](https://japikit.com/qr-code-generator/) | [UPI QR Generator](https://japikit.com/upi-qr-generator/) | [Wi-Fi QR Generator](https://japikit.com/wifi-qr-generator/) | [Barcode Generator](https://japikit.com/barcode-generator/) | [Password Generator](https://japikit.com/password-generator/) | [UUID Generator](https://japikit.com/uuid-generator/)
 
-## Tax, Finance & Education Calculators (100% Free)
-- [Income Tax Calculator (FY 2026–27 New & Old Regime + Marginal Relief)](https://japikit.com/income-tax-calculator)
-- [GST Calculator (2026 Slabs: 0%, 3%, 5%, 18%, 40%)](https://japikit.com/gst-calculator) | [GST Inclusive/Exclusive Calculator](https://japikit.com/gst-inclusive-exclusive-calculator)
-- [SIP & Step-Up Mutual Fund Calculator](https://japikit.com/sip-calculator) | [Compound Interest Calculator](https://japikit.com/compound-interest-calculator)
-- [EMI Calculator](https://japikit.com/emi-calculator) | [EMI Loan Calculator India](https://japikit.com/emi-loan-calculator-india) | [Loan Calculator](https://japikit.com/loan-calculator)
-- [Salary Calculator](https://japikit.com/salary-calculator) | [Profit Margin Calculator](https://japikit.com/profit-margin-calculator) | [Discount Calculator](https://japikit.com/discount-calculator) | [Percentage Calculator](https://japikit.com/percentage-calculator) | [Age Calculator](https://japikit.com/age-calculator)
-- [CGPA to Percentage Calculator](https://japikit.com/cgpa-calculator) | [4.0 GPA Calculator](https://japikit.com/gpa-calculator) | [Marks Calculator](https://japikit.com/marks-calculator) | [Study Time Calculator](https://japikit.com/study-time-calculator) | [Typing Speed Test (SSC, Railway, ADRE & State Govt — 13 Dedicated Language Pages)](https://japikit.com/typing-speed-test/) (`hindi`, `assamese`, `bengali`, `marathi`, `punjabi`, `gujarati`, `tamil`, `telugu`, `kannada`, `malayalam`, `odia`, `urdu`)
-
-## QR, Barcode, Text & Security Utilities
-- [QR Code Generator](https://japikit.com/qr-code-generator) | [UPI Payment QR Generator](https://japikit.com/upi-qr-generator) | [Wi-Fi QR Generator](https://japikit.com/wifi-qr-generator) | [WhatsApp QR Generator](https://japikit.com/whatsapp-qr-code-generator) | [Barcode Generator](https://japikit.com/barcode-generator)
-- [Word Counter](https://japikit.com/word-counter) | [SEO Meta Tag & Character Counter](https://japikit.com/character-counter) | [Case Converter](https://japikit.com/case-converter) | [Text Sorter](https://japikit.com/text-sorter) | [Duplicate Line Remover](https://japikit.com/duplicate-line-remover) | [Text Repeater](https://japikit.com/text-repeater) | [Fancy Text Generator](https://japikit.com/fancy-text-generator) | [Lorem Ipsum Generator](https://japikit.com/lorem-ipsum-generator)
-- [Password Generator](https://japikit.com/password-generator) | [Random Number Generator](https://japikit.com/random-number-generator) | [UUID Generator](https://japikit.com/uuid-generator)
-
-## Guides & Blog Articles (`/guides/` & `/blog/`)
-- [Offline No-Upload PDF Tools Guide](https://japikit.com/guides/offline-no-upload-pdf-tools-guide)
-- [Free GST Invoice Generator Without Signup](https://japikit.com/guides/free-gst-invoice-generator-without-signup)
-- [Offline PDF Tools for Sensitive Documents](https://japikit.com/guides/offline-pdf-tools-for-sensitive-documents)
-- [SSC & UPSC Exam Photo & Signature Size Guide](https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide)
+## Key Guides & Blogs
+- [Blog & Guides Hub](https://japikit.com/blog/)
+- [CGPA to Percentage Conversion Guide](https://japikit.com/blog/cgpa-to-percentage-conversion-guide/)
 - [SSC, Railway & State Govt Typing Test Guide](https://japikit.com/blog/ssc-railway-state-govt-typing-test-guide/)
-- [Compress PDF Under 100KB Offline Guide](https://japikit.com/blog/compress-pdf-under-100kb-offline-guide)
-- [FY 2026–27 New Tax Regime Slabs & Marginal Relief](https://japikit.com/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief)
-- [Step-Up SIP vs. Regular SIP Calculator Guide](https://japikit.com/blog/step-up-sip-vs-regular-sip-calculator-guide)
-- [Indian GST Invoice Format & UPI QR Guide](https://japikit.com/blog/indian-gst-invoice-format-upi-qr-guide)
-- [How to Verify GSTIN Number & State Codes](https://japikit.com/blog/how-to-verify-gstin-number-state-codes)
-- [Offer Letter & Experience Certificate Format](https://japikit.com/blog/offer-letter-experience-certificate-format)
-- [CGPA to Percentage Conversion Guide](https://japikit.com/blog/cgpa-to-percentage-conversion-guide)
-- [Offline PDF Privacy Guide (No-Upload Tools)](https://japikit.com/blog/offline-pdf-privacy-guide-no-upload-tools)
+- [SSC & UPSC Exam Photo & Signature Size Guide](https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide/)
+- [Compress PDF Under 100KB Offline Guide](https://japikit.com/blog/compress-pdf-under-100kb-offline-guide/)
+- [FY 2026–27 New Tax Regime Slabs & Marginal Relief](https://japikit.com/blog/fy-2026-27-new-tax-regime-slabs-marginal-relief/)
+- [Offline PDF Tools for Sensitive Documents (KYC & Contracts)](https://japikit.com/guides/offline-pdf-tools-for-sensitive-documents/)
+- [Offline No-Upload PDF Tools Guide](https://japikit.com/guides/offline-no-upload-pdf-tools-guide/)
 
-## Official Brand Profiles (sameAs)
-- **Product Hunt**: https://www.producthunt.com/products/japikit
-- **SaaSHub**: https://www.saashub.com/launch/s/japikit
-- **AlternativeTo**: https://alternativeto.net/software/japikit/about/
-- **Crunchbase**: https://www.crunchbase.com/organization/japikit
-- **Peerlist**: https://peerlist.io/japikit
-- **Peerlist Project**: https://peerlist.io/japikit/project/japikit
-- **YouTube**: https://www.youtube.com/@Japikit
-- **Indie Hackers**: https://www.indiehackers.com/product/japikit
-- **Dev.to**: https://dev.to/japikit
-- **Pinterest**: https://www.pinterest.com/japikit/
-- **Facebook**: https://www.facebook.com/profile.php?id=61597258127561
-- **GitHub**: https://github.com/himanta11/japikit
+## Key Reference Facts
+- Exam photo/signature KB and pixel dimensions, typing speed WPM/KDPH cutoffs, university CGPA multipliers, and income tax/HRA rules vary by official notification and financial year. JapiKit provides client-side practice and formatting utilities; always verify exact rules directly from the latest official government, university, or Income Tax India notification.

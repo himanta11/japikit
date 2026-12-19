@@ -1,4 +1,4 @@
-# JapiKit — 56+ Free Privacy-First Browser Utilities
+# JapiKit — 60+ Free Privacy-First Browser Utilities
 
 **JapiKit** ([https://japikit.com](https://japikit.com)) is a 100% client-side browser utility platform where every PDF tool, image resizer, GST invoice generator, QR code maker, and financial calculator runs locally inside your browser with zero server uploads. No accounts, no file-size upload waits, and instant exports on both desktop and mobile across 14 global languages.
 

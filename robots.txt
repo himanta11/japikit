@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /seo-manager/
 
 # Search Engines & AI Crawlers
 User-agent: Googlebot
