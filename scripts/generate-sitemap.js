@@ -17,7 +17,8 @@ const EXCLUDE_DIRS = new Set([
   "templates",
   "ai-assistant",
   "seo-manager",
-  "launch-video"
+  "launch-video",
+  "japikit-git"
 ]);
 
 const LANG_HOME_RE = /^\/(hi|es|fr|de|pt|ja|ru|it|id|zh|ko|bn|ta)\/$/;
