@@ -3,11 +3,10 @@
    - Caches static UI shell, CSS, JS tool engines & icons for offline usage
    - NEVER caches user documents, POST requests, blob/data URLs, or analytics
    ========================================================================== */
-const CACHE_NAME = "japikit-shell-v20261219a";
+const CACHE_NAME = "japikit-shell-v20261210";
 const STATIC_ASSETS = [
   "/",
   "/tool.html",
-  "/manifest.json",
   "/site.webmanifest",
   "/favicon.svg",
   "/favicon-32x32.png",
@@ -18,17 +17,12 @@ const STATIC_ASSETS = [
   "/assets/platform-shell.js",
   "/assets/i18n-14.js",
   "/assets/pro-manager.js",
+  "/assets/seo-analytics.js",
   "/assets/business-tools-engine.js",
   "/assets/calculator-tools-engine.js",
   "/assets/pdf-image-tools-engine.js",
-  "/assets/photo-id-tools-engine.js",
   "/assets/qr-utility-tools-engine.js",
-  "/assets/text-edu-tools-engine.js",
-  "/assets/typing-test-engine.js",
-  "/name-date-on-photo/",
-  "/signature-background-cleaner/",
-  "/id-card-a4-print/",
-  "/typing-speed-test/"
+  "/assets/text-edu-tools-engine.js"
 ];
 
 self.addEventListener("install", (event) => {

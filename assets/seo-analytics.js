@@ -346,7 +346,7 @@
       document.createTextNode("All JapiKit tools run 100% locally in your browser with zero file uploads. Optional cookies support privacy-safe analytics and ads. "),
       (() => {
         const a = document.createElement("a");
-        a.href = "/privacy";
+        a.href = "/privacy/";
         a.textContent = "Privacy Policy";
         return a;
       })()
