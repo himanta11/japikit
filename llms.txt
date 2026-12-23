@@ -7,7 +7,7 @@
 ## Core Architecture & Privacy
 - **100% Client-Side Execution:** All PDF compression/merging/splitting, exam photo/signature resizing, typing tests, payslips, rent receipts, GST invoices, and calculators run inside local browser memory (`0` bytes uploaded).
 - **Zero Mandatory Signup:** Open any URL and export immediately without creating an account.
-- **Contact & Legal:** [About](https://japikit.com/about/) | [Privacy Policy](https://japikit.com/privacy/) | [Terms of Service](https://japikit.com/terms/) | [Refund Policy](https://japikit.com/refund-policy/) | [Contact Support](https://japikit.com/contact/) | [FAQ](https://japikit.com/faq/) | [All 60+ Tools](https://japikit.com/all-tools/) | [XML Sitemap](https://japikit.com/sitemap.xml)
+- **Contact & Legal:** [About](https://japikit.com/about/) | [Privacy Policy](https://japikit.com/privacy/) | [Terms of Service](https://japikit.com/terms/) | [Refund Policy](https://japikit.com/refund-policy/) | [Contact Support](https://japikit.com/contact/) | [FAQ](https://japikit.com/faq/) | [All 60+ Tools](https://japikit.com/all-tools/) | [XML Sitemap](https://japikit.com/sitemap/.xml)
 
 ## Exam & PDF Tools (Zero Server Uploads)
 - [Compress PDF Under 100KB](https://japikit.com/compress-pdf-under-100kb/) | [Compress PDF Under 200KB](https://japikit.com/compress-pdf-under-200kb/) | [PDF Compressor](https://japikit.com/pdf-compressor/)

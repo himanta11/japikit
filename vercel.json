@@ -44,7 +44,14 @@
       "destination": "https://japikit.com/:path*",
       "permanent": true
     },
+    { "source": "/ai-tools", "destination": "/all-tools/", "permanent": true },
+    { "source": "/ai-tools/", "destination": "/all-tools/", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy/", "permanent": true },
-    { "source": "/privacy-policy/", "destination": "/privacy/", "permanent": true }
+    { "source": "/privacy-policy/", "destination": "/privacy/", "permanent": true },
+    { "source": "/equipment-room-handover-agreement-card.html", "destination": "/guides/equipment-handover/", "permanent": true },
+    { "source": "/freelance-design-scope-revision-policy.html", "destination": "/guides/design-revision-policy/", "permanent": true },
+    { "source": "/home-repair-custom-order-agreement-card.html", "destination": "/guides/home-repair-orders/", "permanent": true },
+    { "source": "/private-tutoring-terms-policy-template.html", "destination": "/guides/tutoring-terms-policy/", "permanent": true },
+    { "source": "/video-editing-reels-scope-template.html", "destination": "/guides/reels-scope-template/", "permanent": true }
   ]
 }

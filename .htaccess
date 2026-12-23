@@ -1,8 +1,26 @@
-# JapiKit — Hostinger / Apache / LiteSpeed Caching & Security Headers
+# JapiKit — Hostinger / Apache / LiteSpeed Redirects, Caching & Security Headers
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS + non-www canonical host (fixes www duplicate 200 & GSC canonical/redirect issues)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.japikit\.com$ [NC]
+  RewriteRule ^ https://japikit.com%{REQUEST_URI} [R=301,L,NE]
+
+  # 2. Permanent 301 redirects for legacy/retired URLs discovered by Googlebot
+  RewriteRule ^ai-tools/?$ /all-tools/ [R=301,L]
+  RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
+  RewriteRule ^equipment-room-handover-agreement-card\.html$ /guides/equipment-handover/ [R=301,L]
+  RewriteRule ^freelance-design-scope-revision-policy\.html$ /guides/design-revision-policy/ [R=301,L]
+  RewriteRule ^home-repair-custom-order-agreement-card\.html$ /guides/home-repair-orders/ [R=301,L]
+  RewriteRule ^private-tutoring-terms-policy-template\.html$ /guides/tutoring-terms-policy/ [R=301,L]
+  RewriteRule ^video-editing-reels-scope-template\.html$ /guides/reels-scope-template/ [R=301,L]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "DENY"
+  Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
@@ -11,6 +29,13 @@
     ForceType "text/plain; charset=utf-8"
     Header set Content-Type "text/plain; charset=utf-8"
     Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+
+  # Ensure sitemap.xml is served with XML content type
+  <FilesMatch "^sitemap\.xml$">
+    ForceType "application/xml; charset=utf-8"
+    Header set Content-Type "application/xml; charset=utf-8"
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
 
   # Keep HTML fresh so updated tool/navigation markup and versioned assets load immediately
