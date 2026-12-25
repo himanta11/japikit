@@ -871,7 +871,7 @@
 
     // ---- 3. PERCENTAGE CALCULATOR (3 MODES) ----
     if (TOOL_ID === "percentage-calculator") {
-      const mode = valOf("pctMode", "of"); // of | isWhat | change
+      const mode = valOf("pctMode", "of"); // of | isWhat | change | reverse
       const x = num(valOf("pctX", "20"));
       const y = num(valOf("pctY", "1500"));
 
@@ -908,6 +908,25 @@
         steps.push(`Formula: <code>Percentage = (X ÷ Y) × 100</code>`);
         steps.push(y === 0 ? `Guard: <code>Division by 0 prevented (Y = 0)</code>` : `Step 1: <code>${fmtNum(x, 2)} ÷ ${fmtNum(y, 2)} = ${(x / y).toFixed(4)}</code>`);
         steps.push(`Step 2: <code>× 100 = ${y === 0 ? "0%" : fmtPct(pct)}</code>`);
+      } else if (mode === "reverse") {
+        const res = y === 0 ? 0 : x / (y / 100);
+        mainValueStr = y === 0 ? "0 (÷0 guarded)" : fmtNum(res, 2);
+        subLine = y === 0
+          ? "Percentage (Y) cannot be 0 — enter a non-zero Y."
+          : `${fmtNum(x, 2)} is ${fmtNum(y, 2)}% of ${fmtNum(res, 2)}`;
+        kpi1Lbl = "Part Value (X)";
+        kpi1Val = fmtNum(x, 2);
+        kpi2Lbl = "Percentage (Y%)";
+        kpi2Val = `${fmtNum(y, 2)}%`;
+        kpi3Lbl = "Original Value";
+        kpi3Val = y === 0 ? "0" : fmtNum(res, 2);
+        steps.push(`Formula: <code>Original Value = X ÷ (Y ÷ 100)</code>`);
+        steps.push(y === 0
+          ? `Guard: <code>Division by 0 prevented (Y = 0)</code>`
+          : `Step 1: <code>${fmtNum(y, 2)} ÷ 100 = ${(y / 100).toFixed(4)}</code>`);
+        if (y !== 0) {
+          steps.push(`Step 2: <code>${fmtNum(x, 2)} ÷ ${(y / 100).toFixed(4)} = ${fmtNum(res, 2)}</code>`);
+        }
       } else {
         const diff = y - x;
         const pct = x === 0 ? 0 : (diff / Math.abs(x)) * 100;
@@ -933,7 +952,7 @@
             <div class="doc-brand-sub">${esc(subLine)}</div>
           </div>
           <div class="doc-meta-box">
-            <div>Mode: <strong>${mode === "of" ? "X% of Y" : (mode === "isWhat" ? "X is what % of Y" : "% Change X → Y")}</strong></div>
+            <div>Mode: <strong>${mode === "of" ? "X% of Y" : (mode === "isWhat" ? "X is what % of Y" : (mode === "reverse" ? "X is Y% of what?" : "% Change X → Y"))}</strong></div>
           </div>
         </div>
         <div class="doc-card-body">
@@ -1713,6 +1732,7 @@
       if (lx && ly) {
         if (m === "of") { lx.textContent = "Percentage (X %)"; ly.textContent = "Of Value (Y)"; }
         else if (m === "isWhat") { lx.textContent = "Part Value (X)"; ly.textContent = "Total / Whole Value (Y)"; }
+        else if (m === "reverse") { lx.textContent = "Part Value (X)"; ly.textContent = "Percentage (Y %)"; }
         else { lx.textContent = "Initial Value (From X)"; ly.textContent = "New Value (To Y)"; }
       }
     }
