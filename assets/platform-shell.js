@@ -527,44 +527,51 @@
     }
   };
 
-  if (window.SC_I18N_14 && window.SC_I18N_14.PLATFORM_EXTRA) {
-    Object.assign(PLATFORM_I18N, window.SC_I18N_14.PLATFORM_EXTRA);
-  }
-  if (window.SC_I18N_14 && window.SC_I18N_14.FAQ_I18N) {
-    Object.keys(window.SC_I18N_14.FAQ_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.FAQ_I18N[lc]);
+  const ALL_14_LANGS = new Set(["en", "hi", "es", "fr", "de", "pt", "ja", "ru", "it", "id", "zh", "ko", "bn", "ta"]);
+  let i18n14Merged = false;
+  let i18n14LoadPromise = null;
+
+  function mergeI18n14IntoPlatform() {
+    if (i18n14Merged || !window.SC_I18N_14) return;
+    i18n14Merged = true;
+    if (window.SC_I18N_14.PLATFORM_EXTRA) {
+      Object.assign(PLATFORM_I18N, window.SC_I18N_14.PLATFORM_EXTRA);
+    }
+    ["FAQ_I18N", "TERMS_I18N", "REFUND_I18N", "PRIVACY_I18N", "CONTACT_I18N", "DISCLAIMER_I18N", "ABOUT_I18N"].forEach((k) => {
+      if (window.SC_I18N_14[k]) {
+        Object.keys(window.SC_I18N_14[k]).forEach((lc) => {
+          if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14[k][lc]);
+        });
+      }
     });
   }
-  if (window.SC_I18N_14 && window.SC_I18N_14.TERMS_I18N) {
-    Object.keys(window.SC_I18N_14.TERMS_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.TERMS_I18N[lc]);
+
+  function ensureI18n14Loaded() {
+    if (window.SC_I18N_14) {
+      mergeI18n14IntoPlatform();
+      return Promise.resolve(true);
+    }
+    if (i18n14LoadPromise) return i18n14LoadPromise;
+    i18n14LoadPromise = new Promise((resolve) => {
+      const prefix = document.documentElement.getAttribute("data-sc-root-prefix") || "./";
+      const s = document.createElement("script");
+      s.src = `${prefix}assets/i18n-14.js?v=20261209b`;
+      s.async = true;
+      s.onload = () => {
+        mergeI18n14IntoPlatform();
+        if (window.SC_PRO_MGR && typeof window.SC_PRO_MGR.syncUI === "function") {
+          try { window.SC_PRO_MGR.syncUI(); } catch {}
+        }
+        resolve(true);
+      };
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
     });
+    return i18n14LoadPromise;
   }
-  if (window.SC_I18N_14 && window.SC_I18N_14.REFUND_I18N) {
-    Object.keys(window.SC_I18N_14.REFUND_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.REFUND_I18N[lc]);
-    });
-  }
-  if (window.SC_I18N_14 && window.SC_I18N_14.PRIVACY_I18N) {
-    Object.keys(window.SC_I18N_14.PRIVACY_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.PRIVACY_I18N[lc]);
-    });
-  }
-  if (window.SC_I18N_14 && window.SC_I18N_14.CONTACT_I18N) {
-    Object.keys(window.SC_I18N_14.CONTACT_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.CONTACT_I18N[lc]);
-    });
-  }
-  if (window.SC_I18N_14 && window.SC_I18N_14.DISCLAIMER_I18N) {
-    Object.keys(window.SC_I18N_14.DISCLAIMER_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.DISCLAIMER_I18N[lc]);
-    });
-  }
-  if (window.SC_I18N_14 && window.SC_I18N_14.ABOUT_I18N) {
-    Object.keys(window.SC_I18N_14.ABOUT_I18N).forEach((lc) => {
-      if (PLATFORM_I18N[lc]) Object.assign(PLATFORM_I18N[lc], window.SC_I18N_14.ABOUT_I18N[lc]);
-    });
-  }
+
+  mergeI18n14IntoPlatform();
+  window.ensureI18n14Loaded = ensureI18n14Loaded;
   window.JAPIKIT_PLATFORM_I18N = PLATFORM_I18N;
 
   const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
@@ -572,9 +579,9 @@
   function getPathLang() {
     try {
       const pageLang = (document.documentElement.getAttribute("data-sc-page-lang") || "").toLowerCase();
-      if (pageLang && PLATFORM_I18N[pageLang]) return pageLang;
+      if (pageLang && ALL_14_LANGS.has(pageLang)) return pageLang;
       const seg = (window.location.pathname || "/").split("/").filter(Boolean)[0] || "";
-      if (seg && PLATFORM_I18N[seg.toLowerCase()]) return seg.toLowerCase();
+      if (seg && ALL_14_LANGS.has(seg.toLowerCase())) return seg.toLowerCase();
     } catch {}
     return "";
   }
@@ -583,28 +590,35 @@
     try {
       const params = new URLSearchParams(window.location.search);
       const q = (params.get("lang") || "").toLowerCase();
-      if (q && PLATFORM_I18N[q]) return q;
+      if (q && ALL_14_LANGS.has(q)) return q;
       const pathLang = getPathLang();
       if (pathLang) return pathLang;
       const saved = (localStorage.getItem("japikit_lang") || "").toLowerCase();
-      if (saved && PLATFORM_I18N[saved]) return saved;
+      if (saved && ALL_14_LANGS.has(saved)) return saved;
     } catch {}
     return "en";
   }
   window.getSavedJapiKitLang = getSavedJapiKitLang;
 
   function applyPlatformI18n(lang) {
-    const safeLang = PLATFORM_I18N[lang] ? lang : "en";
-    try { localStorage.setItem("japikit_lang", safeLang); } catch {}
+    const reqLang = String(lang || "en").toLowerCase();
+    const targetLang = ALL_14_LANGS.has(reqLang) ? reqLang : "en";
+    if (targetLang !== "en" && !window.SC_I18N_14) {
+      ensureI18n14Loaded().then((loaded) => {
+        if (loaded) applyPlatformI18n(targetLang);
+      });
+    }
+    const safeLang = PLATFORM_I18N[targetLang] ? targetLang : "en";
+    try { localStorage.setItem("japikit_lang", targetLang); } catch {}
     const dict = { ...PLATFORM_I18N.en, ...(PLATFORM_I18N[safeLang] || {}) };
-    document.documentElement.lang = safeLang;
-    document.documentElement.dir = RTL_LANGS.has(safeLang) ? "rtl" : "ltr";
+    document.documentElement.lang = targetLang;
+    document.documentElement.dir = RTL_LANGS.has(targetLang) ? "rtl" : "ltr";
     if (window.SC_I18N_14 && typeof window.SC_I18N_14.populateLangSelector === "function") {
       window.SC_I18N_14.populateLangSelector();
     }
     const sel = document.getElementById("headerLangSelect");
-    if (sel && sel.value !== safeLang) sel.value = safeLang;
-    syncHeaderLangDropdownUI(safeLang);
+    if (sel && sel.value !== targetLang) sel.value = targetLang;
+    syncHeaderLangDropdownUI(targetLang);
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");

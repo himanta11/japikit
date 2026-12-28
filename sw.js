@@ -3,7 +3,7 @@
    - Caches static UI shell, CSS, JS tool engines & icons for offline usage
    - NEVER caches user documents, POST requests, blob/data URLs, or analytics
    ========================================================================== */
-const CACHE_NAME = "japikit-shell-v20261228";
+const CACHE_NAME = "japikit-shell-v20261228b";
 const STATIC_ASSETS = [
   "/",
   "/all-tools/",
@@ -15,7 +15,6 @@ const STATIC_ASSETS = [
   "/assets/platform-shell.css",
   "/assets/tool-page.css",
   "/assets/platform-shell.js",
-  "/assets/i18n-14.js",
   "/assets/pro-manager.js",
   "/assets/seo-analytics.js",
   "/assets/business-tools-engine.js",
