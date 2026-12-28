@@ -30,7 +30,8 @@
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/quotation-generator/","description":"Create crisp client quotations online with quote number, validity date, scope notes, itemized pricing table, discount/tax, and 1-click Convert to Invoice — zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro India (One-Time Lifetime)","price":"499","priceCurrency":"INR","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack (One-Time Lifetime)","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack India (One-Time Lifetime)","price":"1299","priceCurrency":"INR","availability":"https://schema.org/InStock"}],"inLanguage":["en","hi","es","fr","de","pt","ja","ru","it","id","zh","ko","bn","ta"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"JapiKit Quotation Generator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does 1-Click Convert to Invoice work?","acceptedAnswer":{"@type":"Answer","text":"Click Convert to Invoice below the quotation preview to carry all client info, line items, tax, and discount straight into the Invoice Generator automatically."}},{"@type":"Question","name":"Can I specify a quote validity deadline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Valid Until date displays prominently in the quotation header so clients know when pricing expires."}},{"@type":"Question","name":"Can I customize terms and payment schedules?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Scope Summary and Terms & Conditions inputs to note deposit splits, timelines, and exclusions."}},{"@type":"Question","name":"Does it support multiple currencies and languages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch between INR, USD, EUR, and GBP plus English, Hindi, Spanish, French, and German anytime."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Business Tools","item":"https://japikit.com/#business-tools"},{"@type":"ListItem","position":3,"name":"Quotation Generator","item":"https://japikit.com/quotation-generator/"}]}]}</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -44,7 +45,7 @@
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
   <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../assets/tool-page.css" />
+  <link rel="stylesheet" href="../assets/tool-page.css?v=20261216a" />
 </head>
 <body>
   
@@ -331,7 +332,7 @@
         <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
         <a href="/guides/home-repair-orders/" class="sc-ai-guide-pill">Home Repair &amp; Custom Order Card →</a><a href="/blog/how-to-create-gst-invoice-india/" class="sc-ai-guide-pill">GST Invoicing Playbook →</a><a href="/invoice-generator/" class="sc-ai-guide-pill">Invoice Generator →</a>
       
-        <a href="/proforma-invoice-generator-free/" class="sc-ai-guide-pill">Free Proforma Invoice Generator →</a>
+        <a href="/proforma-invoice-generator/" class="sc-ai-guide-pill">Free Proforma Invoice Generator →</a>
       </div>
     </section>
 
@@ -458,7 +459,7 @@
         <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
         <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
         <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/guides/convert-cgpa-to-percentage-marks-guide/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
       </div>
     </section>
 
@@ -562,10 +563,10 @@
   </footer>
 
   <script>window.SC_TOOL_ID = "quotation-generator";</script>
-  <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261216a"></script>
-  <script src="../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../assets/seo-analytics.js?v=20261209e"></script>
-  <script src="../assets/business-tools-engine.js?v=20261210e"></script>
+  <script src="../assets/i18n-14.js?v=20261209b" defer></script>
+  <script src="../assets/platform-shell.js?v=20261216a" defer></script>
+  <script src="../assets/pro-manager.js?v=20261209b" defer></script>
+  <script src="../assets/seo-analytics.js?v=20261209e" defer></script>
+  <script src="../assets/business-tools-engine.js?v=20261210e" defer></script>
 </body>
 </html>

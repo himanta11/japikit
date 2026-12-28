@@ -13,8 +13,15 @@
 
 /robots.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  X-Robots-Tag: noindex, follow
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate

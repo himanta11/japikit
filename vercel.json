@@ -23,9 +23,18 @@
       ]
     },
     {
-      "source": "/(robots|llms)\\.txt",
+      "source": "/robots.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" },
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
       ]
     },
@@ -33,17 +42,26 @@
       "source": "/sitemap.xml",
       "headers": [
         { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex, follow" },
         { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
       ]
     }
   ],
   "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.japikit.com" }],
-      "destination": "https://japikit.com/:path*",
-      "permanent": true
-    },
+    { "source": "/tool.html", "destination": "/all-tools/", "permanent": true },
+    { "source": "/compress-image-under-50kb", "destination": "/compress-image-under-50kb/", "permanent": true },
+    { "source": "/jpg-to-webp-converter-offline", "destination": "/jpg-to-webp-converter-offline/", "permanent": true },
+    { "source": "/resize-image-without-upload", "destination": "/resize-image-without-upload/", "permanent": true },
+    { "source": "/wifi-qr-code-generator-free", "destination": "/wifi-qr-generator/", "permanent": true },
+    { "source": "/wifi-qr-code-generator-free/", "destination": "/wifi-qr-generator/", "permanent": true },
+    { "source": "/proforma-invoice-generator-free", "destination": "/proforma-invoice-generator/", "permanent": true },
+    { "source": "/proforma-invoice-generator-free/", "destination": "/proforma-invoice-generator/", "permanent": true },
+    { "source": "/blog/cgpa-to-percentage-conversion-guide", "destination": "/cgpa-calculator/", "permanent": true },
+    { "source": "/blog/cgpa-to-percentage-conversion-guide/", "destination": "/cgpa-calculator/", "permanent": true },
+    { "source": "/guides/convert-cgpa-to-percentage-marks-guide", "destination": "/cgpa-calculator/", "permanent": true },
+    { "source": "/guides/convert-cgpa-to-percentage-marks-guide/", "destination": "/cgpa-calculator/", "permanent": true },
+    { "source": "/blog/offline-pdf-privacy-guide-no-upload-tools", "destination": "/guides/offline-pdf-tools-for-sensitive-documents/", "permanent": true },
+    { "source": "/blog/offline-pdf-privacy-guide-no-upload-tools/", "destination": "/guides/offline-pdf-tools-for-sensitive-documents/", "permanent": true },
     { "source": "/ai-tools", "destination": "/all-tools/", "permanent": true },
     { "source": "/ai-tools/", "destination": "/all-tools/", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy/", "permanent": true },
@@ -52,6 +70,12 @@
     { "source": "/freelance-design-scope-revision-policy.html", "destination": "/guides/design-revision-policy/", "permanent": true },
     { "source": "/home-repair-custom-order-agreement-card.html", "destination": "/guides/home-repair-orders/", "permanent": true },
     { "source": "/private-tutoring-terms-policy-template.html", "destination": "/guides/tutoring-terms-policy/", "permanent": true },
-    { "source": "/video-editing-reels-scope-template.html", "destination": "/guides/reels-scope-template/", "permanent": true }
+    { "source": "/video-editing-reels-scope-template.html", "destination": "/guides/reels-scope-template/", "permanent": true },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.japikit.com" }],
+      "destination": "https://japikit.com/:path*",
+      "permanent": true
+    }
   ]
 }

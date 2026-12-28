@@ -30,7 +30,8 @@
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .ag-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; }
@@ -55,7 +56,7 @@
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
   <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../../assets/tool-page.css" />
+  <link rel="stylesheet" href="../../assets/tool-page.css?v=20261216a" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Compress & Resize Images or PDFs Without Uploading","description":"Compress photos to exact KB limits, resize dimensions, merge or split PDFs 100% client-side inside your browser—zero server file uploads for private Aadhaar, PAN, passport, and contract files.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://japikit.com/guides/compress-resize-images-pdf-without-uploading/"},"author":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my PDFs and photos really never uploaded to JapiKit servers?","acceptedAnswer":{"@type":"Answer","text":"Yes. All JapiKit PDF and image tools execute locally in your browser using client-side JavaScript and HTML5 Canvas. Your files remain strictly on your device and are never transmitted to a JapiKit backend."}},{"@type":"Question","name":"How many files can I process in one batch?","acceptedAnswer":{"@type":"Answer","text":"Free users can process up to 3 files per batch with full local privacy. Solo Pro ($7 / ₹499 one-time) increases batch queues to 25 files plus exact target-KB / 300 DPI presets and A4/4×6 passport sheets, while Agency / Team Pack ($19 / ₹1,299 one-time) expands the batch queue to 50 files."}},{"@type":"Question","name":"Why did my compressed photo look blurry, and how can I fix it?","acceptedAnswer":{"@type":"Answer","text":"Extreme compression on very large pixel dimensions (such as 4000×3000 phone photos) forces aggressive JPEG artifacts. Resize pixel dimensions first (for example, 600×800 or 35×45 mm) using JapiKit Image Resizer, then apply moderate compression so text and facial details remain sharp."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog & Guides","item":"https://japikit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Compress & Resize Images or PDFs Without Uploading","item":"https://japikit.com/guides/compress-resize-images-pdf-without-uploading/"}]}]}</script>
 </head>
 <body>
@@ -345,7 +346,7 @@
         <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
         <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">PDF &amp; Image Privacy →</a>
         <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/guides/convert-cgpa-to-percentage-marks-guide/" class="sc-ai-guide-pill">CGPA Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA Guide →</a>
       </div>
     </section>
 
@@ -428,17 +429,21 @@
     </div>
   </div>
 
-  <script src="../../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../../assets/platform-shell.js?v=20261216a"></script>
-  <script src="../../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../../assets/seo-analytics.js?v=20261209e"></script>
+  <script src="../../assets/i18n-14.js?v=20261209b" defer></script>
+  <script src="../../assets/platform-shell.js?v=20261216a" defer></script>
+  <script src="../../assets/pro-manager.js?v=20261209b" defer></script>
+  <script src="../../assets/seo-analytics.js?v=20261209e" defer></script>
   <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
     (function () {
       var sel = document.getElementById("headerLangSelect");
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function () { window.applyPlatformI18n(sel.value); });
       }
     })();
+  
+  });
   </script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CGPA to Percentage Converter & Calculator (10-Point Scale)</title>
-  <meta name="description" content="Free 10-point CGPA to percentage converter &amp; SGPA calculator for CBSE, VTU, Mumbai &amp; engineering colleges. Instant accurate results, no signup required." />
+  <title>CGPA to Percentage Calculator &amp; 6.0–10.0 Table | JapiKit</title>
+  <meta name="description" content="Convert CGPA to percentage instantly using CBSE (×9.5), engineering, and custom university formulas. Includes a complete 6.0–10.0 lookup table." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="" />
   <link rel="canonical" href="https://japikit.com/cgpa-calculator/" />
@@ -18,19 +18,20 @@
   <link rel="manifest" href="../site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JapiKit" />
-  <meta property="og:title" content="CGPA to Percentage Converter &amp; Calculator (10-Point Scale)" />
-  <meta property="og:description" content="Free 10-point CGPA to percentage converter &amp; SGPA calculator for CBSE, VTU, Mumbai &amp; engineering colleges. Instant accurate results, no signup required." />
+  <meta property="og:title" content="CGPA to Percentage Calculator &amp; 6.0–10.0 Table | JapiKit" />
+  <meta property="og:description" content="Convert CGPA to percentage instantly using CBSE (×9.5), engineering, and custom university formulas. Includes a complete 6.0–10.0 lookup table." />
   <meta property="og:url" content="https://japikit.com/cgpa-calculator/" />
   <meta property="og:image" content="https://japikit.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CGPA to Percentage Converter &amp; Calculator (10-Point Scale)" />
-  <meta name="twitter:description" content="Free 10-point CGPA to percentage converter &amp; SGPA calculator for CBSE, VTU, Mumbai &amp; engineering colleges. Instant accurate results, no signup required." />
+  <meta name="twitter:title" content="CGPA to Percentage Calculator &amp; 6.0–10.0 Table | JapiKit" />
+  <meta name="twitter:description" content="Convert CGPA to percentage instantly using CBSE (×9.5), engineering, and custom university formulas. Includes a complete 6.0–10.0 lookup table." />
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .ag-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; }
@@ -43,8 +44,8 @@
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
   <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../assets/tool-page.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/cgpa-calculator/","description":"Calculate cumulative weighted CGPA from semester SGPAs and credit hours, plus CBSE/AICTE equivalent percentage (×9.5) on 10.0 or 4.0 scales — zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro India (One-Time Lifetime)","price":"499","priceCurrency":"INR","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack (One-Time Lifetime)","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack India (One-Time Lifetime)","price":"1299","priceCurrency":"INR","availability":"https://schema.org/InStock"}],"inLanguage":["en","hi","es","fr","de","pt","ja","ru","it","id","zh","ko","bn","ta"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"JapiKit CGPA Calculator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is CGPA converted to percentage in India?","acceptedAnswer":{"@type":"Answer","text":"Most CBSE and Indian university transcripts use Percentage = CGPA × 9.5 on a 10-point grading scale."}},{"@type":"Question","name":"What if all semesters have equal credits?","acceptedAnswer":{"@type":"Answer","text":"Enter the same credit weight (e.g., 20) for each semester to get the exact unweighted average CGPA."}},{"@type":"Question","name":"Does it prevent division-by-zero if credits are 0?","acceptedAnswer":{"@type":"Answer","text":"Yes—zero or negative credits are safely guarded so outputs never display NaN."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Education Tools","item":"https://japikit.com/#featured-tools"},{"@type":"ListItem","position":3,"name":"CGPA Calculator","item":"https://japikit.com/cgpa-calculator/"}]}]}</script>
+  <link rel="stylesheet" href="../assets/tool-page.css?v=20261216a" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"JapiKit","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","url":"https://japikit.com/cgpa-calculator/","description":"Calculate cumulative weighted CGPA from semester SGPAs and credit hours, plus CBSE/AICTE equivalent percentage (×9.5) and university conversion formulas on 10.0 or 4.0 scales — zero server uploads.","offers":[{"@type":"Offer","name":"Free Tier","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro (One-Time Lifetime)","price":"7","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Solo Pro India (One-Time Lifetime)","price":"499","priceCurrency":"INR","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack (One-Time Lifetime)","price":"19","priceCurrency":"USD","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"JapiKit Agency / Team Pack India (One-Time Lifetime)","price":"1299","priceCurrency":"INR","availability":"https://schema.org/InStock"}],"inLanguage":["en","hi","es","fr","de","pt","ja","ru","it","id","zh","ko","bn","ta"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"alternateName":"JapiKit CGPA Calculator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is CGPA converted to percentage in India?","acceptedAnswer":{"@type":"Answer","text":"Most CBSE and AICTE-aligned transcripts use Percentage = CGPA × 9.5 on a 10-point grading scale. Engineering and state universities such as VTU, Anna University, Mumbai University, or GTU may publish custom rules like (CGPA − 0.75) × 10, (CGPA − 0.5) × 10, or CGPA × 10 on the back of the grade card."}},{"@type":"Question","name":"Why does CBSE multiply CGPA by 9.5 instead of 10?","acceptedAnswer":{"@type":"Answer","text":"CBSE derived the 9.5 factor from the historical average marks of students scoring in the top A1 grade band (91–100)."}},{"@type":"Question","name":"How do I convert 8.5 CGPA to percentage on a 10-point scale?","acceptedAnswer":{"@type":"Answer","text":"Under the standard CBSE/AICTE rule (CGPA × 9.5), 8.5 CGPA equals 80.75%. Under the (CGPA − 0.75) × 10 engineering formula, 8.5 CGPA equals 77.50%, and under a ×10 scale it equals 85.00%."}},{"@type":"Question","name":"What formula should I use if my university does not specify one?","acceptedAnswer":{"@type":"Answer","text":"Check your university examination circular or transcript back-page first; if no official formula is published, most Indian job and admission portals accept CGPA × 9.5 or CGPA × 10 as specified in the form instructions."}},{"@type":"Question","name":"What if all semesters have equal credits?","acceptedAnswer":{"@type":"Answer","text":"Enter the same credit weight (e.g., 20) for each semester to get the exact unweighted arithmetic mean CGPA."}},{"@type":"Question","name":"Can I convert obtained marks directly to percentage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use JapiKit's free Marks Calculator or Percentage Calculator to compute (Obtained ÷ Total) × 100 and exam division instantly."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Education Tools","item":"https://japikit.com/#featured-tools"},{"@type":"ListItem","position":3,"name":"CGPA Calculator","item":"https://japikit.com/cgpa-calculator/"}]}]}</script>
 </head>
 <body>
   
@@ -245,27 +246,89 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About CGPA Calculator &amp; Percentage Converter (100% Free)</h2>
+        <h2 id="scAiSeoHeading">CGPA to Percentage Formulas, University Rules &amp; Lookup Chart</h2>
         <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
       </div>
-      <p class="sc-ai-def">JapiKit CGPA Calculator computes exact credit-weighted Cumulative Grade Point Average across semesters on both 10.0 (India/CBSE/AICTE/Engineering) and 4.0 scales, automatically showing your equivalent percentage (CGPA × 9.5 on a 10-point scale) in your browser.</p>
+      <p class="sc-ai-def">JapiKit CGPA Calculator computes exact credit-weighted Cumulative Grade Point Average across semesters on both 10.0 (India/CBSE/AICTE/Engineering) and 4.0 scales: <strong>Weighted CGPA = Σ (Semester SGPA × Semester Credits) ÷ Σ (Total Credits)</strong>. When semesters carry different credit weights, always weight each SGPA by its credit count before converting to percentage.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: 4-Semester Engineering CGPA</div>
-          <p>Combine Sem 1 (8.6 × 20 cr), Sem 2 (8.9 × 22 cr), Sem 3 (9.1 × 21 cr), and Sem 4 (8.8 × 22 cr) = 8.85 CGPA (~84.1% CBSE/AICTE equivalent).</p>
+          <div class="sc-ai-example-title">Standard Board &amp; University Conversion Formulas</div>
+          <p><strong>CBSE / AICTE (Standard 10-Point):</strong> <code>Percentage = CGPA × 9.5</code> (e.g., 8.2 CGPA = 77.90%, 8.5 CGPA = 80.75%, 9.0 CGPA = 85.50%).</p>
+          <p style="margin-top:6px;"><strong>Engineering &amp; State Universities:</strong> Many technical universities (including VTU 2018/2021 schemes, Anna University, Mumbai University, and GTU) publish either <code>(CGPA − 0.75) × 10</code>, <code>(CGPA − 0.5) × 10</code>, or direct <code>CGPA × 10</code> depending on the batch regulation. Always check the official conversion formula printed on the back of your grade card or registrar circular before submitting PSU, GATE, CAT, or overseas applications.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Planning Final-Semester Target SGPA</div>
-          <p>Add an upcoming semester row and test different SGPA scores to see what grade you need to cross 9.0 CGPA overall.</p>
+          <div class="sc-ai-example-title">Worked Multi-Semester &amp; Target SGPA Examples</div>
+          <p><strong>4-Semester Credit-Weighted Example:</strong> Sem 1 (8.6 × 20 cr) + Sem 2 (8.9 × 22 cr) + Sem 3 (9.1 × 21 cr) + Sem 4 (8.8 × 22 cr) = 752.5 ÷ 85 = <strong>8.85 CGPA</strong> → <strong>84.08%</strong> (at ×9.5) or <strong>81.00%</strong> (at (CGPA − 0.75) × 10).</p>
+          <p style="margin-top:6px;"><strong>Planning Final-Semester SGPA:</strong> Add an upcoming semester row in the calculator above and test different SGPA values to see the exact score needed to cross 8.5 or 9.0 CGPA.</p>
         </div>
       </div>
-      <div class="sc-ai-guides-bar">
+
+      <div style="margin-top:20px;">
+        <h3 style="font-size:16px; font-weight:800; color:var(--text-primary, #163309); margin-bottom:6px;">CGPA to Percentage Chart (6.0 to 10.0 in 0.1 Increments)</h3>
+        <p style="font-size:13.2px; color:var(--text-secondary, #475569); margin-bottom:10px;">Quick static reference showing CBSE/AICTE (<code>× 9.5</code>), direct 10-point (<code>× 10</code>), and engineering offset (<code>(CGPA − 0.75) × 10</code>) equivalents. Scroll vertically or horizontally on mobile.</p>
+        <div style="overflow:auto; max-height:340px; border:1px solid var(--border-subtle, #e2e8de); border-radius:12px; background:var(--bg-card, #ffffff);">
+          <table style="width:100%; border-collapse:collapse; font-size:13.2px; text-align:left; min-width:420px;">
+            <thead style="position:sticky; top:0; background:#f1f5f0; z-index:1;">
+              <tr>
+                <th style="padding:9px 12px; border-bottom:1px solid #d9e2d5; font-weight:800;">CGPA (10.0)</th>
+                <th style="padding:9px 12px; border-bottom:1px solid #d9e2d5; font-weight:800;">CBSE / AICTE (× 9.5)</th>
+                <th style="padding:9px 12px; border-bottom:1px solid #d9e2d5; font-weight:800;">Direct Scale (× 10)</th>
+                <th style="padding:9px 12px; border-bottom:1px solid #d9e2d5; font-weight:800;">Offset (CGPA − 0.75) × 10</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.0</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">57.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">60.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">52.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.1</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">57.95%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">61.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">53.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.2</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">58.90%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">62.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">54.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.3</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">59.85%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">63.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">55.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.4</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">60.80%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">64.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">56.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.5</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">61.75%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">65.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">57.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.6</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">62.70%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">66.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">58.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.7</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">63.65%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">67.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">59.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.8</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">64.60%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">68.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">60.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">6.9</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">65.55%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">69.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">61.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.0</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">66.50%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">70.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">62.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.1</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">67.45%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">71.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">63.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.2</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">68.40%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">72.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">64.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.3</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">69.35%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">73.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">65.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.4</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">70.30%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">74.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">66.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.5</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">71.25%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">75.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">67.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.6</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">72.20%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">76.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">68.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.7</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">73.15%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">77.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">69.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.8</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">74.10%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">78.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">70.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">7.9</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">75.05%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">79.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">71.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.0</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">76.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">80.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">72.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.1</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">76.95%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">81.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">73.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.2</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">77.90%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">82.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">74.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.3</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">78.85%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">83.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">75.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.4</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">79.80%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">84.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">76.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.5</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">80.75%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">85.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">77.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.6</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">81.70%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">86.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">78.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.7</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">82.65%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">87.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">79.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.8</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">83.60%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">88.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">80.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">8.9</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">84.55%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">89.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">81.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.0</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">85.50%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">90.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">82.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.1</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">86.45%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">91.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">83.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.2</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">87.40%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">92.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">84.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.3</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">88.35%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">93.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">85.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.4</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">89.30%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">94.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">86.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.5</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">90.25%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">95.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">87.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.6</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">91.20%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">96.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">88.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.7</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">92.15%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">97.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">89.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.8</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">93.10%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">98.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">90.50%</td></tr>
+              <tr><td style="padding:7px 12px; border-bottom:1px solid #eef2ec; font-weight:700;">9.9</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">94.05%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">99.00%</td><td style="padding:7px 12px; border-bottom:1px solid #eef2ec;">91.50%</td></tr>
+              <tr><td style="padding:7px 12px; font-weight:700;">10.0</td><td style="padding:7px 12px;">95.00%</td><td style="padding:7px 12px;">100.00%</td><td style="padding:7px 12px;">92.50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sc-ai-guides-bar" style="margin-top:16px;">
         <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
         <a href="/gpa-calculator/" class="sc-ai-guide-pill">4.0 Scale GPA Calculator →</a><a href="/marks-calculator/" class="sc-ai-guide-pill">Marks &amp; Division Calculator →</a><a href="/percentage-calculator/" class="sc-ai-guide-pill">Percentage Calculator →</a>
-      
-        <a href="/blog/upi-and-wifi-qr-codes-guide/" class="sc-ai-guide-pill">UPI & Wi-Fi QR Guide →</a>
+        <a href="/study-time-calculator/" class="sc-ai-guide-pill">Study Time Calculator →</a>
         <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Privacy-First Tools Blog →</a>
-      <a href="/blog/cgpa-to-percentage-conversion-guide/" class="sc-ai-guide-pill">CGPA to Percentage Guide →</a></div>
+      </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
@@ -279,7 +342,7 @@
     <aside class="sc-ad-slot inside-main" data-ad-slot="tool-mid" aria-label="Advertisement" hidden><div class="sc-ad-slot-inner"><span class="sc-ad-slot-label" data-i18n="adSlotLabel">Advertisement</span><div class="sc-ad-slot-frame" data-i18n="adSlotNote"></div></div></aside>
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
       <h2 id="secFaqTitle">Frequently Asked Questions</h2>
-      <div class="tool-faq-list"><details class="tool-faq-item" open><summary>How is CGPA converted to percentage in India?</summary><p>Most CBSE and Indian university transcripts use Percentage = CGPA × 9.5 on a 10-point grading scale.</p></details><details class="tool-faq-item" ><summary>What if all semesters have equal credits?</summary><p>Enter the same credit weight (e.g., 20) for each semester to get the exact unweighted average CGPA.</p></details><details class="tool-faq-item" ><summary>Does it prevent division-by-zero if credits are 0?</summary><p>Yes—zero or negative credits are safely guarded so outputs never display NaN.</p></details></div>
+      <div class="tool-faq-list"><details class="tool-faq-item" open><summary>How is CGPA converted to percentage in India?</summary><p>Most CBSE and AICTE-aligned transcripts use Percentage = CGPA × 9.5 on a 10-point grading scale. Engineering and state universities (VTU, Anna University, Mumbai University, GTU) may use (CGPA − 0.75) × 10, (CGPA − 0.5) × 10, or CGPA × 10—always check the official rule printed on the back of your grade card.</p></details><details class="tool-faq-item"><summary>Why does CBSE multiply CGPA by 9.5 instead of 10?</summary><p>CBSE derived 9.5 from the historical average marks of students scoring in the top A1 grade band (91–100).</p></details><details class="tool-faq-item"><summary>How do I convert 8.5 CGPA to percentage on a 10-point scale?</summary><p>Under the CBSE/AICTE rule (CGPA × 9.5), 8.5 CGPA equals 80.75%. Under the (CGPA − 0.75) × 10 engineering formula, 8.5 CGPA equals 77.50%, and under a ×10 scale it equals 85.00%.</p></details><details class="tool-faq-item"><summary>What formula should I use if my university does not specify one?</summary><p>Check your university examination circular first; if no official formula is published, most Indian job and admission portals accept CGPA × 9.5 or CGPA × 10 as noted in the form instructions.</p></details><details class="tool-faq-item"><summary>What if all semesters have equal credits?</summary><p>Enter the same credit weight (e.g., 20) for each semester to get the exact unweighted arithmetic mean CGPA.</p></details><details class="tool-faq-item"><summary>Can I convert obtained marks directly to percentage?</summary><p>Yes. Use JapiKit's free <a href="/marks-calculator/">Marks Calculator</a> or <a href="/percentage-calculator/">Percentage Calculator</a> for (Obtained ÷ Total) × 100 and exam division.</p></details></div>
     </section>
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
       <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
@@ -291,7 +354,6 @@
         <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
         <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
         <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/guides/convert-cgpa-to-percentage-marks-guide/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
       </div>
     </section>
     <aside class="sc-ad-slot inside-main" data-ad-slot="below-tool" aria-label="Advertisement" hidden><div class="sc-ad-slot-inner"><span class="sc-ad-slot-label" data-i18n="adSlotLabel">Advertisement</span><div class="sc-ad-slot-frame" data-i18n="adSlotNote"></div></div></aside>
@@ -326,10 +388,10 @@
     <div class="sc-footer-bottom" style="padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:13px;"><span>&copy; 2026 JapiKit. All rights reserved.</span><span>14 Languages • 100% Private Local Processing</span></div>
   </div></footer>
   <script>window.SC_TOOL_ID = "cgpa-calculator";</script>
-  <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261216a"></script>
-  <script src="../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../assets/seo-analytics.js?v=20261209e"></script>
-  <script src="../assets/text-edu-tools-engine.js"></script>
+  <script src="../assets/i18n-14.js?v=20261209b" defer></script>
+  <script src="../assets/platform-shell.js?v=20261216a" defer></script>
+  <script src="../assets/pro-manager.js?v=20261209b" defer></script>
+  <script src="../assets/seo-analytics.js?v=20261209e" defer></script>
+  <script src="../assets/text-edu-tools-engine.js" defer></script>
 </body>
 </html>

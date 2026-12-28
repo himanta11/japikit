@@ -31,7 +31,8 @@
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .ag-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; }
@@ -44,7 +45,7 @@
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
   <link rel="stylesheet" href="../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../assets/tool-page.css" />
+  <link rel="stylesheet" href="../assets/tool-page.css?v=20261216a" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","name":"JapiKit Guides & Free Tool Playbooks","url":"https://japikit.com/blog/","description":"Practical, jargon-free guides on GST invoices, EMI prepayment math, UPI & WiFi QR codes, private browser PDF/image tools, and income tax planning."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://japikit.com/blog/"}]}]}</script>
 </head>
 <body>
@@ -346,11 +347,11 @@
               <span class="blog-cat-pill">Exams & PDF</span>
               <span>5 min read</span>
             </div>
-            <h2><a href="/blog/cgpa-to-percentage-conversion-guide/">CGPA to Percentage Conversion Guide (CBSE, VTU, Anna University & 10-Point Scale)</a></h2>
+            <h2><a href="/cgpa-calculator/">CGPA to Percentage Conversion Guide (CBSE, VTU, Anna University & 10-Point Scale)</a></h2>
             <p>Convert 10-point CGPA and 4.0 GPA to exact percentage marks for CBSE, AICTE, VTU, Anna University, and Mumbai University applications.</p>
           </div>
           <div class="blog-card-actions">
-            <a href="/blog/cgpa-to-percentage-conversion-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/cgpa-calculator/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
             <a href="/cgpa-calculator/" class="blog-tool-pill">🎓 CGPA Calculator</a>
           </div>
         </article>
@@ -436,11 +437,11 @@
               <span class="blog-cat-pill">Exams & PDF</span>
               <span>5 min read</span>
             </div>
-            <h2><a href="/blog/offline-pdf-privacy-guide-no-upload-tools/">Why Zero-Upload Client-Side PDF Tools Protect Your Financial & Identity Documents</a></h2>
+            <h2><a href="/guides/offline-pdf-tools-for-sensitive-documents/">Why Zero-Upload Client-Side PDF Tools Protect Your Financial & Identity Documents</a></h2>
             <p>Learn how modern browser engines (pdf-lib & pdf.js) merge, split, rotate, and number confidential bank and legal PDFs 100% offline with zero server uploads.</p>
           </div>
           <div class="blog-card-actions">
-            <a href="/blog/offline-pdf-privacy-guide-no-upload-tools/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/guides/offline-pdf-tools-for-sensitive-documents/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
             <a href="/pdf-merger/" class="blog-tool-pill">📎 PDF Merger</a>
           </div>
         </article>
@@ -601,11 +602,11 @@
               <span class="blog-cat-pill">Education &amp; Grades</span>
               <span>4 min read</span>
             </div>
-            <h2><a href="/guides/convert-cgpa-to-percentage-marks-guide/">How to Convert CGPA to Percentage &amp; Total Exam Marks Guide</a></h2>
+            <h2><a href="/cgpa-calculator/">How to Convert CGPA to Percentage &amp; Total Exam Marks Guide</a></h2>
             <p>Convert 10.0-scale CGPA to percentage (CBSE/AICTE × 9.5 &amp; university rules), weight 4.0-scale GPA credits, and total exam marks free in your browser.</p>
           </div>
           <div class="blog-card-actions">
-            <a href="/guides/convert-cgpa-to-percentage-marks-guide/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
+            <a href="/cgpa-calculator/" class="blog-read-link" data-i18n="blogReadGuide">Read Guide →</a>
             <a href="/cgpa-calculator/" class="blog-tool-pill">🎓 CGPA Calculator</a>
           </div>
         </article>
@@ -720,11 +721,13 @@
       </div>
     </div>
   </div>
-  <script src="../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../assets/platform-shell.js?v=20261216a"></script>
-  <script src="../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../assets/seo-analytics.js?v=20261209e"></script>
+  <script src="../assets/i18n-14.js?v=20261209b" defer></script>
+  <script src="../assets/platform-shell.js?v=20261216a" defer></script>
+  <script src="../assets/pro-manager.js?v=20261209b" defer></script>
+  <script src="../assets/seo-analytics.js?v=20261209e" defer></script>
   <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
     (function(){
       var sel = document.getElementById("headerLangSelect");
       if (sel && typeof window.applyPlatformI18n === "function") {
@@ -752,6 +755,8 @@
       });
       syncPro();
     })();
+  
+  });
   </script>
 
     <script>

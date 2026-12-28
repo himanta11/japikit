@@ -46,7 +46,7 @@
 
 ## Key Guides & Blogs
 - [Blog & Guides Hub](https://japikit.com/blog/)
-- [CGPA to Percentage Conversion Guide](https://japikit.com/blog/cgpa-to-percentage-conversion-guide/)
+- [CGPA to Percentage Conversion Guide](https://japikit.com/cgpa-calculator/)
 - [SSC, Railway & State Govt Typing Test Guide](https://japikit.com/blog/ssc-railway-state-govt-typing-test-guide/)
 - [SSC & UPSC Exam Photo & Signature Size Guide](https://japikit.com/blog/ssc-upsc-exam-photo-signature-size-guide/)
 - [Compress PDF Under 100KB Offline Guide](https://japikit.com/blog/compress-pdf-under-100kb-offline-guide/)

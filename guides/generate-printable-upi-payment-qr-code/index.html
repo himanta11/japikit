@@ -30,7 +30,8 @@
   <meta name="twitter:image" content="https://japikit.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .ag-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; }
@@ -55,7 +56,7 @@
   </style>
   <style id="scCriticalGuard">html,body{background:#f9f9f9;color:#0e0f0c;margin:0;padding:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}svg.sc-nav-caret{width:13px;height:13px;flex-shrink:0;}.ag-nav-hamburger svg{width:20px;height:20px;}.sc-dropdown-panel{display:none;}.sc-nav-item.open>.sc-dropdown-panel{display:block;}.sc-nav-menu,.sc-dropdown-list,.sc-footer-col-links{list-style:none;margin:0;padding:0;}.ag-nav a,.sc-footer a,.tool-card{text-decoration:none;}</style>
   <link rel="stylesheet" href="../../assets/platform-shell.css?v=20261216a" />
-  <link rel="stylesheet" href="../../assets/tool-page.css" />
+  <link rel="stylesheet" href="../../assets/tool-page.css?v=20261216a" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Generate a Printable UPI Payment QR Code & Standee","description":"Learn how to generate a permanent static UPI payment QR code (GPay, PhonePe, Paytm, BHIM) and printable counter standee locally in your browser—zero expiry, zero commission, zero uploads.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://japikit.com/guides/generate-printable-upi-payment-qr-code/"},"author":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"},"publisher":{"@type":"Organization","name":"JapiKit","url":"https://japikit.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do static UPI QR codes created on JapiKit ever expire?","acceptedAnswer":{"@type":"Answer","text":"No. Static UPI QR codes directly encode your UPI ID using the standard NPCI upi://pay format rather than a shortened tracking URL, so they work indefinitely as long as your underlying UPI ID remains active with your bank."}},{"@type":"Question","name":"Does JapiKit charge any commission or transaction fee on UPI scans?","acceptedAnswer":{"@type":"Answer","text":"Zero. JapiKit only generates the static QR image locally in your browser and never touches or routes your funds. Payments settle directly between the customer's UPI app and your linked bank account."}},{"@type":"Question","name":"Can I add my shop logo and print a counter standee?","acceptedAnswer":{"@type":"Answer","text":"Yes. Standard UPI QR previews and exports are free, while Solo Pro ($7 / ₹499 one-time) and Agency / Team Pack ($19 / ₹1,299 one-time) unlock custom center logos, brand accent colors, and clean printable standees."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://japikit.com/"},{"@type":"ListItem","position":2,"name":"Blog & Guides","item":"https://japikit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Generate a Printable UPI Payment QR Code & Standee","item":"https://japikit.com/guides/generate-printable-upi-payment-qr-code/"}]}]}</script>
 </head>
 <body>
@@ -346,7 +347,7 @@
         <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
         <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">PDF &amp; Image Privacy →</a>
         <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/guides/convert-cgpa-to-percentage-marks-guide/" class="sc-ai-guide-pill">CGPA Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA Guide →</a>
       </div>
     </section>
 
@@ -429,17 +430,21 @@
     </div>
   </div>
 
-  <script src="../../assets/i18n-14.js?v=20261209b"></script>
-  <script src="../../assets/platform-shell.js?v=20261216a"></script>
-  <script src="../../assets/pro-manager.js?v=20261209b"></script>
-  <script src="../../assets/seo-analytics.js?v=20261209e"></script>
+  <script src="../../assets/i18n-14.js?v=20261209b" defer></script>
+  <script src="../../assets/platform-shell.js?v=20261216a" defer></script>
+  <script src="../../assets/pro-manager.js?v=20261209b" defer></script>
+  <script src="../../assets/seo-analytics.js?v=20261209e" defer></script>
   <script>
+  document.addEventListener("DOMContentLoaded", function () {
+
     (function () {
       var sel = document.getElementById("headerLangSelect");
       if (sel && typeof window.applyPlatformI18n === "function") {
         sel.addEventListener("change", function () { window.applyPlatformI18n(sel.value); });
       }
     })();
+  
+  });
   </script>
 </body>
 </html>
