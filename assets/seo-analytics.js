@@ -12,7 +12,7 @@
   // 👉 Paste your live GA4 Measurement ID on the line below (e.g., "G-ABC123XYZ9").
   // Leave as "G-XXXXXXXXXX" to keep GA4 completely disabled during local/staging use.
   // =========================================================================
-  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+  const GA_MEASUREMENT_ID = "G-8DQWTZNZX3";
 
   const CFG = Object.assign(
     {
