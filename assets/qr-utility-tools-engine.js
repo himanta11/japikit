@@ -812,12 +812,16 @@
       const raw = S ? S.stripScripts(rawInput, 1500).trim() : rawInput;
       let payload = raw || "https://japikit.com";
       if (qrType === "url") {
-        const safeUrl = S ? S.sanitizeUrl(raw, "") : raw;
-        if (!safeUrl) {
+        const compactRaw = raw.replace(/\s+/g, "").toLowerCase();
+        const isUnsafeProtocol = /^(?:javascript|vbscript|file|blob):/.test(compactRaw)
+          || /^data:(?:text\/html|image\/svg\+xml|application\/javascript)/.test(compactRaw);
+        if (isUnsafeProtocol) {
           payload = "https://japikit.com";
           showToast("Unsafe URL protocol blocked (javascript:/data: not allowed).");
         } else {
-          payload = safeUrl;
+          const looksLikeUrl = /^(?:https?:\/\/|mailto:|tel:|upi:\/\/|wifi:)/i.test(raw)
+            || /^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(raw);
+          payload = looksLikeUrl && S ? S.sanitizeUrl(raw, raw) : raw;
         }
       } else if (qrType === "email" && !raw.toLowerCase().startsWith("mailto:")) {
         payload = `mailto:${raw.replace(/[<>"'\s]/g, "")}`;
