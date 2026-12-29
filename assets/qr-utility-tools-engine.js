@@ -788,6 +788,209 @@
     showToast(forceFreeStandard ? `✓ Downloaded standard PNG (${activeDownloadName})` : `✓ Downloaded ${activeDownloadName} (${canvasToExport.width}×${canvasToExport.height}px)`);
   }
 
+  const WISH_THEMES = {
+    newyear: {
+      badge: "New Year Greeting",
+      emoji: "🎆",
+      headline: "Happy New Year 2027!",
+      themeClass: "theme-newyear",
+      defaultMsg: "Wishing you joy, good health, and bright success in the New Year 2027!"
+    },
+    birthday: {
+      badge: "Birthday Celebration",
+      emoji: "🎂",
+      headline: "Happy Birthday!",
+      themeClass: "theme-birthday",
+      defaultMsg: "Wishing you an unforgettable birthday filled with laughter, love, and great memories!"
+    },
+    congrats: {
+      badge: "Celebration",
+      emoji: "🏆",
+      headline: "Congratulations!",
+      themeClass: "theme-congrats",
+      defaultMsg: "So proud of your hard work and achievement—wishing you even greater milestones ahead!"
+    },
+    thanks: {
+      badge: "With Gratitude",
+      emoji: "💐",
+      headline: "Thank You!",
+      themeClass: "theme-thanks",
+      defaultMsg: "Thank you sincerely for your kindness, support, and generosity—it truly means a lot!"
+    }
+  };
+
+  function getWishThemeMeta(key) {
+    return WISH_THEMES[key] || WISH_THEMES.newyear;
+  }
+
+  function cleanWishText(raw, fallback, maxLen) {
+    const S = window.JK_SANITIZE;
+    const stripped = S ? S.stripScripts(String(raw == null ? "" : raw), maxLen) : String(raw == null ? "" : raw).slice(0, maxLen);
+    const cleaned = stripped.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+    return cleaned || fallback;
+  }
+
+  function buildWishCardUrl(th, to, from, msg) {
+    const base = window.location.protocol.startsWith("http")
+      ? `${window.location.origin}${window.location.pathname.replace(/\/?$/, "/")}`
+      : "https://japikit.com/qr-code-generator/";
+    const params = new URLSearchParams();
+    params.set("wish", "1");
+    params.set("th", WISH_THEMES[th] ? th : "newyear");
+    if (to) params.set("to", to);
+    if (from) params.set("from", from);
+    if (msg) params.set("msg", msg);
+    return `${base}?${params.toString()}`;
+  }
+
+  function openWishCardOverlay(data) {
+    const meta = getWishThemeMeta(data.th);
+    const toText = cleanWishText(data.to, "", 60);
+    const fromText = cleanWishText(data.from, "", 60);
+    const msgText = cleanWishText(data.msg, meta.defaultMsg, 280);
+
+    let overlay = document.getElementById("scWishViewer");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "scWishViewer";
+      overlay.className = "sc-wish-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "Greeting Wish Card");
+      document.body.appendChild(overlay);
+    }
+
+    overlay.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = `sc-wish-card-box ${meta.themeClass}`;
+
+    const closeX = document.createElement("button");
+    closeX.type = "button";
+    closeX.className = "sc-wish-close-x";
+    closeX.setAttribute("aria-label", "Close Wish Card");
+    closeX.textContent = "×";
+
+    const emojiEl = document.createElement("div");
+    emojiEl.className = "sc-wish-emoji";
+    emojiEl.setAttribute("aria-hidden", "true");
+    emojiEl.textContent = meta.emoji;
+
+    const pill = document.createElement("div");
+    pill.className = "sc-wish-pill";
+    pill.textContent = meta.badge;
+
+    const h1 = document.createElement("h2");
+    h1.className = "sc-wish-headline";
+    h1.textContent = meta.headline;
+
+    box.append(closeX, emojiEl, pill, h1);
+
+    if (toText) {
+      const toEl = document.createElement("div");
+      toEl.className = "sc-wish-to";
+      toEl.textContent = `Dear ${toText},`;
+      box.appendChild(toEl);
+    }
+
+    const msgEl = document.createElement("p");
+    msgEl.className = "sc-wish-message";
+    msgEl.textContent = msgText;
+    box.appendChild(msgEl);
+
+    if (fromText) {
+      const fromEl = document.createElement("div");
+      fromEl.className = "sc-wish-from";
+      fromEl.textContent = `— Warm wishes from ${fromText}`;
+      box.appendChild(fromEl);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "sc-wish-actions";
+
+    const makeOwnBtn = document.createElement("button");
+    makeOwnBtn.type = "button";
+    makeOwnBtn.className = "sc-wish-btn-primary";
+    makeOwnBtn.textContent = "✨ Create Your Own Wish QR";
+
+    const dismissBtn = document.createElement("button");
+    dismissBtn.type = "button";
+    dismissBtn.className = "sc-wish-btn-secondary";
+    dismissBtn.textContent = "Open QR Generator";
+
+    actions.append(makeOwnBtn, dismissBtn);
+    box.appendChild(actions);
+
+    const foot = document.createElement("div");
+    foot.className = "sc-wish-brand-foot";
+    foot.textContent = "Created privately with JapiKit QR Card Generator";
+    box.appendChild(foot);
+
+    overlay.appendChild(box);
+    overlay.removeAttribute("hidden");
+
+    const closeOverlay = (focusWishTab) => {
+      overlay.setAttribute("hidden", "");
+      if (focusWishTab) {
+        const wishBtn = document.querySelector('.calc-seg-btn[data-target="qrType"][data-val="wish"]');
+        if (wishBtn) wishBtn.click();
+        document.getElementById("wishTo")?.focus();
+      }
+    };
+
+    closeX.onclick = () => closeOverlay(false);
+    dismissBtn.onclick = () => closeOverlay(false);
+    makeOwnBtn.onclick = () => closeOverlay(true);
+    overlay.onclick = (e) => { if (e.target === overlay) closeOverlay(false); };
+    if (!overlay.dataset.escBound) {
+      overlay.dataset.escBound = "1";
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !overlay.hasAttribute("hidden")) closeOverlay(false);
+      });
+    }
+  }
+
+  function initWishCardFromUrl() {
+    if (TOOL_ID !== "qr-code-generator") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("wish") !== "1") return;
+
+    // Prevent personalized ?wish=... scan links from being indexed separately in Google Search
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement("meta");
+      robotsMeta.setAttribute("name", "robots");
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute("content", "noindex, follow");
+
+    const thRaw = (params.get("th") || "newyear").toLowerCase();
+    const th = WISH_THEMES[thRaw] ? thRaw : "newyear";
+    const meta = getWishThemeMeta(th);
+    const to = cleanWishText(params.get("to"), "", 60);
+    const from = cleanWishText(params.get("from"), "", 60);
+    const msg = cleanWishText(params.get("msg"), meta.defaultMsg, 280);
+
+    const qrTypeEl = document.getElementById("qrType");
+    if (qrTypeEl && document.getElementById("qrWishFields")) {
+      qrTypeEl.value = "wish";
+      document.querySelectorAll('.calc-seg-btn[data-target="qrType"]').forEach((b) => {
+        const act = b.dataset.val === "wish";
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      const themeEl = document.getElementById("wishTheme");
+      const toEl = document.getElementById("wishTo");
+      const fromEl = document.getElementById("wishFrom");
+      const msgEl = document.getElementById("wishMsg");
+      if (themeEl) themeEl.value = th;
+      if (toEl && to) toEl.value = to;
+      if (fromEl && from) fromEl.value = from;
+      if (msgEl) msgEl.value = msg;
+    }
+
+    openWishCardOverlay({ th, to, from, msg });
+  }
+
   function renderTool() {
     const card = document.getElementById("toolPreviewCard");
     if (!card) return;
@@ -807,26 +1010,45 @@
     // ---- 1. QR CODE GENERATOR ----
     if (TOOL_ID === "qr-code-generator") {
       const qrType = valOf("qrType", "url");
+      const contentWrap = document.getElementById("qrContentField");
+      const wishWrap = document.getElementById("qrWishFields");
+      const isWishMode = qrType === "wish" && Boolean(wishWrap);
+      if (contentWrap) contentWrap.hidden = isWishMode;
+      if (wishWrap) wishWrap.hidden = !isWishMode;
+
       const S = window.JK_SANITIZE;
-      const rawInput = valOf("qrContent", "https://japikit.com").trim() || "https://japikit.com";
-      const raw = S ? S.stripScripts(rawInput, 1500).trim() : rawInput;
-      let payload = raw || "https://japikit.com";
-      if (qrType === "url") {
-        const compactRaw = raw.replace(/\s+/g, "").toLowerCase();
-        const isUnsafeProtocol = /^(?:javascript|vbscript|file|blob):/.test(compactRaw)
-          || /^data:(?:text\/html|image\/svg\+xml|application\/javascript)/.test(compactRaw);
-        if (isUnsafeProtocol) {
-          payload = "https://japikit.com";
-          showToast("Unsafe URL protocol blocked (javascript:/data: not allowed).");
-        } else {
-          const looksLikeUrl = /^(?:https?:\/\/|mailto:|tel:|upi:\/\/|wifi:)/i.test(raw)
-            || /^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(raw);
-          payload = looksLikeUrl && S ? S.sanitizeUrl(raw, raw) : raw;
+      let payload = "https://japikit.com";
+      let wishData = null;
+
+      if (isWishMode) {
+        const th = valOf("wishTheme", "newyear");
+        const meta = getWishThemeMeta(th);
+        const to = cleanWishText(valOf("wishTo", ""), "", 60);
+        const from = cleanWishText(valOf("wishFrom", ""), "", 60);
+        const msg = cleanWishText(valOf("wishMsg", ""), meta.defaultMsg, 280);
+        wishData = { th, to, from, msg, meta };
+        payload = buildWishCardUrl(th, to, from, msg);
+      } else {
+        const rawInput = valOf("qrContent", "https://japikit.com").trim() || "https://japikit.com";
+        const raw = S ? S.stripScripts(rawInput, 1500).trim() : rawInput;
+        payload = raw || "https://japikit.com";
+        if (qrType === "url") {
+          const compactRaw = raw.replace(/\s+/g, "").toLowerCase();
+          const isUnsafeProtocol = /^(?:javascript|vbscript|file|blob):/.test(compactRaw)
+            || /^data:(?:text\/html|image\/svg\+xml|application\/javascript)/.test(compactRaw);
+          if (isUnsafeProtocol) {
+            payload = "https://japikit.com";
+            showToast("Unsafe URL protocol blocked (javascript:/data: not allowed).");
+          } else {
+            const looksLikeUrl = /^(?:https?:\/\/|mailto:|tel:|upi:\/\/|wifi:)/i.test(raw)
+              || /^[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(raw);
+            payload = looksLikeUrl && S ? S.sanitizeUrl(raw, raw) : raw;
+          }
+        } else if (qrType === "email" && !raw.toLowerCase().startsWith("mailto:")) {
+          payload = `mailto:${raw.replace(/[<>"'\s]/g, "")}`;
+        } else if (qrType === "phone" && !raw.toLowerCase().startsWith("tel:")) {
+          payload = `tel:${raw.replace(/[^+\d#*()\-]/g, "")}`;
         }
-      } else if (qrType === "email" && !raw.toLowerCase().startsWith("mailto:")) {
-        payload = `mailto:${raw.replace(/[<>"'\s]/g, "")}`;
-      } else if (qrType === "phone" && !raw.toLowerCase().startsWith("tel:")) {
-        payload = `tel:${raw.replace(/[^+\d#*()\-]/g, "")}`;
       }
 
       const stdSize = num(valOf("qrSize", "300"), 300);
@@ -842,24 +1064,40 @@
         }
         return drawQrMatrixToCanvas(payload, exportSize, effectiveEcc, fg, bg, null, { logoImg: qrLogoImg, addWatermark: !isProUnlocked() });
       };
-      activeDownloadName = expRes === "std" ? "japikit-qr-code.png" : `japikit-qr-code-${exportSize}px.png`;
+      activeDownloadName = isWishMode
+        ? (expRes === "std" ? "japikit-wish-card-qr.png" : `japikit-wish-card-qr-${exportSize}px.png`)
+        : (expRes === "std" ? "japikit-qr-code.png" : `japikit-qr-code-${exportSize}px.png`);
       lastCopyText = payload;
+
+      const miniCardHtml = wishData ? `
+        <div class="sc-wish-mini-card ${wishData.meta.themeClass}">
+          <div class="sc-wish-mini-badge">${esc(wishData.meta.emoji)} ${esc(wishData.meta.badge)}</div>
+          <div class="sc-wish-mini-title">${esc(wishData.meta.headline)}</div>
+          <div class="sc-wish-mini-msg">${wishData.to ? `<strong>Dear ${esc(wishData.to)},</strong> ` : ""}${esc(wishData.msg)}</div>
+          ${wishData.from ? `<div class="sc-wish-mini-meta">— From ${esc(wishData.from)}</div>` : ""}
+          <button type="button" class="sc-wish-preview-btn" id="previewWishCardBtn">👁️ Preview Full-Screen Card</button>
+        </div>
+      ` : "";
 
       card.innerHTML = `
         <div class="doc-card-header">
           <div>
-            <div class="doc-type-kicker">LIVE QR CODE PREVIEW</div>
+            <div class="doc-type-kicker">${isWishMode ? "WISH CARD QR PREVIEW" : "LIVE QR CODE PREVIEW"}</div>
             <div class="doc-brand-name">${exportSize} × ${exportSize} px • ECC ${esc(effectiveEcc)}${qrLogoImg ? " (Logo)" : ""}</div>
-            <div class="doc-brand-sub">Scannable with any smartphone camera — ready for PNG download</div>
+            <div class="doc-brand-sub">${isWishMode ? "Scan with any phone camera to open the full-screen greeting card" : "Scannable with any smartphone camera — ready for PNG download"}</div>
           </div>
         </div>
         <div class="doc-card-body">
+          ${miniCardHtml}
           <div class="sc-qr-stage" id="qrCanvasMount"></div>
-          <div class="sc-payload-chip" style="margin-top:12px;"><strong>Encoded Payload:</strong> ${esc(payload)}</div>
+          <div class="sc-payload-chip" style="margin-top:12px;"><strong>${isWishMode ? "Wish Card Link:" : "Encoded Payload:"}</strong> ${esc(payload)}</div>
         </div>
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
       document.getElementById("qrCanvasMount")?.appendChild(activeCanvas);
+      if (wishData) {
+        document.getElementById("previewWishCardBtn")?.addEventListener("click", () => openWishCardOverlay(wishData));
+      }
       return;
     }
 
@@ -1323,6 +1561,19 @@
     });
 
     syncProUI();
+    initWishCardFromUrl();
+    const wishThemeEl = document.getElementById("wishTheme");
+    const wishMsgEl = document.getElementById("wishMsg");
+    if (wishThemeEl && wishMsgEl) {
+      const defaultMsgs = new Set(Object.values(WISH_THEMES).map((t) => t.defaultMsg));
+      wishThemeEl.addEventListener("change", () => {
+        const curr = wishMsgEl.value.trim();
+        if (!curr || defaultMsgs.has(curr)) {
+          wishMsgEl.value = getWishThemeMeta(wishThemeEl.value).defaultMsg;
+        }
+        renderTool();
+      });
+    }
     const savedLang = typeof window.getSavedJapiKitLang === "function" ? window.getSavedJapiKitLang() : "en";
     applyLang(savedLang || "en");
 
