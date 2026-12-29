@@ -239,9 +239,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/de/">Home</a>
+      <a href="/de/">Startseite</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Alle Tools</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">WhatsApp-QR-Code erstellen</span>
     </nav>
@@ -253,53 +253,53 @@
         <p>Verwandeln Sie Ihre WhatsApp-Nummer samt Begrüßungstext in einen dauerhaft gültigen Scan-to-Chat QR-Code für Visitenkarten und Läden.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % Lokal im Browser</span>
+        <span class="tool-trust-badge">✓ Ohne Server-Upload</span>
+        <span class="tool-trust-badge">✓ 14 Sprachen</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="QR Code Generator Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="QR Code Generator Controls">
         
-      <div class="tool-section-label"><span>1. QR Content Type</span></div>
+      <div class="tool-section-label"><span>1. QR-Inhaltstyp</span></div>
       <div class="t-field">
         <input type="hidden" id="qrType" value="url" />
         <div class="calc-seg-group" role="group" aria-label="QR Type">
           <button type="button" class="calc-seg-btn active" data-target="qrType" data-val="url" aria-pressed="true">URL / Text</button>
-          <button type="button" class="calc-seg-btn" data-target="qrType" data-val="email" aria-pressed="false">Email</button>
-          <button type="button" class="calc-seg-btn" data-target="qrType" data-val="phone" aria-pressed="false">Phone</button>
+          <button type="button" class="calc-seg-btn" data-target="qrType" data-val="email" aria-pressed="false">E-Mail</button>
+          <button type="button" class="calc-seg-btn" data-target="qrType" data-val="phone" aria-pressed="false">Telefon</button>
         </div>
       </div>
       <div class="t-field">
-        <label for="qrContent">Content / Link / Email / Phone</label>
+        <label for="qrContent">Inhalt / Link / E-Mail / Telefon</label>
         <textarea id="qrContent" placeholder="https://japikit.com">https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.</textarea>
       </div>
 
-      <div class="tool-section-label"><span>2. Size, Error Correction &amp; Colors</span></div>
+      <div class="tool-section-label"><span>2. Größe, Fehlerkorrektur &amp; Farben</span></div>
       <div class="t-row">
         <div class="t-field">
-          <label for="qrSize">QR Size (px)</label>
+          <label for="qrSize">QR-Größe (px)</label>
           <select id="qrSize">
             <option value="240">240 × 240 px</option>
             <option value="300" selected>300 × 300 px (Standard)</option>
-            <option value="400">400 × 400 px (High-Res)</option>
-            <option value="512">512 × 512 px (Print)</option>
+            <option value="400">400 × 400 px (Hochauflösend)</option>
+            <option value="512">512 × 512 px (Druck)</option>
           </select>
         </div>
         <div class="t-field">
-          <label for="qrEcc">Error Correction</label>
+          <label for="qrEcc">Fehlerkorrektur</label>
           <select id="qrEcc">
-            <option value="L">L — Low (7%)</option>
-            <option value="M" selected>M — Medium (15%)</option>
-            <option value="Q">Q — Quartile (25%)</option>
-            <option value="H">H — High (30%)</option>
+            <option value="L">L — Niedrig (7 %)</option>
+            <option value="M" selected>M — Mittel (15 %)</option>
+            <option value="Q">Q — Quartil (25 %)</option>
+            <option value="H">H — Hoch (30 %)</option>
           </select>
         </div>
       </div>
       <div class="t-row">
-        <div class="t-field"><label for="qrFg">QR Color</label><div class="sc-color-row"><input type="color" id="qrFg" value="#0f172a" /><span>Dark foreground</span></div></div>
-        <div class="t-field"><label for="qrBg">Background</label><div class="sc-color-row"><input type="color" id="qrBg" value="#ffffff" /><span>Light background</span></div></div>
+        <div class="t-field"><label for="qrFg">QR-Farbe</label><div class="sc-color-row"><input type="color" id="qrFg" value="#0f172a" /><span>Dark foreground</span></div></div>
+        <div class="t-field"><label for="qrBg">Hintergrund</label><div class="sc-color-row"><input type="color" id="qrBg" value="#ffffff" /><span>Light background</span></div></div>
       </div>
     
       </div>
@@ -309,9 +309,9 @@
 
         <div class="tool-actions-grid cols-3">
           
-        <button type="button" class="t-act-btn primary" id="toolDownloadPngBtn">⬇ Download PNG</button>
-        <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 Copy Payload</button>
-        <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+        <button type="button" class="t-act-btn primary" id="toolDownloadPngBtn">⬇ Herunterladen PNG</button>
+        <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 Daten kopieren</button>
+        <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Zurücksetzen</button>
       
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
@@ -321,25 +321,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Static QR Code Generator (Zero Expiration)</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Über den statischen QR-Code-Generator (ohne Ablauf)</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Lokal • Ohne Server-Upload</span>
       </div>
-      <p class="sc-ai-def">JapiKit QR Code Generator renders pure static QR matrices locally on HTML5 Canvas for URLs, text, email, and phone links—never using tracking redirects so your QR codes never expire. Optional Pro adds brand colors with WCAG contrast checking, center logo overlay (auto ECC-H), and 2048px print exports.</p>
+      <p class="sc-ai-def">Der JapiKit QR-Code-Generator zeichnet reine, statische QR-Codes lokal über HTML5 Canvas für WhatsApp-Links, URLs, Text, E-Mail und Telefon – ohne Tracking-Weiterleitung und ohne Ablaufdatum.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Website &amp; Portfolio Link QR</div>
-          <p>Encode your portfolio or Google Review URL at Error Correction M or H and download a crisp PNG for business cards and flyers.</p>
+          <div class="sc-ai-example-title">Beispiel 1: WhatsApp-Chat-Link als QR-Code</div>
+          <p>Codieren Sie Ihren wa.me-Chat-Link mit Fehlerkorrektur M oder H und laden Sie ein scharfes PNG für Flyer oder Schaufenster herunter.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Branded High-Res Print QR (2048px)</div>
-          <p>Choose your brand foreground color, upload a center shop logo (automatically upgrading ECC to H), verify the contrast-safe badge, and export a 2048×2048 px print PNG.</p>
+          <div class="sc-ai-example-title">Beispiel 2: Visitenkarten- &amp; Bewertungs-QR</div>
+          <p>Erstellen Sie einen kompakten Website- oder Kontakt-QR-Code mit wählbaren Farben direkt im Browser.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/upi-and-wifi-qr-codes-guide/" class="sc-ai-guide-pill">Static UPI &amp; WiFi QR Codes Guide →</a><a href="/upi-qr-generator/" class="sc-ai-guide-pill">UPI QR Generator →</a><a href="/wifi-qr-generator/" class="sc-ai-guide-pill">WiFi QR Generator →</a>
+        <span class="sc-ai-guides-label">Hilfreiche Anleitungen &amp; verwandte Tools:</span>
+        <a href="/blog/upi-and-wifi-qr-codes-guide/" class="sc-ai-guide-pill">Statische QR-Codes Guide →</a><a href="/de/wlan-qr-code-erstellen-kostenlos/" class="sc-ai-guide-pill">WLAN-QR-Code erstellen →</a><a href="/upi-qr-generator/" class="sc-ai-guide-pill">Zahlungs-QR-Generator →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Verwandte deutsche Tools:">
         <span class="sc-ai-guides-label">Verwandte deutsche Tools:</span>
         <a href="/de/gewinnmarge-berechnen/" class="sc-ai-guide-pill">Gewinnmarge berechnen →</a><a href="/de/kreditrechner-raten-berechnen/" class="sc-ai-guide-pill">Kreditrechner & Raten →</a><a href="/de/bild-unter-50kb-komprimieren/" class="sc-ai-guide-pill">Bild unter 50KB komprimieren →</a><a href="/de/bild-unter-20kb-komprimieren/" class="sc-ai-guide-pill">Bild unter 20KB komprimieren →</a>
@@ -347,27 +346,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">So funktioniert dieses Tool</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Pick QR Type & Enter Content</h3>
-      <p>Choose URL/Text, Email, or Phone and type your link, message, email, or phone number.</p>
+      <h3>Typ wählen &amp; Inhalt eingeben</h3>
+      <p>Wählen Sie URL/Text, E-Mail oder Telefon und geben Sie Link, WhatsApp-URL oder Nummer ein.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Customize Size, ECC & Colors</h3>
-      <p>Select pixel dimensions (240px–512px), Error Correction Level (L/M/Q/H), and foreground/background colors.</p>
+      <h3>Größe, Fehlerkorrektur &amp; Farben anpassen</h3>
+      <p>Wählen Sie Pixelgröße (240–512 px), Korrekturstufe (L/M/Q/H) und Wunschfarben.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Scan Test & Download PNG</h3>
-      <p>Test directly on screen with your phone camera, then click Download PNG for print or digital sharing.</p>
+      <h3>Scannen testen &amp; PNG speichern</h3>
+      <p>Testen Sie den Code direkt mit der Handykamera und laden Sie ihn als PNG herunter.</p>
     </div>
-  
       </div>
     </section>
 
@@ -381,93 +376,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Häufig gestellte Fragen</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>Do JapiKit QR codes ever expire?</summary>
-      <p>Never. JapiKit creates pure static QR codes encoding your data directly—there is no tracking redirect or subscription expiration.</p>
+      <summary>Wie lautet das richtige Format für einen WhatsApp-Link?</summary>
+      <p>https://wa.me/ gefolgt von Ländervorwahl und Nummer ohne Pluszeichen sowie optional ?text=Nachricht.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>What Error Correction Level (L, M, Q, H) should I choose?</summary>
-      <p>Level M (15%) is ideal for everyday digital & print use; Level H (30%) adds maximum resilience if printed on outdoor flyers or stickers.</p>
+    <details class="tool-faq-item">
+      <summary>Läuft der WhatsApp-QR-Code irgendwann ab?</summary>
+      <p>Nein, er verlinkt direkt auf wa.me ohne Zwischenserver.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Does Download PNG work offline without uploading my data?</summary>
-      <p>Yes. The QR matrix is drawn locally on an HTML5 Canvas and exported directly to PNG.</p>
+    <details class="tool-faq-item">
+      <summary>Funktioniert der Code auch mit WhatsApp Business?</summary>
+      <p>Ja, der Chat öffnet nahtlos in WhatsApp sowie WhatsApp Business.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I create Email and Phone QR codes?</summary>
-      <p>Yes. Switch the top mode selector to Email (mailto:) or Phone (tel:) for 1-tap mobile actions.</p>
+    <details class="tool-faq-item">
+      <summary>Kann ich ein eigenes Logo in der Mitte einfügen?</summary>
+      <p>Ja, Solo Pro (7 $ einmalig) ermöglicht zentrale Logos und Markenfarben.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Weitere JapiKit-Tools &amp; Anleitungen</h2>
       <div class="tools-grid">
         
     <a href="/upi-qr-generator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🇮🇳</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">UPI QR Generator</h3>
-        <p>Create scannable Indian UPI payment QR cards with preset ₹ amount.</p>
+        <h3 style="margin-top:12px;">UPI-QR-Generator</h3>
+        <p>Scannbare Zahlungs-QR-Codes mit festem Betrag für Rechnungen erstellen.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/wifi-qr-generator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📶</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">WiFi QR Generator</h3>
-        <p>Let guests scan to join your WiFi network without typing passwords.</p>
+        <h3 style="margin-top:12px;">WLAN-QR-Generator</h3>
+        <p>Gäste per Kamerascan ohne Passwort-Eingabe direkt ins WLAN einloggen lassen.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/barcode-generator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">║</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">Barcode Generator</h3>
-        <p>Create scannable Code 128 and EAN-13 barcodes with auto checksum.</p>
+        <h3 style="margin-top:12px;">Barcode-Generator</h3>
+        <p>Scannbare Code-128- und EAN-13-Barcodes inkl. Prüfziffer erstellen.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/password-generator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🔐</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">Password Generator</h3>
-        <p>Generate cryptographically secure passwords with entropy strength meter.</p>
+        <h3 style="margin-top:12px;">Passwort-Generator</h3>
+        <p>Kryptografisch sichere Passwörter lokal mit der Web Crypto API erzeugen.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Beliebte JapiKit-Anleitungen:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Rechnungs-Leitfaden →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Zahlungs-QR-Anleitung →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Datenschutz-PDF &amp; Bild-Guide →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Kredit- &amp; Margen-Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Noten- &amp; Prozent-Rechner →</a>
       </div>
     </section>
 

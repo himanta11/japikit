@@ -239,9 +239,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/es/">Home</a>
+      <a href="/es/">Inicio</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Herramientas</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">Margen de beneficio</span>
     </nav>
@@ -253,35 +253,35 @@
         <p>Obtén el beneficio bruto, margen comercial (%) y markup (%) sobre coste en segundos con fórmulas claras—100 % gratis y sin subidas.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % en tu navegador</span>
+        <span class="tool-trust-badge">✓ Cero subidas al servidor</span>
+        <span class="tool-trust-badge">✓ 14 idiomas</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Profit Margin Calculator Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Profit Margin Calculator Inputs">
         
-      <div class="tool-section-label"><span>1. Calculation Mode</span></div>
+      <div class="tool-section-label"><span>1. Modo de cálculo</span></div>
       <div class="t-field">
         <input type="hidden" id="pmMode" value="price" />
         <div class="calc-seg-group" role="group" aria-label="Profit Margin Mode">
-          <button type="button" class="calc-seg-btn active" data-target="pmMode" data-val="price" aria-pressed="true">Cost + Selling Price</button>
-          <button type="button" class="calc-seg-btn" data-target="pmMode" data-val="target" aria-pressed="false">Cost + Target Margin %</button>
+          <button type="button" class="calc-seg-btn active" data-target="pmMode" data-val="price" aria-pressed="true">Costo + Precio de venta</button>
+          <button type="button" class="calc-seg-btn" data-target="pmMode" data-val="target" aria-pressed="false">Costo + Margen objetivo %</button>
         </div>
       </div>
 
-      <div class="tool-section-label"><span>2. Pricing Inputs</span></div>
+      <div class="tool-section-label"><span>2. Datos de precio</span></div>
       <div class="t-row">
-        <div class="t-field"><label for="costPrice">Cost Price</label><input type="number" id="costPrice" value="600" min="0" step="any" /></div>
-        <div class="t-field"><label for="currency">Currency</label><select id="currency"><option value="₹" >₹ INR</option><option value="$">$ USD</option><option value="€" selected>€ EUR</option><option value="£">£ GBP</option></select></div>
+        <div class="t-field"><label for="costPrice">Precio de costo</label><input type="number" id="costPrice" value="600" min="0" step="any" /></div>
+        <div class="t-field"><label for="currency">Moneda</label><select id="currency"><option value="₹" >₹ INR</option><option value="$">$ USD</option><option value="€" selected>€ EUR</option><option value="£">£ GBP</option></select></div>
       </div>
       <div class="t-field" id="wrapSellingPrice">
-        <label for="sellingPrice">Selling Price</label>
+        <label for="sellingPrice">Precio de venta</label>
         <input type="number" id="sellingPrice" value="1000" min="0" step="any" />
       </div>
       <div class="t-field" id="wrapTargetMargin" style="display:none;">
-        <label for="targetMargin">Target Profit Margin (%)</label>
+        <label for="targetMargin">Margen de beneficio objetivo (%)</label>
         <input type="number" id="targetMargin" value="40" min="0" max="99.9" step="any" />
       </div>
     
@@ -292,9 +292,9 @@
         <p class="sc-tool-micro-disclaimer" data-i18n="toolDisclaimerCalc">JapiKit provides client-side estimation and formatting utilities. Please verify all generated invoices, tax figures, and calculations before official or commercial use.</p>
 
         <div class="tool-actions-grid cols-3">
-          <button type="button" class="t-act-btn primary" id="toolGenerateBtn">⚡ Calculate</button>
-          <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 Copy Result</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolGenerateBtn">⚡ Calcular</button>
+          <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 Copiar resultado</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reiniciar</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -303,28 +303,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Profit Margin &amp; Markup Calculator</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Acerca de la calculadora de margen de beneficio y recargo</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Local • Sin subir archivos</span>
       </div>
-      <p class="sc-ai-def">JapiKit Profit Margin Calculator distinguishes Gross Profit Margin (% of selling price) from Markup (% over cost price) and lets you solve for a target selling price instantly in your browser—100% free and private.</p>
+      <p class="sc-ai-def">La calculadora de JapiKit distingue el margen bruto (% sobre el precio de venta) del recargo o markup (% sobre el costo) y te permite hallar el precio de venta ideal al instante en tu navegador, gratis y sin registro.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Retail Product Margin vs. Markup</div>
-          <p>A product costing ₹600 sold for ₹1,000 yields ₹400 Gross Profit, which is a 40% Profit Margin (400/1000) and a 66.67% Markup (400/600).</p>
+          <div class="sc-ai-example-title">Ejemplo 1: Margen vs. recargo en ventas</div>
+          <p>Un producto con costo de 600 $ vendido a 1.000 $ deja 400 $ de ganancia: un 40 % de margen sobre venta y un 66,67 % de recargo sobre costo.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Setting a 30% Target Margin</div>
-          <p>For a ₹700 unit cost, achieving a true 30% margin requires Selling Price = ₹700 ÷ (1 − 0.30) = ₹1,000 (not ₹910).</p>
+          <div class="sc-ai-example-title">Ejemplo 2: Fijar un margen objetivo del 30 %</div>
+          <p>Con un costo de 700 $, lograr un 30 % de margen real exige vender a 700 ÷ (1 − 0,30) = 1.000 $ (y no 910 $).</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/discount-calculator/" class="sc-ai-guide-pill">Discount Calculator →</a><a href="/gst-calculator/" class="sc-ai-guide-pill">GST Calculator →</a><a href="/quotation-generator/" class="sc-ai-guide-pill">Quotation Generator →</a>
-      
-        <a href="/blog/how-emi-and-loan-prepayment-work/" class="sc-ai-guide-pill">EMI & Prepayment Guide →</a>
-        <a href="/blog/new-vs-old-tax-regime-fy-2025-26/" class="sc-ai-guide-pill">Tax Regime Comparison →</a>
+        <span class="sc-ai-guides-label">Guías útiles y herramientas relacionadas:</span>
+        <a href="/blog/how-emi-and-loan-prepayment-work/" class="sc-ai-guide-pill">Guía financiera →</a><a href="/es/calculadora-cuota-prestamo/" class="sc-ai-guide-pill">Calculadora de préstamos →</a><a href="/es/creador-de-presupuestos-gratis/" class="sc-ai-guide-pill">Creador de presupuestos →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Herramientas relacionadas:">
         <span class="sc-ai-guides-label">Herramientas relacionadas:</span>
         <a href="/es/calculadora-cuota-prestamo/" class="sc-ai-guide-pill">Calculadora de préstamo →</a><a href="/es/comprimir-imagen-menos-de-50kb/" class="sc-ai-guide-pill">Comprimir imagen < 50KB →</a><a href="/es/comprimir-imagen-menos-de-20kb/" class="sc-ai-guide-pill">Comprimir imagen < 20KB →</a><a href="/es/convertir-jpg-a-webp-sin-subir/" class="sc-ai-guide-pill">Convertir JPG a WebP →</a>
@@ -332,27 +328,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Calculator</h2>
+      <h2 id="secInstructionsTitle">Cómo usar esta herramienta</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Choose Pricing Mode</h3>
-      <p>Pick "Cost + Selling Price" to audit existing pricing, or "Cost + Target Margin %" to set a profitable selling price.</p>
+      <h3>Elige el modo de cálculo</h3>
+      <p>Selecciona «Costo + Precio de venta» o «Costo + Margen objetivo %».</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Enter Product Cost & Price/Target</h3>
-      <p>Input your unit cost and either your selling price or desired profit margin %.</p>
+      <h3>Introduce costo y precio o margen</h3>
+      <p>Escribe el costo unitario junto al precio de venta o el porcentaje de margen deseado.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Compare Margin vs. Markup</h3>
-      <p>See Gross Profit, Profit Margin %, Markup %, Cost vs. Profit bar, and step-by-step equations immediately.</p>
+      <h3>Compara margen y recargo</h3>
+      <p>Consulta al instante beneficio bruto, margen %, recargo % y fórmulas paso a paso.</p>
     </div>
-  
       </div>
     </section>
 
@@ -366,44 +358,39 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Preguntas frecuentes</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>What is the difference between Profit Margin and Markup?</summary>
-      <p>Profit Margin is profit divided by Selling Price: (Profit ÷ Selling) × 100. Markup is profit divided by Cost Price: (Profit ÷ Cost) × 100.</p>
+      <summary>¿Cuál es la diferencia entre Margen % y Markup %?</summary>
+      <p>El margen divide el beneficio entre el precio de venta, mientras el markup lo divide entre el coste.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>How do I find Selling Price from Cost and Target Margin %?</summary>
-      <p>Use Selling Price = Cost ÷ (1 − Target Margin %). For example, ₹600 cost at 40% margin requires ₹600 ÷ 0.60 = ₹1,000 selling price.</p>
+    <details class="tool-faq-item">
+      <summary>¿Es totalmente gratis usar esta calculadora?</summary>
+      <p>Sí, todas las calculadoras de JapiKit son 100 % gratuitas para siempre.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Why is Markup always higher than Profit Margin?</summary>
-      <p>Because Cost is smaller than Selling Price (for profitable items), dividing the same profit by a smaller base produces a higher markup percentage.</p>
+    <details class="tool-faq-item">
+      <summary>¿Se guardan mis precios o costes en JapiKit?</summary>
+      <p>No, todas las operaciones se ejecutan localmente en tu dispositivo.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can e-commerce and retail sellers use this for SKU pricing?</summary>
-      <p>Yes. Switch between INR, USD, EUR, or GBP to price products, wholesale quotes, and agency retainers accurately.</p>
+    <details class="tool-faq-item">
+      <summary>¿Conviene usar precios sin IVA?</summary>
+      <p>Sí, calcula preferiblemente sobre importes netos antes de impuestos.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Herramientas y guías relacionadas de JapiKit</h2>
       <div class="tools-grid">
         
     <a href="/discount-calculator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🏷️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Discount Calculator</h3>
-        <p>Compute instant savings, stacked discounts, optional tax & final price.</p>
+        <h3 style="margin-top:12px;">Calculadora de descuentos</h3>
+        <p>Calcula ahorro real, descuentos acumulados, impuestos y precio final.</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -412,10 +399,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">💰</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Salary Calculator</h3>
-        <p>Convert Annual CTC to Monthly In-Hand Pay with Basic, HRA, PF & tax.</p>
+        <h3 style="margin-top:12px;">Calculadora de salario</h3>
+        <p>Convierte salario bruto anual en sueldo neto mensual con desglose.</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -424,10 +411,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🎂</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Age Calculator</h3>
-        <p>Find exact age in years, months, days, total weeks & next birthday countdown.</p>
+        <h3 style="margin-top:12px;">Calculadora de edad</h3>
+        <p>Calcula tu edad exacta en años, meses, días y cuenta atrás de cumpleaños.</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -436,10 +423,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📋</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Loan Calculator</h3>
-        <p>Compute monthly payments, payoff schedule & extra monthly prepayment savings.</p>
+        <h3 style="margin-top:12px;">Calculadora de préstamos</h3>
+        <p>Calcula cuotas mensuales, amortización y ahorro por pagos extra.</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -447,12 +434,12 @@
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Guías populares de JapiKit:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Guía de facturas →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Guía de códigos QR →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Guía de PDF y fotos privadas →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Guía de cuotas y márgenes →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Calculadora de notas y % →</a>
       </div>
     </section>
 

@@ -240,9 +240,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/es/">Home</a>
+      <a href="/es/">Inicio</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Herramientas</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">Redimensionar imagen sin subir</span>
     </nav>
@@ -254,46 +254,46 @@
         <p>Ajusta el ancho, alto o escala porcentual de tus imágenes dentro del navegador manteniendo la proporción y sin subir archivos.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % en tu navegador</span>
+        <span class="tool-trust-badge">✓ Cero subidas al servidor</span>
+        <span class="tool-trust-badge">✓ 14 idiomas</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Image Resizer Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Image Resizer Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. Sube o arrastra tus archivos</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="image/*"  aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">🖼️</div>
-        <div class="sc-dropzone-title">Drop your file here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">Arrastra tu archivo aquí o haz clic para buscar</div>
+        <div class="sc-dropzone-sub">Procesado 100 % en tu navegador — nunca se sube a ningún servidor</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 Procesamiento 100 % local — tus archivos nunca salen de tu dispositivo</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Probar ejemplo</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. Resize Mode &amp; Dimensions</span></div>
+      <div class="tool-section-label"><span>2. Modo y dimensiones</span></div>
       <div class="t-field">
         <input type="hidden" id="resizeMode" value="px" />
         <div class="calc-seg-group" role="group" aria-label="Resize Mode">
-          <button type="button" class="calc-seg-btn active" data-target="resizeMode" data-val="px" aria-pressed="true">Pixels (W × H)</button>
-          <button type="button" class="calc-seg-btn" data-target="resizeMode" data-val="pct" aria-pressed="false">Percentage (%)</button>
+          <button type="button" class="calc-seg-btn active" data-target="resizeMode" data-val="px" aria-pressed="true">Píxeles (Ancho × Alto)</button>
+          <button type="button" class="calc-seg-btn" data-target="resizeMode" data-val="pct" aria-pressed="false">Porcentaje (%)</button>
         </div>
       </div>
       <div id="wrapResizePx">
         <div class="t-row">
-          <div class="t-field"><label for="resizeW">Width (px)</label><input type="number" id="resizeW" value="720" min="1" max="6000" /></div>
-          <div class="t-field"><label for="resizeH">Height (px)</label><input type="number" id="resizeH" value="540" min="1" max="6000" /></div>
+          <div class="t-field"><label for="resizeW">Ancho (px)</label><input type="number" id="resizeW" value="720" min="1" max="6000" /></div>
+          <div class="t-field"><label for="resizeH">Alto (px)</label><input type="number" id="resizeH" value="540" min="1" max="6000" /></div>
         </div>
-        <label class="t-check-item" style="margin-bottom:12px;"><input type="checkbox" id="lockAspect" checked /><span>Lock Aspect Ratio (prevent stretching)</span></label>
+        <label class="t-check-item" style="margin-bottom:12px;"><input type="checkbox" id="lockAspect" checked /><span>Bloquear proporción (evitar deformación)</span></label>
       </div>
       <div id="wrapResizePct" style="display:none;">
         <div class="t-field">
-          <label for="resizePct">Scale Percentage</label>
+          <label for="resizePct">Porcentaje de escala</label>
           <div class="sc-range-row">
             <input type="range" id="resizePct" min="10" max="200" value="50" data-val-id="resizePctVal" data-suffix="%" />
             <span class="sc-range-val" id="resizePctVal">50%</span>
@@ -301,7 +301,7 @@
         </div>
       </div>
       <div class="t-field">
-        <label for="resizeFormat">Export Format</label>
+        <label for="resizeFormat">Formato de salida</label>
         <select id="resizeFormat">
           <option value="image/png" selected>PNG (.png)</option>
           <option value="image/jpeg">JPG (.jpg)</option>
@@ -316,8 +316,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Descargar</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reiniciar</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -326,25 +326,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Image Resizer &amp; Aspect-Ratio Lock</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Acerca del redimensionador de imágenes y bloqueo de proporción</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Local • Sin subir archivos</span>
       </div>
-      <p class="sc-ai-def">JapiKit Image Resizer scales photos to exact pixel dimensions or percentage ratios with optional aspect-ratio lock and live Before/After preview—all processed locally inside your browser with zero uploads.</p>
+      <p class="sc-ai-def">El redimensionador de imágenes de JapiKit ajusta fotos a dimensiones exactas en píxeles o porcentaje con bloqueo de proporción y vista previa antes/después en vivo, procesado 100 % en tu navegador sin subir archivos.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Social Media &amp; Blog Thumbnails</div>
-          <p>Resize a 4000×3000 camera shot to exactly 1200×630 px for Open Graph previews or 1080×1080 px for Instagram posts.</p>
+          <div class="sc-ai-example-title">Ejemplo 1: Imágenes para redes sociales y blog</div>
+          <p>Redimensiona una foto de cámara de 4000×3000 exactamente a 1200×630 px para portadas web o 1080×1080 px para Instagram.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Signature &amp; Form Upload Dimensions</div>
-          <p>Resize a scanned signature to 200×80 px and apply the ≤ 20 KB preset for instant portal compliance.</p>
+          <div class="sc-ai-example-title">Ejemplo 2: Firmas y fotos para formularios</div>
+          <p>Ajusta una firma escaneada a 200×80 px y descárgala al instante en formato ligero compatible con cualquier portal.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Browser Image Tools Privacy Guide →</a><a href="/image-compressor/" class="sc-ai-guide-pill">Image Compressor →</a><a href="/png-to-jpg-converter/" class="sc-ai-guide-pill">PNG to JPG Converter →</a>
+        <span class="sc-ai-guides-label">Guías útiles y herramientas relacionadas:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Guía de privacidad para imágenes →</a><a href="/es/comprimir-imagen-menos-de-50kb/" class="sc-ai-guide-pill">Comprimir bajo 50 KB →</a><a href="/es/convertir-jpg-a-webp-sin-subir/" class="sc-ai-guide-pill">Convertir JPG / WebP →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Herramientas relacionadas:">
         <span class="sc-ai-guides-label">Herramientas relacionadas:</span>
         <a href="/es/convertir-jpg-a-pdf-sin-subir/" class="sc-ai-guide-pill">Convertir JPG a PDF →</a><a href="/es/dividir-pdf-sin-subir-archivos/" class="sc-ai-guide-pill">Dividir PDF sin subir →</a><a href="/es/creador-de-presupuestos-gratis/" class="sc-ai-guide-pill">Creador de presupuestos →</a><a href="/es/generador-factura-proforma-gratis/" class="sc-ai-guide-pill">Factura proforma gratis →</a>
@@ -352,27 +351,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">Cómo usar esta herramienta</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Upload or Drag Your Image</h3>
-      <p>Drop any image into the box—JapiKit automatically reads its exact original pixel dimensions.</p>
+      <h3>Sube o arrastra tu imagen</h3>
+      <p>Arrastra cualquier foto al recuadro: JapiKit detecta sus dimensiones originales al instante.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Choose Pixels or Percentage Scale</h3>
-      <p>Enter target Width/Height (with Aspect Ratio Lock) or switch to Percentage mode to scale cleanly.</p>
+      <h3>Elige píxeles o porcentaje</h3>
+      <p>Introduce ancho y alto (con proporción bloqueada) o usa el deslizador porcentual.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Pick Output Format & Download</h3>
-      <p>Select PNG, JPG, or WebP, verify the live resized preview, and download immediately.</p>
+      <h3>Selecciona formato y descarga</h3>
+      <p>Elige PNG, JPG o WebP, comprueba el resultado en vivo y descárgalo gratis.</p>
     </div>
-  
       </div>
     </section>
 
@@ -386,93 +381,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Preguntas frecuentes</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>How does Aspect Ratio Lock work?</summary>
-      <p>When enabled, editing Width automatically recalculates Height proportionally (and vice versa) so your image never stretches or distorts.</p>
+      <summary>¿Se mantiene la proporción original de la imagen?</summary>
+      <p>Sí, manteniendo activa la casilla de relación de aspecto evitarás distorsiones.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I resize an image by 50% without calculating pixels?</summary>
-      <p>Yes. Switch the top toggle to Percentage (%) and drag the scale slider to 50% or any exact percentage.</p>
+    <details class="tool-faq-item">
+      <summary>¿Mis fotos salen de mi dispositivo?</summary>
+      <p>No. Todo el escalado ocurre 100 % en el navegador sin subidas externas.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>What formats can I export?</summary>
-      <p>Download your resized image as crisp PNG, lightweight JPG, or modern WebP.</p>
+    <details class="tool-faq-item">
+      <summary>¿Puedo exportar en JPG, PNG o WebP?</summary>
+      <p>Sí, selecciona el formato de salida antes de descargar.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Is there any watermark added to resized photos?</summary>
-      <p>Never—your resized image downloads completely clean.</p>
+    <details class="tool-faq-item">
+      <summary>¿Puedo redimensionar varias imágenes a la vez?</summary>
+      <p>Sí: 3 gratis, hasta 25 con Solo Pro ($7) y 50 con Agency ($19).</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Herramientas y guías relacionadas de JapiKit</h2>
       <div class="tools-grid">
         
     <a href="/passport-photo-maker/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🪪</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Passport Photo Maker</h3>
-        <p>Create 35×45mm or 2×2in passport photos & printable 4×6 sheets.</p>
+        <h3 style="margin-top:12px;">Fotos tamaño pasaporte</h3>
+        <p>Crea fotos de 35×45 mm o 2×2 pulgadas y hojas listas para imprimir.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/png-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🔄</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">PNG to JPG Converter</h3>
-        <p>Convert transparent PNGs to JPG with custom background fill & quality.</p>
+        <h3 style="margin-top:12px;">Convertidor PNG a JPG</h3>
+        <p>Convierte PNG transparentes a JPG con color de fondo y calidad a medida.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/image-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Image to JPG Converter</h3>
-        <p>Convert WebP, PNG, BMP or GIF images to universal JPG in seconds.</p>
+        <h3 style="margin-top:12px;">Convertidor de imagen a JPG</h3>
+        <p>Transforma archivos WebP, PNG, BMP o GIF a JPG universal al instante.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/jpg-to-pdf-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">JPG to PDF Converter</h3>
-        <p>Combine multiple JPG/JPEG images into a clean A4 PDF with margins.</p>
+        <h3 style="margin-top:12px;">Convertidor JPG a PDF</h3>
+        <p>Une varias fotos JPG en un PDF A4 limpio con márgenes personalizados.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Guías populares de JapiKit:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Guía de facturas →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Guía de códigos QR →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Guía de PDF y fotos privadas →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Guía de cuotas y márgenes →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Calculadora de notas y % →</a>
       </div>
     </section>
 

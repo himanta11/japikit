@@ -240,9 +240,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/es/">Home</a>
+      <a href="/es/">Inicio</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Herramientas</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">Comprimir imagen menos de 50KB</span>
     </nav>
@@ -254,41 +254,41 @@
         <p>Reduce fotos tipo carné y escaneos por debajo de 50KB dentro de tu navegador con privacidad total y cero subidas al servidor.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % en tu navegador</span>
+        <span class="tool-trust-badge">✓ Cero subidas al servidor</span>
+        <span class="tool-trust-badge">✓ 14 idiomas</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Image Compressor Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Image Compressor Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. Sube o arrastra tus archivos</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="image/jpeg,image/png,image/webp,image/*"  aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">🖼️</div>
-        <div class="sc-dropzone-title">Drop your file here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">Arrastra tu archivo aquí o haz clic para buscar</div>
+        <div class="sc-dropzone-sub">Procesado 100 % en tu navegador — nunca se sube a ningún servidor</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 Procesamiento 100 % local — tus archivos nunca salen de tu dispositivo</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Probar ejemplo</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. Compression Settings</span></div>
+      <div class="tool-section-label"><span>2. Ajustes de compresión</span></div>
       <div class="t-field">
-        <label for="imgQuality">Compression Quality</label>
+        <label for="imgQuality">Calidad de compresión</label>
         <div class="sc-range-row">
           <input type="range" id="imgQuality" min="10" max="100" value="75" data-val-id="imgQualityVal" data-suffix="%" />
           <span class="sc-range-val" id="imgQualityVal">75%</span>
         </div>
       </div>
       <div class="t-field">
-        <label for="imgFormat">Output Format</label>
+        <label for="imgFormat">Formato de salida</label>
         <select id="imgFormat">
           <option value="image/jpeg" selected>JPEG (.jpg) — Universal</option>
-          <option value="image/webp">WebP (.webp) — Smallest Size</option>
+          <option value="image/webp">WebP (.webp) — Menor peso</option>
         </select>
       </div>
     
@@ -299,8 +299,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Descargar</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reiniciar</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -309,25 +309,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Image Compressor (Before/After &amp; Exact KB Targets)</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Acerca de comprimir imágenes a menos de 50 KB</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Local • Sin subir archivos</span>
       </div>
-      <p class="sc-ai-def">JapiKit Image Compressor reduces JPG and WebP file sizes using HTML5 Canvas directly in your browser with a live side-by-side Before/After preview. Optional Pro presets hit exact exam/government portal caps (≤ 20 KB, 50 KB, 100 KB, 200 KB) and 300 DPI metadata.</p>
+      <p class="sc-ai-def">El compresor de JapiKit reduce el peso de archivos JPG, PNG y WebP por debajo de 50 KB con HTML5 Canvas directamente en tu navegador y vista previa en tiempo real, sin enviar tus fotos a ningún servidor.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Indian Exam Portal Photo (≤ 50 KB)</div>
-          <p>Upload a 450 KB portrait photo, tap the ≤ 50 KB preset, and watch binary-search compression shrink it below 50 KB automatically while preserving visual clarity.</p>
+          <div class="sc-ai-example-title">Ejemplo 1: Foto para formularios y trámites (≤ 50 KB)</div>
+          <p>Sube una foto de 450 KB y ajústala por debajo de 50 KB conservando nitidez para portales oficiales o solicitudes.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Faster Website &amp; E-Commerce Images</div>
-          <p>Convert heavy product photos to WebP at 75% quality to cut page weight by 50–70% with immediate side-by-side quality verification.</p>
+          <div class="sc-ai-example-title">Ejemplo 2: Imágenes web más rápidas</div>
+          <p>Convierte fotos pesadas a WebP al 75 % de calidad para ahorrar entre un 50 % y un 70 % de peso.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Private Browser Image Compression Guide →</a><a href="/image-resizer/" class="sc-ai-guide-pill">Image Resizer →</a><a href="/passport-photo-maker/" class="sc-ai-guide-pill">Passport Photo Maker →</a>
+        <span class="sc-ai-guides-label">Guías útiles y herramientas relacionadas:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Guía de compresión privada →</a><a href="/es/comprimir-imagen-menos-de-20kb/" class="sc-ai-guide-pill">Comprimir bajo 20 KB →</a><a href="/es/redimensionar-imagen-sin-subir/" class="sc-ai-guide-pill">Redimensionar imagen →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Herramientas relacionadas:">
         <span class="sc-ai-guides-label">Herramientas relacionadas:</span>
         <a href="/es/comprimir-imagen-menos-de-20kb/" class="sc-ai-guide-pill">Comprimir imagen < 20KB →</a><a href="/es/convertir-jpg-a-webp-sin-subir/" class="sc-ai-guide-pill">Convertir JPG a WebP →</a><a href="/es/redimensionar-imagen-sin-subir/" class="sc-ai-guide-pill">Redimensionar imagen →</a><a href="/es/convertir-jpg-a-pdf-sin-subir/" class="sc-ai-guide-pill">Convertir JPG a PDF →</a>
@@ -335,27 +334,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">Cómo usar esta herramienta</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Drop a JPG, PNG, or WebP Image</h3>
-      <p>Drag and drop your image into the upload area or click Try Sample for an instant demo.</p>
+      <h3>Sube una imagen JPG, PNG o WebP</h3>
+      <p>Arrastra tu foto a la zona de carga o haz clic en Probar ejemplo.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Adjust Quality & Output Format</h3>
-      <p>Slide quality from 10% to 100% and choose JPG or WebP while watching compressed file size update live.</p>
+      <h3>Ajusta calidad y formato</h3>
+      <p>Mueve el control de 10 % a 100 % y elige JPG o WebP viendo el peso en KB al momento.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Compare & Download</h3>
-      <p>Inspect original vs. compressed KB/MB and percentage saved, then click Download Result.</p>
+      <h3>Compara y descarga</h3>
+      <p>Comprueba el peso original frente al comprimido y descarga el archivo limpio.</p>
     </div>
-  
       </div>
     </section>
 
@@ -369,93 +364,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Preguntas frecuentes</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>What quality setting gives the best balance of size and clarity?</summary>
-      <p>Between 70% and 82% usually delivers 50%–75% smaller files while remaining visually sharp for web, email, and WhatsApp.</p>
+      <summary>¿Cómo garantiza JapiKit menos de 50KB?</summary>
+      <p>El motor local ajusta automáticamente la compresión JPEG hasta situar el archivo por debajo de 50KB.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Should I choose WebP or JPG?</summary>
-      <p>WebP typically produces 20%–35% smaller files than JPG at similar visual quality, while JPG offers universal compatibility everywhere.</p>
+    <details class="tool-faq-item">
+      <summary>¿Se suben mis fotos a internet?</summary>
+      <p>No. Todo ocurre 100 % en local dentro de tu navegador sin enviar datos externos.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Does compressing change image pixel dimensions?</summary>
-      <p>No—your original width and height are preserved while encoding weight is reduced.</p>
+    <details class="tool-faq-item">
+      <summary>¿Funciona con imágenes PNG transparentes?</summary>
+      <p>Sí, las convierte limpiamente sobre fondo blanco al aplicar el objetivo en KB.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Are my photos uploaded anywhere?</summary>
-      <p>Never. Compression runs 100% inside your browser Canvas.</p>
+    <details class="tool-faq-item">
+      <summary>¿Es gratis comprimir imágenes a menos de 50KB?</summary>
+      <p>Sí, es gratis para uso individual; Solo Pro ($7) y Agency ($19) amplían la cola por lotes.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Herramientas y guías relacionadas de JapiKit</h2>
       <div class="tools-grid">
         
     <a href="/image-resizer/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📐</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Image Resizer</h3>
-        <p>Resize images by pixels or % with aspect-ratio lock & format choice.</p>
+        <h3 style="margin-top:12px;">Redimensionar imagen</h3>
+        <p>Cambia el tamaño en píxeles o porcentaje manteniendo la proporción.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/passport-photo-maker/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🪪</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Passport Photo Maker</h3>
-        <p>Create 35×45mm or 2×2in passport photos & printable 4×6 sheets.</p>
+        <h3 style="margin-top:12px;">Fotos tamaño pasaporte</h3>
+        <p>Crea fotos de 35×45 mm o 2×2 pulgadas y hojas listas para imprimir.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/png-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🔄</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">PNG to JPG Converter</h3>
-        <p>Convert transparent PNGs to JPG with custom background fill & quality.</p>
+        <h3 style="margin-top:12px;">Convertidor PNG a JPG</h3>
+        <p>Convierte PNG transparentes a JPG con color de fondo y calidad a medida.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/image-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Image to JPG Converter</h3>
-        <p>Convert WebP, PNG, BMP or GIF images to universal JPG in seconds.</p>
+        <h3 style="margin-top:12px;">Convertidor de imagen a JPG</h3>
+        <p>Transforma archivos WebP, PNG, BMP o GIF a JPG universal al instante.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Guías populares de JapiKit:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Guía de facturas →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Guía de códigos QR →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Guía de PDF y fotos privadas →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Guía de cuotas y márgenes →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Calculadora de notas y % →</a>
       </div>
     </section>
 

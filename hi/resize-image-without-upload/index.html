@@ -240,9 +240,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/hi/">Home</a>
+      <a href="/hi/">होम</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">सभी टूल्स</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">इमेज रीसाइज़ (No Upload)</span>
     </nav>
@@ -254,46 +254,46 @@
         <p>अपनी फोटो की चौड़ाई, ऊंचाई या प्रतिशत अपने ब्राउज़र में ही बदलें—आस्पेक्ट रेशियो लॉक के साथ बिना किसी सर्वर अपलोड के।</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100% ब्राउज़र-आधारित</span>
+        <span class="tool-trust-badge">✓ शून्य सर्वर अपलोड</span>
+        <span class="tool-trust-badge">✓ 14 भाषाएँ</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Image Resizer Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Image Resizer Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. फ़ाइल अपलोड करें या यहाँ छोड़ें</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="image/*"  aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">🖼️</div>
-        <div class="sc-dropzone-title">Drop your file here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">अपनी फ़ाइल यहाँ छोड़ें या चुनने के लिए क्लिक करें</div>
+        <div class="sc-dropzone-sub">100% आपके ब्राउज़र में प्रोसेस — सर्वर पर कभी अपलोड नहीं</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% लोकल ब्राउज़र प्रोसेसिंग — फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ सैंपल आज़माएँ</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. Resize Mode &amp; Dimensions</span></div>
+      <div class="tool-section-label"><span>2. रीसाइज़ मोड और आकार</span></div>
       <div class="t-field">
         <input type="hidden" id="resizeMode" value="px" />
         <div class="calc-seg-group" role="group" aria-label="Resize Mode">
-          <button type="button" class="calc-seg-btn active" data-target="resizeMode" data-val="px" aria-pressed="true">Pixels (W × H)</button>
-          <button type="button" class="calc-seg-btn" data-target="resizeMode" data-val="pct" aria-pressed="false">Percentage (%)</button>
+          <button type="button" class="calc-seg-btn active" data-target="resizeMode" data-val="px" aria-pressed="true">पिक्सेल (चौड़ाई × ऊँचाई)</button>
+          <button type="button" class="calc-seg-btn" data-target="resizeMode" data-val="pct" aria-pressed="false">प्रतिशत (%)</button>
         </div>
       </div>
       <div id="wrapResizePx">
         <div class="t-row">
-          <div class="t-field"><label for="resizeW">Width (px)</label><input type="number" id="resizeW" value="720" min="1" max="6000" /></div>
-          <div class="t-field"><label for="resizeH">Height (px)</label><input type="number" id="resizeH" value="540" min="1" max="6000" /></div>
+          <div class="t-field"><label for="resizeW">चौड़ाई (px)</label><input type="number" id="resizeW" value="720" min="1" max="6000" /></div>
+          <div class="t-field"><label for="resizeH">ऊँचाई (px)</label><input type="number" id="resizeH" value="540" min="1" max="6000" /></div>
         </div>
-        <label class="t-check-item" style="margin-bottom:12px;"><input type="checkbox" id="lockAspect" checked /><span>Lock Aspect Ratio (prevent stretching)</span></label>
+        <label class="t-check-item" style="margin-bottom:12px;"><input type="checkbox" id="lockAspect" checked /><span>आस्पेक्ट रेशियो लॉक करें (फ़ोटो खिंचेगी नहीं)</span></label>
       </div>
       <div id="wrapResizePct" style="display:none;">
         <div class="t-field">
-          <label for="resizePct">Scale Percentage</label>
+          <label for="resizePct">स्केल प्रतिशत</label>
           <div class="sc-range-row">
             <input type="range" id="resizePct" min="10" max="200" value="50" data-val-id="resizePctVal" data-suffix="%" />
             <span class="sc-range-val" id="resizePctVal">50%</span>
@@ -301,7 +301,7 @@
         </div>
       </div>
       <div class="t-field">
-        <label for="resizeFormat">Export Format</label>
+        <label for="resizeFormat">एक्सपोर्ट फ़ॉर्मेट</label>
         <select id="resizeFormat">
           <option value="image/png" selected>PNG (.png)</option>
           <option value="image/jpeg">JPG (.jpg)</option>
@@ -316,8 +316,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ डाउनलोड करें</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ रीसेट करें</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -326,25 +326,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Image Resizer &amp; Aspect-Ratio Lock</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">इमेज रीसाइज़र और आस्पेक्ट-रेशियो लॉक की जानकारी</h2>
+        <span class="sc-ai-privacy-tag">🔒 100% लोकल • शून्य सर्वर अपलोड</span>
       </div>
-      <p class="sc-ai-def">JapiKit Image Resizer scales photos to exact pixel dimensions or percentage ratios with optional aspect-ratio lock and live Before/After preview—all processed locally inside your browser with zero uploads.</p>
+      <p class="sc-ai-def">JapiKit इमेज रीसाइज़र फ़ोटो को बिना सर्वर अपलोड किए सीधे ब्राउज़र में सटीक पिक्सेल या प्रतिशत के अनुसार रीसाइज़ करता है और लाइव तुलना दिखाता है।</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Social Media &amp; Blog Thumbnails</div>
-          <p>Resize a 4000×3000 camera shot to exactly 1200×630 px for Open Graph previews or 1080×1080 px for Instagram posts.</p>
+          <div class="sc-ai-example-title">उदाहरण 1: सोशल मीडिया व ब्लॉग थंबनेल</div>
+          <p>4000×3000 की कैमरा फ़ोटो को Instagram पोस्ट के लिए 1080×1080 px या ब्लॉग बैनर के लिए 1200×630 px में बदलें।</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Signature &amp; Form Upload Dimensions</div>
-          <p>Resize a scanned signature to 200×80 px and apply the ≤ 20 KB preset for instant portal compliance.</p>
+          <div class="sc-ai-example-title">उदाहरण 2: सरकारी फ़ॉर्म फ़ोटो व हस्ताक्षर</div>
+          <p>स्कैन किए हस्ताक्षर को 200×80 px पर सेट करें और तुरंत साफ़ JPG या PNG फ़ाइल डाउनलोड करें।</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Browser Image Tools Privacy Guide →</a><a href="/image-compressor/" class="sc-ai-guide-pill">Image Compressor →</a><a href="/png-to-jpg-converter/" class="sc-ai-guide-pill">PNG to JPG Converter →</a>
+        <span class="sc-ai-guides-label">उपयोगी गाइड और संबंधित टूल्स:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">प्राइवेट ब्राउज़र इमेज गाइड →</a><a href="/hi/compress-image-under-50kb/" class="sc-ai-guide-pill">50KB से कम इमेज कंप्रेस →</a><a href="/hi/jpg-to-webp-converter-offline/" class="sc-ai-guide-pill">JPG / WebP कन्वर्टर →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="संबंधित हिंदी टूल्स:">
         <span class="sc-ai-guides-label">संबंधित हिंदी टूल्स:</span>
         <a href="/hi/jpg-to-pdf-without-upload/" class="sc-ai-guide-pill">JPG से PDF (बिना अपलोड) →</a><a href="/hi/split-pdf-pages-offline/" class="sc-ai-guide-pill">PDF पेज स्प्लिटर →</a><a href="/hi/free-quotation-maker-pdf/" class="sc-ai-guide-pill">मुफ़्त कोटेशन मेकर PDF →</a><a href="/hi/proforma-invoice-generator-free/" class="sc-ai-guide-pill">प्रोफार्मा इनवॉइस जनरेटर →</a>
@@ -352,27 +351,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">इस टूल का उपयोग कैसे करें</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Upload or Drag Your Image</h3>
-      <p>Drop any image into the box—JapiKit automatically reads its exact original pixel dimensions.</p>
+      <h3>अपनी इमेज अपलोड करें</h3>
+      <p>बॉक्स में कोई भी फ़ोटो डालें — JapiKit अपने आप उसका मूल पिक्सेल आकार पढ़ लेगा।</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Choose Pixels or Percentage Scale</h3>
-      <p>Enter target Width/Height (with Aspect Ratio Lock) or switch to Percentage mode to scale cleanly.</p>
+      <h3>पिक्सेल या प्रतिशत चुनें</h3>
+      <p>चौड़ाई/ऊँचाई भरें (आस्पेक्ट रेशियो लॉक के साथ) या प्रतिशत स्लाइडर चुनें।</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Pick Output Format & Download</h3>
-      <p>Select PNG, JPG, or WebP, verify the live resized preview, and download immediately.</p>
+      <h3>फ़ॉर्मेट चुनकर डाउनलोड करें</h3>
+      <p>PNG, JPG या WebP चुनें, लाइव प्रिव्यू देखें और तुरंत डाउनलोड करें।</p>
     </div>
-  
       </div>
     </section>
 
@@ -386,93 +381,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">अक्सर पूछे जाने वाले प्रश्न</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>How does Aspect Ratio Lock work?</summary>
-      <p>When enabled, editing Width automatically recalculates Height proportionally (and vice versa) so your image never stretches or distorts.</p>
+      <summary>क्या रीसाइज़ करने पर फोटो खिंच या दब तो नहीं जाएगी?</summary>
+      <p>Maintain Aspect Ratio चालू रखने पर चौड़ाई के साथ ऊंचाई अपने आप सही अनुपात में रहती है।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I resize an image by 50% without calculating pixels?</summary>
-      <p>Yes. Switch the top toggle to Percentage (%) and drag the scale slider to 50% or any exact percentage.</p>
+    <details class="tool-faq-item">
+      <summary>क्या मेरी फोटो सर्वर पर अपलोड होती है?</summary>
+      <p>नहीं, यह 100% लोकल ब्राउज़र में काम करता है।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>What formats can I export?</summary>
-      <p>Download your resized image as crisp PNG, lightweight JPG, or modern WebP.</p>
+    <details class="tool-faq-item">
+      <summary>क्या मैं आउटपुट को JPG, PNG या WebP में सेव कर सकता हूँ?</summary>
+      <p>हाँ, डाउनलोड से पहले आउटपुट फॉर्मेट चुन सकते हैं।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Is there any watermark added to resized photos?</summary>
-      <p>Never—your resized image downloads completely clean.</p>
+    <details class="tool-faq-item">
+      <summary>क्या बैच में कई फोटो एक साथ रीसाइज़ हो सकती हैं?</summary>
+      <p>हाँ—3 मुफ़्त, Solo Pro में 25 और Agency में 50 इमेज तक।</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">संबंधित JapiKit टूल्स और गाइड</h2>
       <div class="tools-grid">
         
     <a href="/passport-photo-maker/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🪪</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Passport Photo Maker</h3>
-        <p>Create 35×45mm or 2×2in passport photos & printable 4×6 sheets.</p>
+        <h3 style="margin-top:12px;">पासपोर्ट फ़ोटो मेकर</h3>
+        <p>35×45 mm या 2×2 इंच पासपोर्ट फ़ोटो और 4×6 प्रिंट शीट बनाएं।</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">टूल खोलें →</span>
     </a>
   
     <a href="/png-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🔄</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">PNG to JPG Converter</h3>
-        <p>Convert transparent PNGs to JPG with custom background fill & quality.</p>
+        <h3 style="margin-top:12px;">PNG से JPG कन्वर्टर</h3>
+        <p>पारदर्शी PNG को मनचाहे बैकग्राउंड रंग और क्वालिटी के साथ JPG में बदलें।</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">टूल खोलें →</span>
     </a>
   
     <a href="/image-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Image to JPG Converter</h3>
-        <p>Convert WebP, PNG, BMP or GIF images to universal JPG in seconds.</p>
+        <h3 style="margin-top:12px;">इमेज से JPG कन्वर्टर</h3>
+        <p>WebP, PNG, BMP या GIF फ़ाइलों को सेकंडों में JPG में बदलें।</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">टूल खोलें →</span>
     </a>
   
     <a href="/jpg-to-pdf-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">JPG to PDF Converter</h3>
-        <p>Combine multiple JPG/JPEG images into a clean A4 PDF with margins.</p>
+        <h3 style="margin-top:12px;">JPG से PDF कन्वर्टर</h3>
+        <p>कई JPG तस्वीरों को मार्जिन के साथ एक साफ A4 PDF में जोड़ें।</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">टूल खोलें →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">लोकप्रिय JapiKit गाइड:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST इनवॉइस गाइड →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR गाइड →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">प्राइवेट PDF व इमेज गाइड →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI और मार्जिन गाइड →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA से % कैलकुलेटर →</a>
       </div>
     </section>
 

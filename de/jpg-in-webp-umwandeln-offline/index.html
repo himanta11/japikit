@@ -240,9 +240,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/de/">Home</a>
+      <a href="/de/">Startseite</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Alle Tools</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">JPG in WebP umwandeln</span>
     </nav>
@@ -254,39 +254,39 @@
         <p>Wandeln Sie große JPG- und PNG-Grafiken lokal im Browser in platzsparende .webp-Dateien um – mit Qualitätsregler und null Uploads.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % Lokal im Browser</span>
+        <span class="tool-trust-badge">✓ Ohne Server-Upload</span>
+        <span class="tool-trust-badge">✓ 14 Sprachen</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Image to JPG Converter Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Image to JPG Converter Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. Datei hochladen oder ablegen</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="image/webp,image/png,image/bmp,image/gif,image/avif,image/*" multiple aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">🖼️</div>
-        <div class="sc-dropzone-title">Drop files here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">Dateien hierher ziehen oder zum Auswählen klicken</div>
+        <div class="sc-dropzone-sub">100 % lokal im Browser verarbeitet — kein Server-Upload</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100 % lokale Browser-Verarbeitung — Dateien verlassen Ihr Gerät nie</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Beispiel testen</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. WebP Output Settings</span></div>
+      <div class="tool-section-label"><span>2. Ausgabe-Einstellungen</span></div>
       <div class="t-row">
         <div class="t-field">
-          <label for="jpgQuality">WebP Quality</label>
+          <label for="jpgQuality">Qualität</label>
           <div class="sc-range-row">
             <input type="range" id="jpgQuality" min="40" max="100" value="90" data-val-id="jpgQualityVal" data-suffix="%" />
             <span class="sc-range-val" id="jpgQualityVal">90%</span>
           </div>
         </div>
         <div class="t-field">
-          <label for="jpgFillColor">Background Fill (for Alpha)</label>
+          <label for="jpgFillColor">Hintergrundfarbe (Transparenz)</label>
           <div class="sc-color-row">
             <input type="color" id="jpgFillColor" value="#ffffff" />
             <span style="font-size:12.5px; color:var(--text-secondary, #475569);">White default</span>
@@ -301,8 +301,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Herunterladen</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Zurücksetzen</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -311,25 +311,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Universal Image to JPG Converter</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Über den JPG- &amp; WebP-Bildkonverter (Offline)</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Lokal • Ohne Server-Upload</span>
       </div>
-      <p class="sc-ai-def">JapiKit Image to JPG Converter transforms modern WebP, PNG, BMP, and GIF files into universally compatible JPG images strictly inside your browser with live Before/After comparison and zero file uploads.</p>
+      <p class="sc-ai-def">Der JapiKit Bildkonverter wandelt moderne WebP-, PNG-, BMP- und GIF-Dateien direkt im Browser in kompatible JPG- oder WebP-Bilder um – mit Vorher/Nachher-Vergleich und ohne Server-Upload.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: WebP to Standard JPG Conversion</div>
-          <p>Turn downloaded .webp images into standard .jpg files so older desktop apps, Word documents, and government portals open them seamlessly.</p>
+          <div class="sc-ai-example-title">Beispiel 1: WebP in universelles JPG umwandeln</div>
+          <p>Konvertieren Sie heruntergeladene .webp-Dateien in Standard-.jpg, damit ältere Programme, Word oder Portale sie problemlos öffnen.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Batch Photo Format Standardization</div>
-          <p>Drop mixed PNG and WebP product photos into the queue and export uniform JPGs at consistent quality in seconds.</p>
+          <div class="sc-ai-example-title">Beispiel 2: Mehrere Formate vereinheitlichen</div>
+          <p>Ziehen Sie gemischte PNG- und WebP-Fotos in die Warteschlange und exportieren Sie in Sekunden einheitliche Dateien.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Private Browser Image Guide →</a><a href="/png-to-jpg-converter/" class="sc-ai-guide-pill">PNG to JPG Converter →</a><a href="/jpg-to-pdf-converter/" class="sc-ai-guide-pill">JPG to PDF Converter →</a>
+        <span class="sc-ai-guides-label">Hilfreiche Anleitungen &amp; verwandte Tools:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Datenschutz-Bildguide →</a><a href="/de/bild-groesse-aendern-ohne-upload/" class="sc-ai-guide-pill">Bildgröße ändern →</a><a href="/de/jpg-in-pdf-umwandeln-ohne-upload/" class="sc-ai-guide-pill">JPG in PDF umwandeln →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Verwandte deutsche Tools:">
         <span class="sc-ai-guides-label">Verwandte deutsche Tools:</span>
         <a href="/de/bild-groesse-aendern-ohne-upload/" class="sc-ai-guide-pill">Bildgröße ändern (Offline) →</a><a href="/de/jpg-in-pdf-umwandeln-ohne-upload/" class="sc-ai-guide-pill">JPG in PDF ohne Upload →</a><a href="/de/pdf-seiten-trennen-offline/" class="sc-ai-guide-pill">PDF Seiten trennen (Offline) →</a><a href="/de/angebot-erstellen-kostenlos-pdf/" class="sc-ai-guide-pill">Angebot erstellen (PDF) →</a>
@@ -337,27 +336,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">So funktioniert dieses Tool</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Upload Any Supported Image</h3>
-      <p>Drag and drop WebP, PNG, BMP, GIF, or AVIF images into the upload dropzone.</p>
+      <h3>Beliebiges Bild hochladen</h3>
+      <p>Ziehen Sie WebP-, PNG-, BMP-, GIF- oder AVIF-Dateien in das Upload-Feld.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Tune JPG Quality & Fill Color</h3>
-      <p>Adjust JPG output quality (40%–100%) and background color for transparent formats.</p>
+      <h3>Qualität &amp; Hintergrund einstellen</h3>
+      <p>Stellen Sie die Ausgabequalität (40 %–100 %) und die Hintergrundfarbe für Transparenz ein.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Download Universal .JPG</h3>
-      <p>Inspect the converted image preview and download your ready-to-use .jpg file instantly.</p>
+      <h3>Konvertiertes Bild herunterladen</h3>
+      <p>Prüfen Sie die Vorschau und laden Sie die fertige Datei sofort herunter.</p>
     </div>
-  
       </div>
     </section>
 
@@ -371,93 +366,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Häufig gestellte Fragen</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>Which input image formats are supported?</summary>
-      <p>Any format your browser decodes—including WebP, PNG, BMP, GIF, AVIF, SVG, and JPEG.</p>
+      <summary>Wie viel Speicherplatz spart WebP gegenüber JPG?</summary>
+      <p>Typischerweise 25 % bis 45 % bei visuell gleicher Bildqualität.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Why convert WebP or PNG to JPG?</summary>
-      <p>Many government portals, job forms, and legacy apps require standard .jpg files with small KB sizes.</p>
+    <details class="tool-faq-item">
+      <summary>Funktioniert die Umwandlung wirklich ohne Upload?</summary>
+      <p>Ja, nach dem Seitenaufruf konvertiert Ihr Browser alles offline im RAM.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I batch convert several images?</summary>
-      <p>Yes. Drag multiple images into the queue and download all converted .jpg files cleanly.</p>
+    <details class="tool-faq-item">
+      <summary>Wird WebP von allen modernen Browsern unterstützt?</summary>
+      <p>Ja, Chrome, Safari, Edge, Firefox sowie iOS und Android unterstützen WebP nativ.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Do my images leave my computer?</summary>
-      <p>Never—conversion is 100% browser-based.</p>
+    <details class="tool-faq-item">
+      <summary>Kann ich mehrere Dateien auf einmal umwandeln?</summary>
+      <p>Kostenlos bis 3 Bilder, mit Solo Pro (7 $) bis 25 und mit Agency (19 $) bis 50.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Weitere JapiKit-Tools &amp; Anleitungen</h2>
       <div class="tools-grid">
         
     <a href="/jpg-to-pdf-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🖼️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">JPG to PDF Converter</h3>
-        <p>Combine multiple JPG/JPEG images into a clean A4 PDF with margins.</p>
+        <h3 style="margin-top:12px;">JPG zu PDF Konverter</h3>
+        <p>Mehrere JPG-Fotos lokal und mit Wunschrand zu einem sauberen A4-PDF verbinden.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/pdf-merger/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📎</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Merger</h3>
-        <p>Combine and reorder multiple PDF files into one merged PDF locally.</p>
+        <h3 style="margin-top:12px;">PDF zusammenfügen</h3>
+        <p>Mehrere PDF-Dateien direkt im Browser sortieren und zu einem PDF verbinden.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/pdf-compressor/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🗜️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Compressor</h3>
-        <p>Optimize and compress PDF size in-browser with before/after stats.</p>
+        <h3 style="margin-top:12px;">PDF komprimieren</h3>
+        <p>PDF-Dateigröße lokal im Browser mit Vorher/Nachher-Vergleich verkleinern.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/pdf-splitter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">✂️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Splitter</h3>
-        <p>Extract specific page numbers or ranges into a new clean PDF.</p>
+        <h3 style="margin-top:12px;">PDF teilen</h3>
+        <p>Einzelne Seiten oder Seitenbereiche sauber als neues PDF extrahieren.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Beliebte JapiKit-Anleitungen:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Rechnungs-Leitfaden →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Zahlungs-QR-Anleitung →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Datenschutz-PDF &amp; Bild-Guide →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Kredit- &amp; Margen-Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Noten- &amp; Prozent-Rechner →</a>
       </div>
     </section>
 

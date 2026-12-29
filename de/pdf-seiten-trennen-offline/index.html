@@ -239,9 +239,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/de/">Home</a>
+      <a href="/de/">Startseite</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Alle Tools</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">PDF-Seiten trennen</span>
     </nav>
@@ -253,38 +253,38 @@
         <p>Extrahieren Sie gezielte Seitennummern oder Bereiche aus großen PDF-Dokumenten direkt im Browser – sicher und ohne Cloud-Upload.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % Lokal im Browser</span>
+        <span class="tool-trust-badge">✓ Ohne Server-Upload</span>
+        <span class="tool-trust-badge">✓ 14 Sprachen</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="PDF Splitter Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="PDF Splitter Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. Datei hochladen oder ablegen</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="application/pdf,.pdf"  aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">📄</div>
-        <div class="sc-dropzone-title">Drop your file here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">Datei hierher ziehen oder zum Auswählen klicken</div>
+        <div class="sc-dropzone-sub">100 % lokal im Browser verarbeitet — kein Server-Upload</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100 % lokale Browser-Verarbeitung — Dateien verlassen Ihr Gerät nie</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Beispiel testen</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. Pages to Extract</span></div>
+      <div class="tool-section-label"><span>2. Seiten auswählen</span></div>
       <div class="t-field">
-        <label for="splitRange">Page Numbers / Ranges (e.g., 1-2, 4)</label>
+        <label for="splitRange">Seitenzahlen / Bereiche (z. B. 1-2, 4)</label>
         <input type="text" id="splitRange" value="1-2" placeholder="e.g., 1-2, 4" />
       </div>
       <div class="calc-slab-pills" style="margin-top:4px;">
-        <button type="button" class="calc-slab-pill" data-split-preset="first">First Half</button>
-        <button type="button" class="calc-slab-pill" data-split-preset="odd">Odd Pages</button>
-        <button type="button" class="calc-slab-pill" data-split-preset="even">Even Pages</button>
-        <button type="button" class="calc-slab-pill" data-split-preset="all">All Pages</button>
+        <button type="button" class="calc-slab-pill" data-split-preset="first">Erste Hälfte</button>
+        <button type="button" class="calc-slab-pill" data-split-preset="odd">Ungerade Seiten</button>
+        <button type="button" class="calc-slab-pill" data-split-preset="even">Gerade Seiten</button>
+        <button type="button" class="calc-slab-pill" data-split-preset="all">Alle Seiten</button>
       </div>
     
     
@@ -294,8 +294,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Herunterladen</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Zurücksetzen</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -304,25 +304,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Local PDF Splitter &amp; Page Extraction</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Über den lokalen PDF-Splitter (Seiten extrahieren)</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Lokal • Ohne Server-Upload</span>
       </div>
-      <p class="sc-ai-def">JapiKit PDF Splitter extracts specific pages or custom page ranges (such as 1-2, 4, Odd Pages, or Even Pages) into a brand-new PDF strictly inside your browser without altering the original file.</p>
+      <p class="sc-ai-def">Der JapiKit PDF-Splitter extrahiert einzelne Seiten oder individuelle Bereiche (z. B. 1-2, 4, Ungerade oder Gerade) direkt im Browser in ein neues PDF, ohne die Originaldatei zu verändern.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Extracting Signature Pages</div>
-          <p>Load a 12-page lease or contract, type '1, 12' in Page Ranges, verify the preview chips, and download a lightweight 2-page PDF.</p>
+          <div class="sc-ai-example-title">Beispiel 1: Nur Unterschriftenseiten herausziehen</div>
+          <p>Laden Sie einen 12-seitigen Vertrag, geben Sie „1, 12“ ein und laden Sie ein schlankes 2-Seiten-PDF herunter.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Separating Chapters or Invoices</div>
-          <p>Split a bundled monthly billing PDF into individual page ranges (e.g., 1-3) for clean accounting records.</p>
+          <div class="sc-ai-example-title">Beispiel 2: Sammel-PDF nach Rechnungen trennen</div>
+          <p>Extrahieren Sie gezielte Seitenbereiche (z. B. 1-3) für eine saubere Buchhaltung ohne Cloud-Upload.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Private Browser PDF &amp; Image Guide →</a><a href="/pdf-merger/" class="sc-ai-guide-pill">PDF Merger →</a><a href="/pdf-compressor/" class="sc-ai-guide-pill">PDF Compressor →</a>
+        <span class="sc-ai-guides-label">Hilfreiche Anleitungen &amp; verwandte Tools:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Datenschutz-PDF-Guide →</a><a href="/de/jpg-in-pdf-umwandeln-ohne-upload/" class="sc-ai-guide-pill">JPG in PDF umwandeln →</a><a href="/pdf-merger/" class="sc-ai-guide-pill">PDF zusammenfügen →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Verwandte deutsche Tools:">
         <span class="sc-ai-guides-label">Verwandte deutsche Tools:</span>
         <a href="/de/angebot-erstellen-kostenlos-pdf/" class="sc-ai-guide-pill">Angebot erstellen (PDF) →</a><a href="/de/proforma-rechnung-erstellen/" class="sc-ai-guide-pill">Proforma-Rechnung erstellen →</a><a href="/de/wlan-qr-code-erstellen-kostenlos/" class="sc-ai-guide-pill">WLAN QR-Code erstellen →</a><a href="/de/whatsapp-qr-code-erstellen/" class="sc-ai-guide-pill">WhatsApp QR-Code erstellen →</a>
@@ -330,27 +329,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">So funktioniert dieses Tool</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Upload or Drag a PDF</h3>
-      <p>Select your PDF file (or click Try Sample) to automatically detect its total page count.</p>
+      <h3>PDF hochladen oder ablegen</h3>
+      <p>Wählen Sie Ihr PDF (oder klicken Sie auf Beispiel testen) – die Seitenzahl wird sofort erkannt.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Specify Page Numbers or Ranges</h3>
-      <p>Type custom ranges like 1-2, 4 or use quick presets (First Half, Odd Pages, Even Pages).</p>
+      <h3>Seitennummern oder Bereiche eingeben</h3>
+      <p>Geben Sie Bereiche wie 1-2, 4 ein oder nutzen Sie Schnellwahl-Buttons wie Ungerade/Gerade.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Preview Chips & Download Split PDF</h3>
-      <p>Confirm the exact page badges shown in the preview card and download your extracted PDF.</p>
+      <h3>Vorschau prüfen &amp; PDF speichern</h3>
+      <p>Kontrollieren Sie die markierten Seiten-Chips und laden Sie das neue PDF herunter.</p>
     </div>
-  
       </div>
     </section>
 
@@ -364,93 +359,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Häufig gestellte Fragen</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>What page range formats are supported?</summary>
-      <p>You can combine individual pages and ranges separated by commas, such as "1-3, 5, 8-10".</p>
+      <summary>Kann ich unzusammenhängende Seiten wie 1, 3-5, 8 extrahieren?</summary>
+      <p>Ja, trennen Sie einzelne Seiten und Bereiche einfach per Komma.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Does splitting modify my original PDF file?</summary>
-      <p>Never. Your original file remains untouched on your device; JapiKit downloads a brand-new PDF containing only your chosen pages.</p>
+    <details class="tool-faq-item">
+      <summary>Werden meine PDFs zum Trennen hochgeladen?</summary>
+      <p>Nein. Die komplette PDF-Verarbeitung findet lokal im Browser statt.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I extract only odd or even pages?</summary>
-      <p>Yes. Click the Odd Pages or Even Pages quick preset buttons to fill the range automatically.</p>
+    <details class="tool-faq-item">
+      <summary>Bleibt die Textschärfe erhalten?</summary>
+      <p>Ja, ursprüngliche Vektoren, Schriften und durchsuchbarer Text bleiben unverändert.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Is there any upload wait time?</summary>
-      <p>Zero wait—everything runs locally in your browser memory.</p>
+    <details class="tool-faq-item">
+      <summary>Ist der PDF-Splitter kostenlos?</summary>
+      <p>Ja, das Aufteilen und Herunterladen ist ohne Anmeldung gratis.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Weitere JapiKit-Tools &amp; Anleitungen</h2>
       <div class="tools-grid">
         
     <a href="/image-compressor/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">⚡</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">Image Compressor</h3>
-        <p>Shrink JPG, PNG & WebP image sizes with live quality comparison.</p>
+        <h3 style="margin-top:12px;">Bild komprimieren</h3>
+        <p>JPG-, PNG- und WebP-Bilder mit Live-Qualitätsvergleich verkleinern.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/image-resizer/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📐</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">Image Resizer</h3>
-        <p>Resize images by pixels or % with aspect-ratio lock & format choice.</p>
+        <h3 style="margin-top:12px;">Bildgröße ändern</h3>
+        <p>Fotos exakt nach Pixeln oder Prozent mit festem Seitenverhältnis skalieren.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/passport-photo-maker/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🪪</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">Passport Photo Maker</h3>
-        <p>Create 35×45mm or 2×2in passport photos & printable 4×6 sheets.</p>
+        <h3 style="margin-top:12px;">Passbild-Generator</h3>
+        <p>Passfotos in 35×45 mm oder 2×2 Zoll sowie druckfertige 4×6-Bögen erstellen.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
     <a href="/png-to-jpg-converter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🔄</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Live-Tool</span>
         </div>
-        <h3 style="margin-top:12px;">PNG to JPG Converter</h3>
-        <p>Convert transparent PNGs to JPG with custom background fill & quality.</p>
+        <h3 style="margin-top:12px;">PNG zu JPG Konverter</h3>
+        <p>Transparente PNGs lokal mit Wunsch-Hintergrundfarbe in JPG umwandeln.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Tool öffnen →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Beliebte JapiKit-Anleitungen:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Rechnungs-Leitfaden →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Zahlungs-QR-Anleitung →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Datenschutz-PDF &amp; Bild-Guide →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Kredit- &amp; Margen-Guide →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Noten- &amp; Prozent-Rechner →</a>
       </div>
     </section>
 

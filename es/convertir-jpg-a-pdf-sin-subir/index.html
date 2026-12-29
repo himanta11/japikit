@@ -239,9 +239,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/es/">Home</a>
+      <a href="/es/">Inicio</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">Herramientas</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">JPG a PDF sin subir</span>
     </nav>
@@ -253,43 +253,43 @@
         <p>Une fotos de facturas, apuntes y documentos en un único PDF A4 desde tu navegador sin enviar archivos a servidores externos.</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100 % en tu navegador</span>
+        <span class="tool-trust-badge">✓ Cero subidas al servidor</span>
+        <span class="tool-trust-badge">✓ 14 idiomas</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="JPG to PDF Converter Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="JPG to PDF Converter Controls">
         
-      <div class="tool-section-label"><span>1. Upload or Drag &amp; Drop Files</span></div>
+      <div class="tool-section-label"><span>1. Sube o arrastra tus archivos</span></div>
       <div class="sc-dropzone" id="scDropzone">
         <input type="file" id="scFileInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple aria-label="Upload files" />
         <div class="sc-dropzone-ico" aria-hidden="true">🖼️</div>
-        <div class="sc-dropzone-title">Drop files here or click to browse</div>
-        <div class="sc-dropzone-sub">Processed 100% locally in your browser — never uploaded</div>
+        <div class="sc-dropzone-title">Arrastra tus archivos aquí o haz clic para buscar</div>
+        <div class="sc-dropzone-sub">Procesado 100 % en tu navegador — nunca se sube a ningún servidor</div>
       </div>
       <div class="sc-sample-row">
-        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 100% Local Browser Processing — Files Never Leave Your Device</span>
-        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Try Sample</button>
+        <span class="sc-privacy-pill" id="privacyBadgeText">🔒 Procesamiento 100 % local — tus archivos nunca salen de tu dispositivo</span>
+        <button type="button" class="t-mini-btn" id="loadSampleBtn">✨ Probar ejemplo</button>
       </div>
       <div class="sc-file-queue" id="fileQueueList"></div>
       
-      <div class="tool-section-label"><span>2. PDF Page Settings</span></div>
+      <div class="tool-section-label"><span>2. Configuración de página PDF</span></div>
       <div class="t-field">
-        <label>Page Orientation</label>
+        <label>Orientación de página</label>
         <input type="hidden" id="pdfOrientation" value="portrait" />
         <div class="calc-seg-group" role="group" aria-label="PDF Orientation">
-          <button type="button" class="calc-seg-btn active" data-target="pdfOrientation" data-val="portrait" aria-pressed="true">Portrait (A4)</button>
-          <button type="button" class="calc-seg-btn" data-target="pdfOrientation" data-val="landscape" aria-pressed="false">Landscape (A4)</button>
+          <button type="button" class="calc-seg-btn active" data-target="pdfOrientation" data-val="portrait" aria-pressed="true">Vertical (A4)</button>
+          <button type="button" class="calc-seg-btn" data-target="pdfOrientation" data-val="landscape" aria-pressed="false">Horizontal (A4)</button>
         </div>
       </div>
       <div class="t-field">
-        <label for="pdfMargin">Page Margin</label>
+        <label for="pdfMargin">Margen de página</label>
         <select id="pdfMargin">
-          <option value="0">None (Full Bleed — 0pt)</option>
-          <option value="24" selected>Small Margin (24pt)</option>
-          <option value="44">Medium Margin (44pt)</option>
+          <option value="0">Sin margen (0 pt)</option>
+          <option value="24" selected>Margen pequeño (24 pt)</option>
+          <option value="44">Margen mediano (44 pt)</option>
         </select>
       </div>
     
@@ -300,8 +300,8 @@
         <div class="doc-preview-card" id="toolPreviewCard"></div>
 
         <div class="tool-actions-grid cols-2">
-          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Download</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolDownloadBtn" disabled>⬇ Descargar</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reiniciar</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -310,25 +310,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About JPG to PDF Converter &amp; Zero-Upload Privacy</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">Acerca del convertidor JPG a PDF sin subir archivos</h2>
+        <span class="sc-ai-privacy-tag">🔒 100 % Local • Sin subir archivos</span>
       </div>
-      <p class="sc-ai-def">JapiKit JPG to PDF Converter compiles multiple JPG/JPEG photos or scanned pages into a clean A4 Portrait or Landscape PDF directly inside your browser using client-side PDF generation. Your documents are never uploaded to external servers.</p>
+      <p class="sc-ai-def">El convertidor JPG a PDF de JapiKit agrupa varias fotos JPG o documentos escaneados en un PDF A4 vertical u horizontal directamente en tu navegador, sin enviar tus archivos a servidores externos.</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Combining Scanned KYC / Receipts</div>
-          <p>Drag 3 smartphone photos of ID cards or expense bills, reorder them with ↑/↓ arrows, set a 24pt margin, and download one neat A4 PDF.</p>
+          <div class="sc-ai-example-title">Ejemplo 1: Unir recibos y documentos escaneados</div>
+          <p>Arrastra varias fotos de recibos o identificaciones, ordénalas con ↑/↓, elige margen de 24 pt y descarga un único PDF A4.</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Portfolio &amp; Assignment Submission</div>
-          <p>Convert up to 25 JPG slides (with Pro Extended Batch) into a single Landscape A4 PDF ready for email or university upload.</p>
+          <div class="sc-ai-example-title">Ejemplo 2: Entregas de trabajos y portafolios</div>
+          <p>Convierte múltiples imágenes JPG en un solo PDF horizontal listo para enviar por correo o subir a plataformas.</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Private Browser PDF &amp; Image Guide →</a><a href="/pdf-merger/" class="sc-ai-guide-pill">PDF Merger →</a><a href="/pdf-compressor/" class="sc-ai-guide-pill">PDF Compressor →</a>
+        <span class="sc-ai-guides-label">Guías útiles y herramientas relacionadas:</span>
+        <a href="/blog/private-browser-pdf-and-image-tools/" class="sc-ai-guide-pill">Guía privada de PDF e imágenes →</a><a href="/es/dividir-pdf-sin-subir-archivos/" class="sc-ai-guide-pill">Dividir PDF sin subir →</a><a href="/es/comprimir-imagen-menos-de-50kb/" class="sc-ai-guide-pill">Comprimir bajo 50 KB →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="Herramientas relacionadas:">
         <span class="sc-ai-guides-label">Herramientas relacionadas:</span>
         <a href="/es/dividir-pdf-sin-subir-archivos/" class="sc-ai-guide-pill">Dividir PDF sin subir →</a><a href="/es/creador-de-presupuestos-gratis/" class="sc-ai-guide-pill">Creador de presupuestos →</a><a href="/es/generador-factura-proforma-gratis/" class="sc-ai-guide-pill">Factura proforma gratis →</a><a href="/es/generador-qr-wifi-gratis/" class="sc-ai-guide-pill">Generador QR Wi-Fi →</a>
@@ -336,27 +335,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Tool</h2>
+      <h2 id="secInstructionsTitle">Cómo usar esta herramienta</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Upload or Drag JPG Images</h3>
-      <p>Drop one or multiple JPG/JPEG photos into the upload box—or click Try Sample to test immediately.</p>
+      <h3>Sube tus imágenes JPG</h3>
+      <p>Arrastra una o varias fotos JPG al recuadro o usa Probar ejemplo.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Reorder Pages & Set Layout</h3>
-      <p>Use ↑ / ↓ arrows to arrange page order and pick Portrait/Landscape orientation plus page margin.</p>
+      <h3>Ordena páginas y ajusta diseño</h3>
+      <p>Usa las flechas ↑ / ↓ para ordenar y selecciona orientación A4 y margen.</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Preview & Download PDF</h3>
-      <p>Verify the live multi-page layout and click Download Result to save your compiled PDF instantly.</p>
+      <h3>Previsualiza y descarga el PDF</h3>
+      <p>Comprueba la distribución multipágina y descarga tu PDF al instante.</p>
     </div>
-  
       </div>
     </section>
 
@@ -370,93 +365,88 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">Preguntas frecuentes</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>Are my JPG photos uploaded to a server?</summary>
-      <p>Never. JapiKit compiles the PDF 100% locally inside your web browser memory so private receipts, IDs, and documents never leave your device.</p>
+      <summary>¿Cómo convierte JPG a PDF sin subir nada?</summary>
+      <p>El navegador ensambla las imágenes directamente en páginas PDF A4 mediante JavaScript local.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I reorder or delete images before downloading the PDF?</summary>
-      <p>Yes. Each uploaded image appears in the file queue with ↑, ↓, and × controls for instant reordering.</p>
+    <details class="tool-faq-item">
+      <summary>¿Cuántas imágenes caben en un PDF?</summary>
+      <p>Hasta 3 gratis, 25 con Solo Pro ($7) y 50 con Agency ($19).</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can I set Portrait or Landscape orientation and white margins?</summary>
-      <p>Yes. Toggle Portrait or Landscape A4 layout and pick None, Small, or Medium margins.</p>
+    <details class="tool-faq-item">
+      <summary>¿Puedo elegir A4 vertical u horizontal?</summary>
+      <p>Sí, dispones de selector de orientación y márgenes antes de exportar.</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Is there any page limit or login required?</summary>
-      <p>No signup and no watermarks blocking your content—add as many images as your browser memory supports.</p>
+    <details class="tool-faq-item">
+      <summary>¿Funciona desde el móvil?</summary>
+      <p>Sí, selecciona fotos directamente desde la galería de tu teléfono.</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">Herramientas y guías relacionadas de JapiKit</h2>
       <div class="tools-grid">
         
     <a href="/pdf-merger/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📎</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Merger</h3>
-        <p>Combine and reorder multiple PDF files into one merged PDF locally.</p>
+        <h3 style="margin-top:12px;">Unir PDF</h3>
+        <p>Combina y reordena varios archivos PDF en un solo documento local.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/pdf-compressor/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🗜️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Compressor</h3>
-        <p>Optimize and compress PDF size in-browser with before/after stats.</p>
+        <h3 style="margin-top:12px;">Comprimir PDF</h3>
+        <p>Reduce el peso de archivos PDF en el navegador con vista antes/después.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/pdf-splitter/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">✂️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">PDF Splitter</h3>
-        <p>Extract specific page numbers or ranges into a new clean PDF.</p>
+        <h3 style="margin-top:12px;">Dividir PDF</h3>
+        <p>Extrae páginas sueltas o rangos exactos en un PDF nuevo sin subir nada.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
     <a href="/image-compressor/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">⚡</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">Activa</span>
         </div>
-        <h3 style="margin-top:12px;">Image Compressor</h3>
-        <p>Shrink JPG, PNG & WebP image sizes with live quality comparison.</p>
+        <h3 style="margin-top:12px;">Comprimir imagen</h3>
+        <p>Reduce fotos JPG, PNG y WebP con comparación visual de calidad.</p>
       </div>
-      <span class="tool-card-cta">Open Tool →</span>
+      <span class="tool-card-cta">Abrir herramienta →</span>
     </a>
   
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">Guías populares de JapiKit:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">Guía de facturas →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">Guía de códigos QR →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Guía de PDF y fotos privadas →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">Guía de cuotas y márgenes →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">Calculadora de notas y % →</a>
       </div>
     </section>
 

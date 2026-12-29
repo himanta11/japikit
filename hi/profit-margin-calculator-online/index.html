@@ -239,9 +239,9 @@
 
   <main class="tool-page-main">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb">
-      <a href="/hi/">Home</a>
+      <a href="/hi/">होम</a>
       <span class="sep">&gt;</span>
-      <a href="/all-tools/">Tools</a>
+      <a href="/all-tools/">सभी टूल्स</a>
       <span class="sep">&gt;</span>
       <span class="curr" aria-current="page">लाभ मार्जिन कैलकुलेटर</span>
     </nav>
@@ -253,35 +253,35 @@
         <p>लागत और बिक्री मूल्य से शुद्ध लाभ, मार्जिन %, और मार्कअप % की तुरंत गणना करें—100% मुफ़्त और ब्राउज़र-आधारित।</p>
       </div>
       <div class="tool-hero-badges">
-        <span class="tool-trust-badge">✓ 100% Client-Side</span>
-        <span class="tool-trust-badge">✓ Zero Server Uploads</span>
-        <span class="tool-trust-badge">✓ 14 Languages</span>
+        <span class="tool-trust-badge">✓ 100% ब्राउज़र-आधारित</span>
+        <span class="tool-trust-badge">✓ शून्य सर्वर अपलोड</span>
+        <span class="tool-trust-badge">✓ 14 भाषाएँ</span>
       </div>
     </header>
 
     <section class="tool-workspace-grid" aria-label="Profit Margin Calculator Workspace">
       <div class="tool-editor-card" id="toolEditorForm" role="form" aria-label="Profit Margin Calculator Inputs">
         
-      <div class="tool-section-label"><span>1. Calculation Mode</span></div>
+      <div class="tool-section-label"><span>1. गणना मोड</span></div>
       <div class="t-field">
         <input type="hidden" id="pmMode" value="price" />
         <div class="calc-seg-group" role="group" aria-label="Profit Margin Mode">
-          <button type="button" class="calc-seg-btn active" data-target="pmMode" data-val="price" aria-pressed="true">Cost + Selling Price</button>
-          <button type="button" class="calc-seg-btn" data-target="pmMode" data-val="target" aria-pressed="false">Cost + Target Margin %</button>
+          <button type="button" class="calc-seg-btn active" data-target="pmMode" data-val="price" aria-pressed="true">लागत + बिक्री मूल्य</button>
+          <button type="button" class="calc-seg-btn" data-target="pmMode" data-val="target" aria-pressed="false">लागत + लक्षित मार्जिन %</button>
         </div>
       </div>
 
-      <div class="tool-section-label"><span>2. Pricing Inputs</span></div>
+      <div class="tool-section-label"><span>2. कीमत विवरण</span></div>
       <div class="t-row">
-        <div class="t-field"><label for="costPrice">Cost Price</label><input type="number" id="costPrice" value="600" min="0" step="any" /></div>
-        <div class="t-field"><label for="currency">Currency</label><select id="currency"><option value="₹" >₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select></div>
+        <div class="t-field"><label for="costPrice">लागत मूल्य</label><input type="number" id="costPrice" value="600" min="0" step="any" /></div>
+        <div class="t-field"><label for="currency">मुद्रा</label><select id="currency"><option value="₹" >₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select></div>
       </div>
       <div class="t-field" id="wrapSellingPrice">
-        <label for="sellingPrice">Selling Price</label>
+        <label for="sellingPrice">बिक्री मूल्य</label>
         <input type="number" id="sellingPrice" value="1000" min="0" step="any" />
       </div>
       <div class="t-field" id="wrapTargetMargin" style="display:none;">
-        <label for="targetMargin">Target Profit Margin (%)</label>
+        <label for="targetMargin">लक्षित लाभ मार्जिन (%)</label>
         <input type="number" id="targetMargin" value="40" min="0" max="99.9" step="any" />
       </div>
     
@@ -292,9 +292,9 @@
         <p class="sc-tool-micro-disclaimer" data-i18n="toolDisclaimerCalc">JapiKit provides client-side estimation and formatting utilities. Please verify all generated invoices, tax figures, and calculations before official or commercial use.</p>
 
         <div class="tool-actions-grid cols-3">
-          <button type="button" class="t-act-btn primary" id="toolGenerateBtn">⚡ Calculate</button>
-          <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 Copy Result</button>
-          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ Reset</button>
+          <button type="button" class="t-act-btn primary" id="toolGenerateBtn">⚡ गणना करें</button>
+          <button type="button" class="t-act-btn" id="toolCopyTextBtn">📋 परिणाम कॉपी करें</button>
+          <button type="button" class="t-act-btn reset" id="toolResetBtn">↺ रीसेट करें</button>
         </div>
         <div class="tool-toast" id="toolToast" role="status" aria-live="polite"></div>
       </div>
@@ -303,28 +303,24 @@
     
     <section class="sc-ai-seo-block" aria-labelledby="scAiSeoHeading">
       <div class="sc-ai-seo-head">
-        <h2 id="scAiSeoHeading">About Profit Margin &amp; Markup Calculator</h2>
-        <span class="sc-ai-privacy-tag">🔒 100% Client-Side • Zero Server Uploads</span>
+        <h2 id="scAiSeoHeading">प्रॉफ़िट मार्जिन और मार्कअप कैलकुलेटर की जानकारी</h2>
+        <span class="sc-ai-privacy-tag">🔒 100% लोकल • शून्य सर्वर अपलोड</span>
       </div>
-      <p class="sc-ai-def">JapiKit Profit Margin Calculator distinguishes Gross Profit Margin (% of selling price) from Markup (% over cost price) and lets you solve for a target selling price instantly in your browser—100% free and private.</p>
+      <p class="sc-ai-def">JapiKit प्रॉफ़िट मार्जिन कैलकुलेटर सकल मार्जिन (बिक्री मूल्य का %) और मार्कअप (लागत मूल्य का %) में अंतर स्पष्ट करता है और लक्षित मार्जिन के अनुसार सही बिक्री मूल्य तुरंत निकालता है।</p>
       <div class="sc-ai-examples-grid">
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 1: Retail Product Margin vs. Markup</div>
-          <p>A product costing ₹600 sold for ₹1,000 yields ₹400 Gross Profit, which is a 40% Profit Margin (400/1000) and a 66.67% Markup (400/600).</p>
+          <div class="sc-ai-example-title">उदाहरण 1: मार्जिन बनाम मार्कअप</div>
+          <p>₹600 लागत वाला सामान ₹1,000 में बेचने पर ₹400 लाभ होता है — यह 40% प्रॉफ़िट मार्जिन (400/1000) और 66.67% मार्कअप (400/600) है।</p>
         </div>
         <div class="sc-ai-example-card">
-          <div class="sc-ai-example-title">Example 2: Setting a 30% Target Margin</div>
-          <p>For a ₹700 unit cost, achieving a true 30% margin requires Selling Price = ₹700 ÷ (1 − 0.30) = ₹1,000 (not ₹910).</p>
+          <div class="sc-ai-example-title">उदाहरण 2: 30% लक्षित मार्जिन सेट करना</div>
+          <p>₹700 लागत पर 30% असली मार्जिन के लिए बिक्री मूल्य = ₹700 ÷ (1 − 0.30) = ₹1,000 होना चाहिए (₹910 नहीं)।</p>
         </div>
       </div>
       <div class="sc-ai-guides-bar">
-        <span class="sc-ai-guides-label">Helpful Guides &amp; Related Tools:</span>
-        <a href="/discount-calculator/" class="sc-ai-guide-pill">Discount Calculator →</a><a href="/gst-calculator/" class="sc-ai-guide-pill">GST Calculator →</a><a href="/quotation-generator/" class="sc-ai-guide-pill">Quotation Generator →</a>
-      
-        <a href="/blog/how-emi-and-loan-prepayment-work/" class="sc-ai-guide-pill">EMI & Prepayment Guide →</a>
-        <a href="/blog/new-vs-old-tax-regime-fy-2025-26/" class="sc-ai-guide-pill">Tax Regime Comparison →</a>
+        <span class="sc-ai-guides-label">उपयोगी गाइड और संबंधित टूल्स:</span>
+        <a href="/blog/how-emi-and-loan-prepayment-work/" class="sc-ai-guide-pill">EMI और वित्त गाइड →</a><a href="/hi/emi-loan-calculator-india/" class="sc-ai-guide-pill">EMI लोन कैलकुलेटर →</a><a href="/hi/free-quotation-maker-pdf/" class="sc-ai-guide-pill">कोटेशन मेकर →</a>
       </div>
-    
       <div class="sc-ai-guides-bar" style="margin-top:12px;" aria-label="संबंधित हिंदी टूल्स:">
         <span class="sc-ai-guides-label">संबंधित हिंदी टूल्स:</span>
         <a href="/hi/emi-loan-calculator-india/" class="sc-ai-guide-pill">EMI लोन कैलकुलेटर →</a><a href="/hi/compress-image-under-50kb/" class="sc-ai-guide-pill">50KB से कम इमेज कंप्रेसर →</a><a href="/hi/compress-image-under-20kb/" class="sc-ai-guide-pill">20KB से कम इमेज कंप्रेसर →</a><a href="/hi/jpg-to-webp-converter-offline/" class="sc-ai-guide-pill">JPG से WebP कन्वर्टर →</a>
@@ -332,27 +328,23 @@
     </section>
 
     <section class="tool-info-section" aria-labelledby="secInstructionsTitle">
-      <h2 id="secInstructionsTitle">How to Use This Calculator</h2>
+      <h2 id="secInstructionsTitle">इस टूल का उपयोग कैसे करें</h2>
       <div class="tool-steps-grid">
-        
     <div class="tool-step-card">
       <div class="tool-step-num">1</div>
-      <h3>Choose Pricing Mode</h3>
-      <p>Pick "Cost + Selling Price" to audit existing pricing, or "Cost + Target Margin %" to set a profitable selling price.</p>
+      <h3>गणना मोड चुनें</h3>
+      <p>"लागत + बिक्री मूल्य" या "लागत + लक्षित मार्जिन %" विकल्प चुनें।</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">2</div>
-      <h3>Enter Product Cost & Price/Target</h3>
-      <p>Input your unit cost and either your selling price or desired profit margin %.</p>
+      <h3>लागत और कीमत/लक्ष्य भरें</h3>
+      <p>अपनी वस्तु की लागत तथा बिक्री मूल्य या वांछित लाभ मार्जिन दर्ज करें।</p>
     </div>
-  
     <div class="tool-step-card">
       <div class="tool-step-num">3</div>
-      <h3>Compare Margin vs. Markup</h3>
-      <p>See Gross Profit, Profit Margin %, Markup %, Cost vs. Profit bar, and step-by-step equations immediately.</p>
+      <h3>मार्जिन और मार्कअप देखें</h3>
+      <p>सकल लाभ, मार्जिन %, मार्कअप % और चरणबद्ध फ़ॉर्मूला तुरंत देखें।</p>
     </div>
-  
       </div>
     </section>
 
@@ -366,44 +358,39 @@
     </aside>
 
     <section class="tool-info-section" id="tool-faq" aria-labelledby="secFaqTitle">
-      <h2 id="secFaqTitle">Frequently Asked Questions</h2>
+      <h2 id="secFaqTitle">अक्सर पूछे जाने वाले प्रश्न</h2>
       <div class="tool-faq-list">
-        
     <details class="tool-faq-item" open>
-      <summary>What is the difference between Profit Margin and Markup?</summary>
-      <p>Profit Margin is profit divided by Selling Price: (Profit ÷ Selling) × 100. Markup is profit divided by Cost Price: (Profit ÷ Cost) × 100.</p>
+      <summary>प्रॉफिट मार्जिन % और मार्कअप % में क्या अंतर है?</summary>
+      <p>मार्जिन बिक्री मूल्य पर निकलता है और मार्कअप लागत पर। ₹100 की वस्तु ₹125 में बेचने पर मार्कअप 25% पर मार्जिन 20% होता है।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>How do I find Selling Price from Cost and Target Margin %?</summary>
-      <p>Use Selling Price = Cost ÷ (1 − Target Margin %). For example, ₹600 cost at 40% margin requires ₹600 ÷ 0.60 = ₹1,000 selling price.</p>
+    <details class="tool-faq-item">
+      <summary>क्या यह मार्जिन कैलकुलेटर हमेशा मुफ़्त है?</summary>
+      <p>हाँ, JapiKit के सभी कैलकुलेटर बिना किसी पेवॉल के 100% मुफ़्त हैं।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Why is Markup always higher than Profit Margin?</summary>
-      <p>Because Cost is smaller than Selling Price (for profitable items), dividing the same profit by a smaller base produces a higher markup percentage.</p>
+    <details class="tool-faq-item">
+      <summary>क्या मेरा बिजनेस डेटा सेव होता है?</summary>
+      <p>नहीं, पूरी गणना आपके ब्राउज़र में लोकल होती है।</p>
     </details>
-  
-    <details class="tool-faq-item" >
-      <summary>Can e-commerce and retail sellers use this for SKU pricing?</summary>
-      <p>Yes. Switch between INR, USD, EUR, or GBP to price products, wholesale quotes, and agency retainers accurately.</p>
+    <details class="tool-faq-item">
+      <summary>क्या इसमें GST अलग से जोड़ना चाहिए?</summary>
+      <p>हाँ, GST गणना के लिए आप JapiKit का मुफ़्त GST कैलकुलेटर उपयोग कर सकते हैं।</p>
     </details>
-  
       </div>
     </section>
 
     <section class="tool-info-section" aria-labelledby="secRelatedTitle">
-      <h2 id="secRelatedTitle">Related JapiKit Tools &amp; Guides</h2>
+      <h2 id="secRelatedTitle">संबंधित JapiKit टूल्स और गाइड</h2>
       <div class="tools-grid">
         
     <a href="/discount-calculator/" class="tool-card">
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🏷️</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Discount Calculator</h3>
-        <p>Compute instant savings, stacked discounts, optional tax & final price.</p>
+        <h3 style="margin-top:12px;">डिस्काउंट कैलकुलेटर</h3>
+        <p>छूट, अतिरिक्त डिस्काउंट, टैक्स और अंतिम कीमत तुरंत निकालें।</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -412,10 +399,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">💰</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Salary Calculator</h3>
-        <p>Convert Annual CTC to Monthly In-Hand Pay with Basic, HRA, PF & tax.</p>
+        <h3 style="margin-top:12px;">सैलरी कैलकुलेटर</h3>
+        <p>सालाना CTC से मासिक इन-हैंड सैलरी, PF व टैक्स का पूरा हिसाब देखें।</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -424,10 +411,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">🎂</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Age Calculator</h3>
-        <p>Find exact age in years, months, days, total weeks & next birthday countdown.</p>
+        <h3 style="margin-top:12px;">आयु कैलकुलेटर</h3>
+        <p>साल, महीने, दिन में सटीक उम्र और अगले जन्मदिन की गिनती जानें।</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -436,10 +423,10 @@
       <div>
         <div class="tool-card-top">
           <span class="tool-card-ico" aria-hidden="true">📋</span>
-          <span class="tool-card-badge live">Live Tool</span>
+          <span class="tool-card-badge live">लाइव टूल</span>
         </div>
-        <h3 style="margin-top:12px;">Loan Calculator</h3>
-        <p>Compute monthly payments, payoff schedule & extra monthly prepayment savings.</p>
+        <h3 style="margin-top:12px;">लोन प्रीपेमेंट कैलकुलेटर</h3>
+        <p>मासिक किस्त, भुगतान शेड्यूल और अतिरिक्त EMI से ब्याज बचत देखें।</p>
       </div>
       <span class="tool-card-cta">Open Calculator →</span>
     </a>
@@ -447,12 +434,12 @@
       </div>
     
       <div class="sc-ai-guides-bar" style="margin-top:16px;">
-        <span class="sc-ai-guides-label">Popular JapiKit Guides:</span>
-        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST Invoice Guide →</a>
-        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR Guide →</a>
-        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">Private PDF &amp; Image Guide →</a>
-        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI &amp; Margin Guide →</a>
-        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA to % Guide →</a>
+        <span class="sc-ai-guides-label">लोकप्रिय JapiKit गाइड:</span>
+        <a href="/guides/how-to-create-gst-invoice-online/" class="sc-ai-guide-pill">GST इनवॉइस गाइड →</a>
+        <a href="/guides/generate-printable-upi-payment-qr-code/" class="sc-ai-guide-pill">UPI QR गाइड →</a>
+        <a href="/guides/compress-resize-images-pdf-without-uploading/" class="sc-ai-guide-pill">प्राइवेट PDF व इमेज गाइड →</a>
+        <a href="/guides/calculate-loan-emi-profit-margin-accurately/" class="sc-ai-guide-pill">EMI और मार्जिन गाइड →</a>
+        <a href="/cgpa-calculator/" class="sc-ai-guide-pill">CGPA से % कैलकुलेटर →</a>
       </div>
     </section>
 
