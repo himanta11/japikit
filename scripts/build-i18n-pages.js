@@ -16,27 +16,27 @@ const LANG_META = {
   },
   hi: {
     locale: "hi_IN",
-    title: "JapiKit — मुफ़्त प्राइवेसी-फर्स्ट ब्राउज़र टूल्स, PDF, GST इनवॉइस और QR कोड",
+    title: "JapiKit — मुफ़्त ब्राउज़र टूल्स: PDF, GST इनवॉइस व QR कोड",
     description: "PDF, इमेज, GST इनवॉइस, UPI QR कोड और कैलकुलेटर के लिए 100% प्राइवेट मुफ़्त क्लाइंट-साइड ब्राउज़र टूल्स—बिना फ़ाइल अपलोड और बिना लॉगिन, 14 भाषाओं में।"
   },
   es: {
     locale: "es_ES",
-    title: "JapiKit — Herramientas de Navegador Gratis y Privadas: PDF, Facturas y QR",
+    title: "JapiKit — Herramientas Gratis y Privadas: PDF, Facturas y QR",
     description: "Herramientas gratuitas 100% en tu navegador para PDF, imágenes, facturas, códigos QR y calculadoras. Privacidad total sin subir archivos, en 14 idiomas."
   },
   fr: {
     locale: "fr_FR",
-    title: "JapiKit — Outils Navigateur Gratuits et Privés : PDF, Factures, QR & Calculs",
+    title: "JapiKit — Outils Gratuits et Privés : PDF, Factures & QR",
     description: "Outils gratuits 100 % côté client pour PDF, images, factures, QR codes et calculateurs. Confidentialité totale sans envoi de fichiers, en 14 langues."
   },
   de: {
     locale: "de_DE",
-    title: "JapiKit — Kostenlose Datenschutz-Browser-Tools für PDF, Rechnungen & QR",
+    title: "JapiKit — Kostenlose Browser-Tools: PDF, Rechnungen & QR",
     description: "Kostenlose clientseitige Browser-Tools für PDFs, Bilder, Rechnungen, QR-Codes und Rechner. 100 % privat ohne Datei-Uploads in 14 Sprachen."
   },
   pt: {
     locale: "pt_BR",
-    title: "JapiKit — Ferramentas de Navegador Grátis e Privadas: PDF, Faturas e QR",
+    title: "JapiKit — Ferramentas Grátis e Privadas: PDF, Faturas e QR",
     description: "Ferramentas gratuitas 100% no navegador para PDFs, imagens, faturas, códigos QR e calculadoras. Privacidade total sem upload de arquivos em 14 idiomas."
   },
   ja: {
@@ -46,7 +46,7 @@ const LANG_META = {
   },
   ru: {
     locale: "ru_RU",
-    title: "JapiKit — Бесплатные приватные браузерные инструменты: PDF, счета и QR",
+    title: "JapiKit — Бесплатные браузерные инструменты: PDF, счета и QR",
     description: "Бесплатные клиентские инструменты в браузере для PDF, изображений, счетов, QR-кодов и калькуляторов. 100% приватность без загрузки файлов на сервер на 14 языках."
   },
   it: {
@@ -56,7 +56,7 @@ const LANG_META = {
   },
   id: {
     locale: "id_ID",
-    title: "JapiKit — Alat Browser Gratis & Privat untuk PDF, Faktur, QR & Kalkulator",
+    title: "JapiKit — Alat Browser Gratis & Privat: PDF, Faktur & QR",
     description: "Alat browser gratis 100% sisi klien untuk PDF, gambar, faktur, kode QR, dan kalkulator. Privasi penuh tanpa unggah file ke server dalam 14 bahasa."
   },
   zh: {
@@ -71,7 +71,7 @@ const LANG_META = {
   },
   bn: {
     locale: "bn_IN",
-    title: "JapiKit — বিনামূল্যে প্রাইভেসি-ফার্স্ট ব্রাউজার টুলস: PDF, ইনভয়েস ও QR",
+    title: "JapiKit — ফ্রি প্রাইভেট ব্রাউজার টুলস: PDF, ইনভয়েস ও QR",
     description: "PDF, ছবি, GST ইনভয়েস, QR কোড এবং ক্যালকুলেটরের জন্য ১০০% প্রাইভেট ফ্রি ব্রাউজার টুলস—কোনো ফাইল আপলোড বা লগইন ছাড়াই ১৪টি ভাষায়।"
   },
   ta: {
