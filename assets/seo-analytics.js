@@ -84,12 +84,12 @@
       receipt: {
         title: "Free Fee & Payment Receipt Card Generator — JapiKit",
         description: "Issue crisp 1-page Fee & Payment Receipt cards online with paid amount, balance due, UTR/UPI reference, and instant WhatsApp/PDF/PNG sharing.",
-        canonical: `${CFG.siteOrigin}/payment-receipt-generator`
+        canonical: `${CFG.siteOrigin}/payment-receipt-generator/`
       },
       quote: {
         title: "Free Quotation & Payment Request Card (With UPI QR) — JapiKit",
         description: "Create clean client Quotations & Payment Request cards with validity dates, itemized totals, and scannable UPI Auto-QR codes.",
-        canonical: `${CFG.siteOrigin}/quotation-generator`
+        canonical: `${CFG.siteOrigin}/quotation-generator/`
       },
       handover: {
         title: "Equipment & Room Handover Deposit Card Generator — JapiKit",
