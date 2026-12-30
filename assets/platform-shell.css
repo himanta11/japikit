@@ -2139,6 +2139,18 @@ body.sc-drospecta-home .ag-nav:not(.scrolled) .sc-nav-item.open > .sc-nav-trigge
   color: #9fe870 !important;
 }
 
+body.sc-drospecta-home .ag-nav:not(.scrolled) .sc-nav-typing-pill {
+  background: rgba(159, 232, 112, 0.16) !important;
+  border-color: rgba(159, 232, 112, 0.48) !important;
+  color: #9fe870 !important;
+}
+
+body.sc-drospecta-home .ag-nav:not(.scrolled) .sc-nav-typing-pill:hover,
+body.sc-drospecta-home .ag-nav:not(.scrolled) .sc-nav-typing-pill:focus-visible {
+  background: rgba(159, 232, 112, 0.26) !important;
+  border-color: #9fe870 !important;
+}
+
 body.sc-drospecta-home .ag-nav:not(.scrolled) .nav-lang-select {
   background: rgba(255, 255, 255, 0.1) !important;
   border-color: rgba(159, 232, 112, 0.28) !important;

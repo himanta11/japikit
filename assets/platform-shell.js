@@ -129,7 +129,8 @@
     { id: "random-number-generator", name: "Random Number Generator", category: "QR & Utility Tools", catKey: "qr-utility", icon: "🎲", desc: "Pick unbiased random numbers within any custom range.", href: "/random-number-generator/", isLive: true, keywords: "random number rng lottery range picker" },
     { id: "uuid-generator", name: "UUID Generator", category: "QR & Utility Tools", catKey: "qr-utility", icon: "🆔", desc: "Generate single or bulk RFC-compliant v4 UUIDs instantly.", href: "/uuid-generator/", isLive: true, keywords: "uuid guid v4 developer unique id" },
 
-    // ---- 6. Education Tools (5 Dedicated Live Pages) ----
+    // ---- 6. Education Tools (6 Dedicated Live Pages) ----
+    { id: "typing-speed-test", name: "Typing Speed Test", category: "Education Tools", catKey: "education", icon: "⌨️", desc: "Practice 5-level WPM & KDPH typing tests in 13 languages.", href: "/typing-speed-test/", isLive: true, keywords: "typing speed test wpm kdph ssc rrb ntpc adre hindi assamese exam clerk", popular: true, featured: true },
     { id: "cgpa-calculator", name: "CGPA Calculator", category: "Education Tools", catKey: "education", icon: "🎓", desc: "Convert semester grades and CGPA to percentage.", href: "/cgpa-calculator/", isLive: true, keywords: "cgpa sgpa college university grade percentage", recent: true, featured: true },
     { id: "gpa-calculator", name: "GPA Calculator", category: "Education Tools", catKey: "education", icon: "📚", desc: "Compute weighted 4.0 and 10.0 scale GPA accurately.", href: "/gpa-calculator/", isLive: true, keywords: "gpa credit hours academic grade point" },
     { id: "marks-calculator", name: "Marks Calculator", category: "Education Tools", catKey: "education", icon: "✏️", desc: "Total exam subject marks and overall division fast.", href: "/marks-calculator/", isLive: true, keywords: "marks exam score total student school" },
@@ -1540,8 +1541,58 @@
     }
   }
 
+  function injectTypingNavLink() {
+    const desktopMenu = document.querySelector(".sc-nav-menu");
+    if (desktopMenu) {
+      const firstDropdownList = desktopMenu.querySelector(".sc-dropdown-list");
+      if (firstDropdownList && !firstDropdownList.querySelector('a[href="/typing-speed-test/"]')) {
+        const dropLi = document.createElement("li");
+        const dropA = document.createElement("a");
+        dropA.href = "/typing-speed-test/";
+        dropA.className = "sc-dropdown-link";
+        dropA.setAttribute("data-tool-id", "typing-speed-test");
+        const ico = document.createElement("span");
+        ico.className = "sc-dropdown-ico";
+        const lbl = document.createElement("span");
+        lbl.textContent = "Typing Speed Test";
+        dropA.append(ico, lbl);
+        dropLi.appendChild(dropA);
+        firstDropdownList.appendChild(dropLi);
+      }
+
+      if (!desktopMenu.querySelector('[data-nav-typing="true"]')) {
+        const li = document.createElement("li");
+        li.className = "sc-nav-item";
+        li.setAttribute("role", "none");
+        const a = document.createElement("a");
+        a.href = "/typing-speed-test/";
+        a.className = "sc-nav-typing-pill";
+        a.setAttribute("data-nav-typing", "true");
+        a.textContent = "⌨️ Typing Test";
+        li.appendChild(a);
+        desktopMenu.appendChild(li);
+      }
+    }
+
+    const mobileInner = document.querySelector("#mobileNavDrawer .ag-mobile-drawer-inner");
+    if (mobileInner && !mobileInner.querySelector('[data-nav-typing="true"]')) {
+      const a = document.createElement("a");
+      a.href = "/typing-speed-test/";
+      a.className = "mobile-direct-link mobile-typing-link";
+      a.setAttribute("data-nav-typing", "true");
+      a.textContent = "⌨️ Typing Test";
+      const firstLink = mobileInner.firstElementChild;
+      if (firstLink && firstLink.nextSibling) {
+        mobileInner.insertBefore(a, firstLink.nextSibling);
+      } else {
+        mobileInner.prepend(a);
+      }
+    }
+  }
+
   function bootPlatformShell() {
     syncToolRegistryCount();
+    injectTypingNavLink();
     initThemeToggle();
     normalizeStaticIcons();
     injectAccuracyCallout();
