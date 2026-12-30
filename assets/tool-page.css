@@ -3036,3 +3036,25 @@ html.dark .sc-accuracy-callout a,
   font-size: 11.5px;
   color: rgba(255, 255, 255, 0.68);
 }
+
+/* Highlighted Dark Hero Header Card on Typing Speed Test Pages */
+.tt-main-wrap .tool-hero-header {
+  background: linear-gradient(135deg, #163300 0%, #1e4606 100%) !important;
+  border: 1px solid rgba(159, 232, 112, 0.45) !important;
+  box-shadow: 0 10px 26px rgba(22, 51, 0, 0.16) !important;
+}
+
+.tt-main-wrap .tool-hero-header h1 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.tt-main-wrap .tool-hero-header p {
+  color: #e2f8d5 !important;
+}
+
+body[data-tt-page-theme="focus-dark"] .tt-main-wrap .tool-hero-header {
+  background: linear-gradient(135deg, #0f1f18 0%, #132c20 100%) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+}
