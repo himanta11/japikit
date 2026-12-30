@@ -686,14 +686,23 @@
   // ==================== FILE QUEUE & INGESTION ====================
   const IS_PDF_INPUT = ["pdf-merger", "pdf-compressor", "pdf-splitter"].includes(TOOL_ID);
   const IS_MULTI = IS_BATCH_TOOL;
+  let lastPdfErrorMsg = "";
+
+  function hasPdfMagicHeader(arrayBuffer) {
+    if (!arrayBuffer || arrayBuffer.byteLength < 8) return false;
+    const head = new TextDecoder("latin1").decode(new Uint8Array(arrayBuffer.slice(0, 1024)));
+    return head.includes("%PDF-");
+  }
 
   async function ingestFiles(fileList) {
     const arr = Array.from(fileList || []);
     if (!arr.length) return;
     if (!IS_MULTI) uploadedFiles = [];
+    lastPdfErrorMsg = "";
 
     const maxAllowed = AGENCY_BATCH_LIMIT;
     let skipped = 0;
+    let rejectedCount = 0;
 
     for (const file of arr) {
       if (IS_MULTI && uploadedFiles.length >= maxAllowed) {
@@ -702,20 +711,34 @@
       }
       if (IS_PDF_INPUT) {
         const ab = await readFileAsArrayBuffer(file);
-        let pageCount = 1;
+        if (!hasPdfMagicHeader(ab)) {
+          rejectedCount++;
+          lastPdfErrorMsg = `Invalid PDF file: "${file.name}" is not a valid PDF document (missing %PDF- header).`;
+          continue;
+        }
+        let pageCount = 0;
+        let loadOk = false;
         await ensurePdfLib();
         if (window.PDFLib && window.PDFLib.PDFDocument) {
           try {
             const doc = await window.PDFLib.PDFDocument.load(ab, { ignoreEncryption: true });
             pageCount = doc.getPageCount();
-          } catch {}
+            loadOk = pageCount > 0;
+          } catch {
+            loadOk = false;
+          }
         } else {
-          // Count /Type /Page fallback
           const str = new TextDecoder("latin1").decode(new Uint8Array(ab));
           const m = str.match(/\/Type\s*\/Page\b/g);
-          if (m && m.length) pageCount = m.length;
+          pageCount = m ? m.length : 0;
+          loadOk = pageCount > 0;
         }
-        uploadedFiles.push({ name: file.name, size: file.size, type: file.type || "application/pdf", arrayBuffer: ab, pageCount });
+        if (!loadOk) {
+          rejectedCount++;
+          lastPdfErrorMsg = `Corrupted or unreadable PDF: "${file.name}" could not be parsed. Please choose a valid .pdf file.`;
+          continue;
+        }
+        uploadedFiles.push({ name: file.name, size: file.size, type: "application/pdf", arrayBuffer: ab, pageCount });
       } else {
         const dataUrl = await readFileAsDataUrl(file);
         const img = await loadImageFromDataUrl(dataUrl);
@@ -732,7 +755,9 @@
       }
     }
 
-    if (skipped > 0) {
+    if (rejectedCount > 0) {
+      showToast(lastPdfErrorMsg || `Skipped ${rejectedCount} invalid/corrupted PDF file(s).`);
+    } else if (skipped > 0) {
       showToast(`Agency batch cap is ${AGENCY_BATCH_LIMIT} files (${skipped} extra skipped).`);
     } else if (IS_MULTI) {
       if (isAgencyUnlocked()) {
@@ -966,15 +991,15 @@
       card.innerHTML = `
         <div class="doc-card-header">
           <div>
-            <div class="doc-type-kicker">LIVE PREVIEW STAGE</div>
-            <div class="doc-brand-name">Ready for Your Files</div>
-            <div class="doc-brand-sub">Drag &amp; drop on the left or click "Try Sample" for an instant demo.</div>
+            <div class="doc-type-kicker">${lastPdfErrorMsg ? "FILE VALIDATION ERROR" : "LIVE PREVIEW STAGE"}</div>
+            <div class="doc-brand-name">${lastPdfErrorMsg ? "Invalid or Corrupt PDF" : "Ready for Your Files"}</div>
+            <div class="doc-brand-sub">${lastPdfErrorMsg ? esc(lastPdfErrorMsg) : 'Drag &amp; drop on the left or click "Try Sample" for an instant demo.'}</div>
           </div>
         </div>
         <div class="doc-card-body">
           <div class="sc-canvas-stage">
-            <div style="font-size:38px;">📂</div>
-            <div class="sc-empty-stage-title">No file loaded yet</div>
+            <div style="font-size:38px;">${lastPdfErrorMsg ? "⚠️" : "📂"}</div>
+            <div class="sc-empty-stage-title">${lastPdfErrorMsg ? esc(lastPdfErrorMsg) : "No file loaded yet"}</div>
             <div class="sc-empty-stage-sub">Your files stay 100% private inside your browser memory—nothing is ever uploaded to a server.</div>
           </div>
         </div>
@@ -1244,20 +1269,44 @@
     if (TOOL_ID === "pdf-splitter") {
       const f = uploadedFiles[0];
       const maxP = f.pageCount || 1;
-      const rangeStr = valOf("splitRange", `1-${Math.min(2, maxP)}`);
+      const rangeStr = valOf("splitRange", `1-${Math.min(2, maxP)}`).trim();
       const selectedPages = parsePageRanges(rangeStr, maxP);
-      const validPages = selectedPages.length ? selectedPages : [1];
+
+      if (!selectedPages.length) {
+        activeOutputBlob = null;
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">SPLIT PDF PREVIEW</div>
+              <div class="doc-brand-name">Invalid Page Range</div>
+              <div class="doc-brand-sub">${esc(f.name)} has ${maxP} page${maxP > 1 ? "s" : ""}.</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div class="sc-pdf-warn-box" style="padding:12px 14px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:13px;font-weight:600;">
+              Please enter a valid page range between 1 and ${maxP} (for example: <code>1-${Math.min(2, maxP)}</code> or <code>1, ${maxP}</code>).
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        return;
+      }
+
+      const validPages = selectedPages;
 
       if (window.PDFLib && window.PDFLib.PDFDocument) {
         const src = await window.PDFLib.PDFDocument.load(f.arrayBuffer, { ignoreEncryption: true });
         const splitDoc = await window.PDFLib.PDFDocument.create();
         const indices = validPages.map((p) => p - 1).filter((idx) => idx >= 0 && idx < src.getPageCount());
-        const copied = await splitDoc.copyPages(src, indices.length ? indices : [0]);
+        if (!indices.length) {
+          throw new Error(`No matching pages found in "${f.name}" (1–${src.getPageCount()}).`);
+        }
+        const copied = await splitDoc.copyPages(src, indices);
         copied.forEach((p) => splitDoc.addPage(p));
         const bytes = await splitDoc.save();
         activeOutputBlob = new Blob([bytes], { type: "application/pdf" });
       } else {
-        activeOutputBlob = new Blob([f.arrayBuffer], { type: "application/pdf" });
+        throw new Error("PDF engine not available to split pages.");
       }
       activeOutputName = f.name.replace(/\.pdf$/i, "") + `-pages-${validPages.join("-")}.pdf`;
 
@@ -1383,13 +1432,52 @@
       const targetKBNum = ["20", "50", "100", "200"].includes(activeTargetPreset) ? Number(activeTargetPreset) : 0;
       const is300Dpi = activeTargetPreset === "300dpi";
       let outW = f.width, outH = f.height;
+      let dimError = "";
       if (mode === "pct") {
-        const scale = Math.min(400, Math.max(5, num(valOf("resizePct", "50"), 50))) / 100;
-        outW = Math.max(1, Math.round(f.width * scale));
-        outH = Math.max(1, Math.round(f.height * scale));
+        const pctRaw = valOf("resizePct", "50").trim();
+        const pctNum = num(pctRaw, NaN);
+        if (pctRaw === "" || !Number.isFinite(pctNum) || pctNum <= 0) {
+          dimError = "Enter a scale percentage greater than 0% (5% – 400%).";
+        } else {
+          const scale = Math.min(400, Math.max(5, pctNum)) / 100;
+          outW = Math.max(1, Math.round(f.width * scale));
+          outH = Math.max(1, Math.round(f.height * scale));
+        }
       } else {
-        outW = Math.min(6000, Math.max(1, Math.round(num(valOf("resizeW", f.width), f.width))));
-        outH = Math.min(6000, Math.max(1, Math.round(num(valOf("resizeH", f.height), f.height))));
+        const wRaw = valOf("resizeW", String(f.width)).trim();
+        const hRaw = valOf("resizeH", String(f.height)).trim();
+        const wNum = num(wRaw, NaN);
+        const hNum = num(hRaw, NaN);
+        if (wRaw === "" || hRaw === "" || !Number.isFinite(wNum) || !Number.isFinite(hNum) || Math.round(wNum) < 1 || Math.round(hNum) < 1) {
+          dimError = "Enter positive Width and Height values (≥ 1 px) to resize.";
+        } else {
+          outW = Math.min(6000, Math.round(wNum));
+          outH = Math.min(6000, Math.round(hNum));
+        }
+      }
+      if (dimError) {
+        activeOutputBlob = null;
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">RESIZED IMAGE PREVIEW</div>
+              <div class="doc-brand-name">—</div>
+              <div class="doc-brand-sub">Original: ${f.width} × ${f.height} px</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div class="sc-pdf-warn-box" style="padding:12px 14px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:13px;font-weight:600;margin-bottom:12px;">
+              ${esc(dimError)}
+            </div>
+            <div class="doc-summary-highlight">
+              <div class="doc-kpi-box"><div class="doc-kpi-label">Original</div><div class="doc-kpi-val" style="font-size:0.95rem;">${f.width}×${f.height}</div></div>
+              <div class="doc-kpi-box net"><div class="doc-kpi-label">New Size</div><div class="doc-kpi-val" style="font-size:0.95rem;">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">File Weight</div><div class="doc-kpi-val">N/A</div></div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        return;
       }
       const fmt = valOf("resizeFormat", "image/png");
       const c = document.createElement("canvas");
@@ -1635,8 +1723,8 @@
             </div>
             <div class="sc-ba-pane after">
               <div class="sc-ba-head"><span>${esc(d.lblAfter)}</span><span>${fmtBytes(activeOutputBlob.size)}</span></div>
-              <img src="${activePreviewUrl}" alt="Converted JPG Preview" />
-              <div class="sc-ba-meta">JPG • ${f.width}×${f.height}px</div>
+              <img src="${activePreviewUrl}" alt="Converted ${esc(outLabel)} Preview" />
+              <div class="sc-ba-meta">${esc(outLabel)} • ${f.width}×${f.height}px</div>
             </div>
           </div>
         </div>
@@ -1644,6 +1732,27 @@
       `;
       return;
     }
+    } catch (err) {
+      activeOutputBlob = null;
+      const errMsg = (err && err.message) ? err.message : "Could not process this file. Please check that it is valid and not corrupted.";
+      if (renderSeq === mySeq) {
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">FILE PROCESSING ERROR</div>
+              <div class="doc-brand-name">Unable to Process File</div>
+              <div class="doc-brand-sub">${esc(errMsg)}</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div class="sc-pdf-warn-box" style="padding:12px 14px;border-radius:10px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-size:13px;font-weight:600;">
+              ${esc(errMsg)}
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        showToast(errMsg);
+      }
     } finally {
       if (dlBtn && renderSeq === mySeq) {
         dlBtn.disabled = !activeOutputBlob;
@@ -1750,16 +1859,18 @@
       const wEl = document.getElementById("resizeW");
       const hEl = document.getElementById("resizeH");
       wEl?.addEventListener("input", () => {
-        if (checkedOf("lockAspect") && uploadedFiles[0] && uploadedFiles[0].width > 0) {
+        const wNum = num(wEl.value, NaN);
+        if (checkedOf("lockAspect") && uploadedFiles[0] && uploadedFiles[0].width > 0 && Number.isFinite(wNum) && Math.round(wNum) >= 1) {
           const ratio = uploadedFiles[0].height / uploadedFiles[0].width;
-          if (hEl) hEl.value = Math.min(6000, Math.max(1, Math.round(Math.max(1, num(wEl.value, 1)) * ratio)));
+          if (hEl) hEl.value = Math.min(6000, Math.max(1, Math.round(Math.round(wNum) * ratio)));
         }
         processAndRender();
       });
       hEl?.addEventListener("input", () => {
-        if (checkedOf("lockAspect") && uploadedFiles[0] && uploadedFiles[0].height > 0) {
+        const hNum = num(hEl.value, NaN);
+        if (checkedOf("lockAspect") && uploadedFiles[0] && uploadedFiles[0].height > 0 && Number.isFinite(hNum) && Math.round(hNum) >= 1) {
           const ratio = uploadedFiles[0].width / uploadedFiles[0].height;
-          if (wEl) wEl.value = Math.min(6000, Math.max(1, Math.round(Math.max(1, num(hEl.value, 1)) * ratio)));
+          if (wEl) wEl.value = Math.min(6000, Math.max(1, Math.round(Math.round(hNum) * ratio)));
         }
         processAndRender();
       });
@@ -1890,12 +2001,20 @@
         for (const f of filesToExport) {
           let w = f.width, h = f.height;
           if (mode === "pct") {
-            const sc = Math.min(400, Math.max(5, num(valOf("resizePct", "50"), 50))) / 100;
+            const pctNum = num(valOf("resizePct", "50").trim(), NaN);
+            if (!Number.isFinite(pctNum) || pctNum <= 0) { showToast("Enter a scale percentage > 0%."); return; }
+            const sc = Math.min(400, Math.max(5, pctNum)) / 100;
             w = Math.max(1, Math.round(f.width * sc));
             h = Math.max(1, Math.round(f.height * sc));
           } else {
-            w = Math.min(6000, Math.max(1, Math.round(num(valOf("resizeW", f.width), f.width))));
-            h = Math.min(6000, Math.max(1, Math.round(num(valOf("resizeH", f.height), f.height))));
+            const wNum = num(valOf("resizeW", "").trim(), NaN);
+            const hNum = num(valOf("resizeH", "").trim(), NaN);
+            if (!Number.isFinite(wNum) || !Number.isFinite(hNum) || Math.round(wNum) < 1 || Math.round(hNum) < 1) {
+              showToast("Enter positive Width and Height values (≥ 1 px).");
+              return;
+            }
+            w = Math.min(6000, Math.round(wNum));
+            h = Math.min(6000, Math.round(hNum));
           }
           const c = document.createElement("canvas");
           c.width = w; c.height = h;

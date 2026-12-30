@@ -782,9 +782,38 @@
     if (TOOL_ID === "emi-calculator") {
       const P = Math.max(0, num(valOf("loanAmount", "500000")));
       const annualRate = Math.min(100, Math.max(0, num(valOf("interestRate", "9.5"))));
-      const tenureVal = Math.max(1, num(valOf("loanTenure", "5")));
       const unit = valOf("tenureUnit", "years");
-      const n = Math.min(600, Math.max(1, Math.round(unit === "years" ? tenureVal * 12 : tenureVal)));
+      const tenureRaw = String(valOf("loanTenure", "5")).trim();
+      const tenureParsed = num(tenureRaw, NaN);
+      const calcMonths = Number.isFinite(tenureParsed) && tenureParsed > 0 ? Math.round(unit === "years" ? tenureParsed * 12 : tenureParsed) : 0;
+
+      if (tenureRaw === "" || !Number.isFinite(tenureParsed) || calcMonths < 1) {
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">${esc(heading)}</div>
+              <div class="doc-brand-name">—</div>
+              <div class="doc-brand-sub">Enter a positive loan tenure (≥ 1 month) to calculate EMI.</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:14px;">
+              Loan tenure must be greater than 0 (${unit === "years" ? "e.g., 1–30 years" : "at least 1 month"}).
+            </div>
+            <div class="doc-summary-highlight">
+              <div class="doc-kpi-box net"><div class="doc-kpi-label">${esc(L.monthlyEmi)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.totalInterest)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.totalPayment)}</div><div class="doc-kpi-val">—</div></div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        lastPlainText = `${heading}: Enter a positive loan tenure.`;
+        syncWhatsAppHref();
+        return;
+      }
+
+      const n = Math.min(600, calcMonths);
       const r = annualRate / 12 / 100;
 
       const pow = Math.pow(1 + r, n);
@@ -896,21 +925,21 @@
         steps.push(`Step 1: <code>${fmtNum(x, 2)} ÷ 100 = ${(x / 100).toFixed(4)}</code>`);
         steps.push(`Step 2: <code>${(x / 100).toFixed(4)} × ${fmtNum(y, 2)} = ${fmtNum(res, 2)}</code>`);
       } else if (mode === "isWhat") {
-        const pct = y === 0 ? 0 : (x / y) * 100;
-        mainValueStr = y === 0 ? "0% (÷0 guarded)" : fmtPct(pct);
+        const pct = y === 0 ? null : (x / y) * 100;
+        mainValueStr = pct === null ? "N/A" : fmtPct(pct);
         subLine = y === 0 ? "Whole value (Y) cannot be 0 — enter a non-zero Y." : `${fmtNum(x, 2)} is ${fmtPct(pct)} of ${fmtNum(y, 2)}`;
         kpi1Lbl = "Part Value (X)";
         kpi1Val = fmtNum(x, 2);
         kpi2Lbl = "Whole Value (Y)";
         kpi2Val = fmtNum(y, 2);
         kpi3Lbl = "Percentage";
-        kpi3Val = y === 0 ? "0%" : fmtPct(pct);
+        kpi3Val = pct === null ? "N/A" : fmtPct(pct);
         steps.push(`Formula: <code>Percentage = (X ÷ Y) × 100</code>`);
         steps.push(y === 0 ? `Guard: <code>Division by 0 prevented (Y = 0)</code>` : `Step 1: <code>${fmtNum(x, 2)} ÷ ${fmtNum(y, 2)} = ${(x / y).toFixed(4)}</code>`);
-        steps.push(`Step 2: <code>× 100 = ${y === 0 ? "0%" : fmtPct(pct)}</code>`);
+        steps.push(y === 0 ? `Result: <code>N/A</code>` : `Step 2: <code>× 100 = ${fmtPct(pct)}</code>`);
       } else if (mode === "reverse") {
-        const res = y === 0 ? 0 : x / (y / 100);
-        mainValueStr = y === 0 ? "0 (÷0 guarded)" : fmtNum(res, 2);
+        const res = y === 0 ? null : x / (y / 100);
+        mainValueStr = res === null ? "N/A" : fmtNum(res, 2);
         subLine = y === 0
           ? "Percentage (Y) cannot be 0 — enter a non-zero Y."
           : `${fmtNum(x, 2)} is ${fmtNum(y, 2)}% of ${fmtNum(res, 2)}`;
@@ -919,19 +948,19 @@
         kpi2Lbl = "Percentage (Y%)";
         kpi2Val = `${fmtNum(y, 2)}%`;
         kpi3Lbl = "Original Value";
-        kpi3Val = y === 0 ? "0" : fmtNum(res, 2);
+        kpi3Val = res === null ? "N/A" : fmtNum(res, 2);
         steps.push(`Formula: <code>Original Value = X ÷ (Y ÷ 100)</code>`);
         steps.push(y === 0
-          ? `Guard: <code>Division by 0 prevented (Y = 0)</code>`
+          ? `Guard: <code>Division by 0 prevented (Y = 0) → Result = N/A</code>`
           : `Step 1: <code>${fmtNum(y, 2)} ÷ 100 = ${(y / 100).toFixed(4)}</code>`);
         if (y !== 0) {
           steps.push(`Step 2: <code>${fmtNum(x, 2)} ÷ ${(y / 100).toFixed(4)} = ${fmtNum(res, 2)}</code>`);
         }
       } else {
         const diff = y - x;
-        const pct = x === 0 ? 0 : (diff / Math.abs(x)) * 100;
-        const dir = x === 0 ? "Base 0 (÷0 guarded)" : (diff > 0 ? "Increase ↑" : (diff < 0 ? "Decrease ↓" : "No Change"));
-        mainValueStr = x === 0 ? "0%" : `${diff > 0 ? "+" : ""}${fmtPct(pct)}`;
+        const pct = x === 0 ? null : (diff / Math.abs(x)) * 100;
+        const dir = x === 0 ? "Undefined (Base 0)" : (diff > 0 ? "Increase ↑" : (diff < 0 ? "Decrease ↓" : "No Change"));
+        mainValueStr = pct === null ? "N/A" : `${diff > 0 ? "+" : ""}${fmtPct(pct)}`;
         subLine = x === 0 ? "Initial value (X) cannot be 0 for % change — enter a non-zero X." : `${dir} from ${fmtNum(x, 2)} to ${fmtNum(y, 2)} (Difference: ${diff > 0 ? "+" : ""}${fmtNum(diff, 2)})`;
         kpi1Lbl = "Initial (X)";
         kpi1Val = fmtNum(x, 2);
@@ -941,7 +970,7 @@
         kpi3Val = mainValueStr;
         steps.push(`Formula: <code>% Change = [(Y − X) ÷ |X|] × 100</code>`);
         steps.push(`Difference: <code>${fmtNum(y, 2)} − ${fmtNum(x, 2)} = ${diff > 0 ? "+" : ""}${fmtNum(diff, 2)}</code>`);
-        steps.push(x === 0 ? `Guard: <code>Division by 0 prevented (X = 0)</code>` : `Percentage Change: <code>(${fmtNum(diff, 2)} ÷ ${fmtNum(Math.abs(x), 2)}) × 100 = ${mainValueStr} (${dir})</code>`);
+        steps.push(x === 0 ? `Guard: <code>Division by 0 prevented (X = 0) → N/A</code>` : `Percentage Change: <code>(${fmtNum(diff, 2)} ÷ ${fmtNum(Math.abs(x), 2)}) × 100 = ${mainValueStr} (${dir})</code>`);
       }
 
       card.innerHTML = `
@@ -983,28 +1012,30 @@
       }
 
       const profit = selling - cost;
-      const marginPct = selling === 0 ? 0 : (profit / selling) * 100;
-      const markupPct = cost === 0 ? 0 : (profit / cost) * 100;
+      const marginPct = selling === 0 ? null : (profit / selling) * 100;
+      const markupPct = cost === 0 ? null : (profit / cost) * 100;
+      const marginStr = marginPct === null ? "N/A" : fmtPct(marginPct);
+      const markupStr = markupPct === null ? "N/A" : fmtPct(markupPct);
 
       const steps = mode === "target"
         ? [
             `Required Selling Price: <code>Selling = Cost ÷ (1 − Margin%)</code>`,
             `Selling Price = <code>${fmtMoney(cost, cur)} ÷ (1 − ${(targetMargin / 100).toFixed(4)}) = ${fmtMoney(selling, cur)}</code>`,
             `Gross Profit = <code>${fmtMoney(selling, cur)} − ${fmtMoney(cost, cur)} = ${fmtMoney(profit, cur)}</code>`,
-            `Markup (%) = <code>(${fmtMoney(profit, cur)} ÷ ${fmtMoney(cost, cur)}) × 100 = ${fmtPct(markupPct)}</code>`
+            cost === 0 ? `Markup (%): <code>N/A (Cost price cannot be 0)</code>` : `Markup (%) = <code>(${fmtMoney(profit, cur)} ÷ ${fmtMoney(cost, cur)}) × 100 = ${markupStr}</code>`
           ]
         : [
             `Gross Profit: <code>Profit = Selling − Cost = ${fmtMoney(selling, cur)} − ${fmtMoney(cost, cur)} = ${fmtMoney(profit, cur)}</code>`,
-            `Profit Margin (%): <code>(Profit ÷ Selling) × 100 = ${fmtPct(marginPct)}</code>`,
-            `Markup (%): <code>(Profit ÷ Cost) × 100 = ${fmtPct(markupPct)}</code>`
+            selling === 0 ? `Profit Margin (%): <code>N/A (Selling price cannot be 0)</code>` : `Profit Margin (%): <code>(Profit ÷ Selling) × 100 = ${marginStr}</code>`,
+            cost === 0 ? `Markup (%): <code>N/A (Cost price cannot be 0)</code>` : `Markup (%): <code>(Profit ÷ Cost) × 100 = ${markupStr}</code>`
           ];
 
       card.innerHTML = `
         <div class="doc-card-header">
           <div>
             <div class="doc-type-kicker">${esc(heading)}</div>
-            <div class="doc-brand-name">${esc(fmtPct(marginPct))} Margin</div>
-            <div class="doc-brand-sub">${esc(L.grossProfit)}: ${esc(fmtMoney(profit, cur))} • ${esc(L.markup)}: ${esc(fmtPct(markupPct))}</div>
+            <div class="doc-brand-name">${esc(marginStr)} Margin</div>
+            <div class="doc-brand-sub">${esc(L.grossProfit)}: ${esc(fmtMoney(profit, cur))} • ${esc(L.markup)}: ${esc(markupStr)}</div>
           </div>
           <div class="doc-meta-box">
             <div>${esc(L.costPrice)}: <strong>${esc(fmtMoney(cost, cur))}</strong></div>
@@ -1014,8 +1045,8 @@
         <div class="doc-card-body">
           <div class="doc-summary-highlight">
             <div class="doc-kpi-box net"><div class="doc-kpi-label">${esc(L.grossProfit)}</div><div class="doc-kpi-val">${esc(fmtMoney(profit, cur))}</div></div>
-            <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.profitMargin)}</div><div class="doc-kpi-val">${esc(fmtPct(marginPct))}</div></div>
-            <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.markup)}</div><div class="doc-kpi-val">${esc(fmtPct(markupPct))}</div></div>
+            <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.profitMargin)}</div><div class="doc-kpi-val">${esc(marginStr)}</div></div>
+            <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.markup)}</div><div class="doc-kpi-val">${esc(markupStr)}</div></div>
           </div>
 
           ${splitBarHtml(cost, Math.max(0, profit), L.costPrice, L.grossProfit, "calc-split-secondary")}
@@ -1026,8 +1057,8 @@
               <tr><td>${esc(L.costPrice)}</td><td class="num">${esc(fmtMoney(cost, cur))}</td></tr>
               <tr><td>${esc(L.sellingPrice)}</td><td class="num"><strong>${esc(fmtMoney(selling, cur))}</strong></td></tr>
               <tr><td>${esc(L.grossProfit)}</td><td class="num"><strong>${esc(fmtMoney(profit, cur))}</strong></td></tr>
-              <tr><td>${esc(L.profitMargin)}</td><td class="num"><strong>${esc(fmtPct(marginPct))}</strong></td></tr>
-              <tr><td>${esc(L.markup)}</td><td class="num"><strong>${esc(fmtPct(markupPct))}</strong></td></tr>
+              <tr><td>${esc(L.profitMargin)}</td><td class="num"><strong>${esc(marginStr)}</strong></td></tr>
+              <tr><td>${esc(L.markup)}</td><td class="num"><strong>${esc(markupStr)}</strong></td></tr>
             </tbody>
           </table>
 
@@ -1036,7 +1067,7 @@
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
 
-      lastPlainText = `*${heading}*\n${L.costPrice}: ${fmtMoney(cost, cur)}\n${L.sellingPrice}: ${fmtMoney(selling, cur)}\n${L.grossProfit}: ${fmtMoney(profit, cur)}\n${L.profitMargin}: ${fmtPct(marginPct)}\n${L.markup}: ${fmtPct(markupPct)}`;
+      lastPlainText = `*${heading}*\n${L.costPrice}: ${fmtMoney(cost, cur)}\n${L.sellingPrice}: ${fmtMoney(selling, cur)}\n${L.grossProfit}: ${fmtMoney(profit, cur)}\n${L.profitMargin}: ${marginStr}\n${L.markup}: ${markupStr}`;
       syncWhatsAppHref();
       return;
     }
@@ -1311,10 +1342,39 @@
     if (TOOL_ID === "loan-calculator") {
       const P = Math.max(0, num(valOf("loanAmount", "1000000")));
       const annualRate = Math.min(100, Math.max(0, num(valOf("interestRate", "10"))));
-      const tenureVal = Math.max(1, num(valOf("loanTenure", "10")));
       const unit = valOf("tenureUnit", "years");
       const extraPay = Math.max(0, num(valOf("extraMonthly", "2500")));
-      const n = Math.min(600, Math.max(1, Math.round(unit === "years" ? tenureVal * 12 : tenureVal)));
+      const tenureRaw = String(valOf("loanTenure", "10")).trim();
+      const tenureParsed = num(tenureRaw, NaN);
+      const calcMonths = Number.isFinite(tenureParsed) && tenureParsed > 0 ? Math.round(unit === "years" ? tenureParsed * 12 : tenureParsed) : 0;
+
+      if (tenureRaw === "" || !Number.isFinite(tenureParsed) || calcMonths < 1) {
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">${esc(heading)}</div>
+              <div class="doc-brand-name">—</div>
+              <div class="doc-brand-sub">Enter a positive loan tenure (≥ 1 month) to calculate loan repayment.</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:14px;">
+              Loan tenure must be greater than 0 (${unit === "years" ? "e.g., 1–30 years" : "at least 1 month"}).
+            </div>
+            <div class="doc-summary-highlight">
+              <div class="doc-kpi-box net"><div class="doc-kpi-label">${esc(L.monthlyEmi)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.totalInterest)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">Payoff Time</div><div class="doc-kpi-val">—</div></div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        lastPlainText = `${heading}: Enter a positive loan tenure.`;
+        syncWhatsAppHref();
+        return;
+      }
+
+      const n = Math.min(600, calcMonths);
       const r = annualRate / 12 / 100;
 
       const pow = Math.pow(1 + r, n);
@@ -1416,7 +1476,36 @@
     if (TOOL_ID === "compound-interest-calculator") {
       const P = Math.max(0, num(valOf("ciPrincipal", "100000")));
       const ratePct = Math.min(100, Math.max(0, num(valOf("ciRate", "12"))));
-      const years = Math.min(50, Math.max(1, Math.round(num(valOf("ciYears", "10")))));
+      const yearsRaw = String(valOf("ciYears", "10")).trim();
+      const yearsParsed = num(yearsRaw, NaN);
+      const years = Number.isFinite(yearsParsed) ? Math.min(50, Math.round(yearsParsed)) : 0;
+
+      if (yearsRaw === "" || !Number.isFinite(yearsParsed) || years < 1) {
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">${esc(heading)}</div>
+              <div class="doc-brand-name">—</div>
+              <div class="doc-brand-sub">Enter a positive time period (≥ 1 year) to calculate compound interest.</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:14px;">
+              Time period must be at least 1 year (1 – 50 years).
+            </div>
+            <div class="doc-summary-highlight">
+              <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.totalInvested)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">${esc(L.interestEarned)}</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box net"><div class="doc-kpi-label">${esc(L.maturityValue)}</div><div class="doc-kpi-val">—</div></div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        lastPlainText = `${heading}: Enter a positive time period (≥ 1 year).`;
+        syncWhatsAppHref();
+        return;
+      }
+
       const freq = Math.max(1, num(valOf("ciFreq", "12"))); // 12, 4, 2, 1
       const monthlyAdd = Math.max(0, num(valOf("ciMonthlyAdd", "5000")));
 

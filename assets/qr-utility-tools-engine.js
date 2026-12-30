@@ -692,7 +692,8 @@
 
   function encodeEan13(raw) {
     const digitsOnly = String(raw || "").replace(/\D/g, "");
-    const base12 = (digitsOnly + "890123456789").slice(0, 12);
+    if (digitsOnly.length !== 12 && digitsOnly.length !== 13) return null;
+    const base12 = digitsOnly.slice(0, 12);
     let sum = 0;
     for (let i = 0; i < 12; i++) sum += Number(base12[i]) * (i % 2 === 0 ? 1 : 3);
     const check = (10 - (sum % 10)) % 10;
@@ -713,6 +714,7 @@
 
   function drawBarcodeToCanvas(type, value, barW, barH, showText, fg = "#0f172a", bg = "#ffffff", scaleMult = 1, addWatermark = false) {
     const encoded = type === "ean13" ? encodeEan13(value) : encodeCode128B(value);
+    if (!encoded) return { canvas: null, label: "" };
     const effW = barW * scaleMult;
     const effH = barH * scaleMult;
     const quiet = Math.round(22 * scaleMult);
@@ -1205,8 +1207,34 @@
 
     // ---- 4. BARCODE GENERATOR (CODE 128 & EAN-13) ----
     if (TOOL_ID === "barcode-generator") {
+      const dlBtn = document.getElementById("toolDownloadPngBtn");
       const bType = valOf("barcodeType", "code128"); // code128 | ean13
       const bVal = valOf("barcodeValue", bType === "ean13" ? "890123456789" : "SCOPE-2026-01");
+      const rawTrim = String(bVal || "").trim();
+      if (bType === "ean13" && !/^\d{12,13}$/.test(rawTrim)) {
+        activeCanvas = null;
+        lastExportBuilder = null;
+        lastCopyText = "";
+        if (dlBtn) dlBtn.disabled = true;
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">EAN-13 RETAIL BARCODE</div>
+              <div class="doc-brand-name">Invalid EAN-13 Input</div>
+              <div class="doc-brand-sub">EAN-13 requires exactly 12 or 13 numeric digits (13th check digit auto-computed).</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;">
+              Enter 12 or 13 digits (0–9) to generate a valid EAN-13 barcode (currently ${rawTrim.replace(/\D/g, "").length} digit${rawTrim.replace(/\D/g, "").length === 1 ? "" : "s"}). Example: <code>890123456789</code>.
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        return;
+      }
+
+      if (dlBtn) dlBtn.disabled = false;
       const barW = Math.min(4, Math.max(1, Math.round(num(valOf("barcodeWidth", "2"), 2))));
       const barH = Math.min(160, Math.max(50, Math.round(num(valOf("barcodeHeight", "90"), 90))));
       const showText = checkedOf("barcodeShowText");
@@ -1457,7 +1485,7 @@
     });
 
     document.getElementById("toolDownloadPngBtn")?.addEventListener("click", () => {
-      if (!activeCanvas && typeof lastExportBuilder !== "function") return;
+      if (!activeCanvas) return;
       if (IS_QR_OR_BARCODE && !isProUnlocked() && isUsingQrProPerks()) {
         openProModal({
           featureTitle: "Custom Brand QR Colors, Logo Overlay & High-Res Print Export",

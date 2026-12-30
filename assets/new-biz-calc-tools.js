@@ -52,13 +52,22 @@
 
   function getActiveAgencyBrand() {
     try {
-      const raw = localStorage.getItem("scopecard_agency_brands_v1");
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) return parsed[0];
-      if (parsed && Array.isArray(parsed.brands) && parsed.brands.length) {
-        return parsed.brands.find((b) => b.id === parsed.activeId) || parsed.brands[0];
-      }
+      const parseBrandPayload = (raw) => {
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          const activeId = localStorage.getItem("japikit_active_brand_id_v1");
+          return parsed.find((b) => b && b.id === activeId) || parsed[0];
+        }
+        if (parsed && Array.isArray(parsed.brands) && parsed.brands.length) {
+          const activeId = parsed.activeId || localStorage.getItem("japikit_active_brand_id_v1");
+          return parsed.brands.find((b) => b && b.id === activeId) || parsed.brands[0];
+        }
+        return null;
+      };
+      const primary = parseBrandPayload(localStorage.getItem("japikit_agency_brands_v1"));
+      if (primary) return primary;
+      return parseBrandPayload(localStorage.getItem("scopecard_agency_brands_v1"));
     } catch {}
     return null;
   }
@@ -719,12 +728,59 @@
     }
 
     function compute() {
-      const amount = Math.max(500, Number(invEl ? invEl.value : 10000) || 10000);
-      const rateParsed = Number(rateEl ? rateEl.value : 12);
-      const annualRate = Number.isFinite(rateParsed) ? Math.max(0, Math.min(40, rateParsed)) : 12;
-      const years = Math.max(1, Math.min(45, Math.round(Number(yearsEl ? yearsEl.value : 10) || 10)));
-      const stepParsed = Number(stepEl ? stepEl.value : 0);
-      const stepPct = mode === "sip" && Number.isFinite(stepParsed) ? Math.max(0, Math.min(50, stepParsed)) : 0;
+      const invRaw = invEl ? String(invEl.value).trim() : "10000";
+      const rateRaw = rateEl ? String(rateEl.value).trim() : "12";
+      const yearsRaw = yearsEl ? String(yearsEl.value).trim() : "10";
+      const stepRaw = stepEl ? String(stepEl.value).trim() : "0";
+
+      const invNum = Number(invRaw);
+      const rateNum = Number(rateRaw);
+      const yearsNum = Number(yearsRaw);
+      const years = Math.min(45, Math.round(yearsNum));
+
+      const validAmount = invRaw !== "" && Number.isFinite(invNum) && invNum > 0;
+      const validYears = yearsRaw !== "" && Number.isFinite(yearsNum) && years >= 1;
+      const validRate = rateRaw !== "" && Number.isFinite(rateNum) && rateNum >= 0;
+
+      if (!validAmount || !validYears || !validRate) {
+        lastRows = [];
+        card.classList.add("result-panel-mode");
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div>
+              <div class="doc-type-kicker">${mode === "sip" ? "MONTHLY SIP" : "LUMPSUM"} PROJECTION</div>
+              <div class="doc-brand-name">—</div>
+              <div class="doc-brand-sub">Enter a valid investment amount (&gt; 0), duration (≥ 1 year), and return rate (≥ 0%).</div>
+            </div>
+          </div>
+          <div class="doc-card-body">
+            <div style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:600;margin-bottom:14px;">
+              ${!validAmount ? "Please enter an investment amount greater than ₹0." : (!validYears ? "Please enter an investment period of at least 1 year." : "Please enter an expected annual return rate (0% or higher).")}
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+              <div style="background:var(--bg-input,#f8fafc);border:1px solid var(--border-input,#e2e8f0);border-radius:10px;padding:11px;">
+                <div style="font-size:11px;font-weight:700;color:var(--text-secondary,#64748b);">INVESTED AMOUNT</div>
+                <div style="font-size:16px;font-weight:800;margin-top:3px;">N/A</div>
+              </div>
+              <div style="background:var(--bg-input,#f8fafc);border:1px solid var(--border-input,#e2e8f0);border-radius:10px;padding:11px;">
+                <div style="font-size:11px;font-weight:700;color:var(--text-secondary,#64748b);">EST. RETURNS</div>
+                <div style="font-size:16px;font-weight:800;margin-top:3px;">N/A</div>
+              </div>
+              <div style="background:var(--bg-input,#f8fafc);border:1px solid var(--border-input,#e2e8f0);border-radius:10px;padding:11px;">
+                <div style="font-size:11px;font-weight:700;color:var(--text-secondary,#64748b);">TOTAL VALUE</div>
+                <div style="font-size:16px;font-weight:800;margin-top:3px;">N/A</div>
+              </div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>100% Free SIP Calculator • JapiKit</span></div>
+        `;
+        return;
+      }
+
+      const amount = invNum;
+      const annualRate = Math.max(0, Math.min(40, rateNum));
+      const stepParsed = Number(stepRaw);
+      const stepPct = mode === "sip" && stepRaw !== "" && Number.isFinite(stepParsed) ? Math.max(0, Math.min(50, stepParsed)) : 0;
 
       const monthlyRate = annualRate / 12 / 100;
       let totalInvested = 0;

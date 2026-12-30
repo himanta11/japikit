@@ -456,25 +456,30 @@
         totCred += c;
         weighted += g * c;
       });
-      const cgpa = totCred > 0 ? weighted / totCred : 0;
-      const pct = scale === 10 ? Math.min(100, cgpa * 9.5) : Math.min(100, (cgpa / 4) * 100);
-      lastCopyText = `CGPA: ${cgpa.toFixed(2)} / ${scale.toFixed(1)}\nEquivalent Percentage: ${pct.toFixed(2)}%\nTotal Credits: ${totCred}`;
+      const hasCredits = totCred > 0;
+      const cgpa = hasCredits ? weighted / totCred : null;
+      const pct = cgpa === null ? null : (scale === 10 ? Math.min(100, cgpa * 9.5) : Math.min(100, (cgpa / 4) * 100));
+      lastCopyText = hasCredits
+        ? `CGPA: ${cgpa.toFixed(2)} / ${scale.toFixed(1)}\nEquivalent Percentage: ${pct.toFixed(2)}%\nTotal Credits: ${totCred}`
+        : `CGPA: N/A (Enter credits > 0)`;
 
       card.innerHTML = `
         <div class="doc-card-header">
-          <div><div class="doc-type-kicker">WEIGHTED CGPA SUMMARY</div><div class="doc-brand-name">${cgpa.toFixed(2)} / ${scale.toFixed(1)}</div><div class="doc-brand-sub">Equivalent Percentage: ${pct.toFixed(2)}% • ${totCred} Total Credits</div></div>
+          <div><div class="doc-type-kicker">WEIGHTED CGPA SUMMARY</div><div class="doc-brand-name">${hasCredits ? `${cgpa.toFixed(2)} / ${scale.toFixed(1)}` : "—"}</div><div class="doc-brand-sub">${hasCredits ? `Equivalent Percentage: ${pct.toFixed(2)}% • ${totCred} Total Credits` : "Enter at least one semester/course with Credits &gt; 0"}</div></div>
         </div>
         <div class="doc-card-body">
           <div class="doc-summary-highlight">
-            <div class="doc-kpi-box net"><div class="doc-kpi-label">Final CGPA</div><div class="doc-kpi-val">${cgpa.toFixed(2)}</div></div>
-            <div class="doc-kpi-box"><div class="doc-kpi-label">Equivalent %</div><div class="doc-kpi-val">${pct.toFixed(2)}%</div></div>
+            <div class="doc-kpi-box net"><div class="doc-kpi-label">Final CGPA</div><div class="doc-kpi-val">${hasCredits ? cgpa.toFixed(2) : "N/A"}</div></div>
+            <div class="doc-kpi-box"><div class="doc-kpi-label">Equivalent %</div><div class="doc-kpi-val">${hasCredits ? `${pct.toFixed(2)}%` : "N/A"}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Total Credits</div><div class="doc-kpi-val">${totCred}</div></div>
           </div>
           <div class="calc-formula-box">
             <div class="calc-formula-title">Formula Breakdown</div>
             <ol class="calc-formula-steps">
-              <li>Weighted Sum = <code>${weighted.toFixed(2)}</code> ÷ Total Credits <code>${totCred}</code> = <code>${cgpa.toFixed(2)}</code></li>
-              <li>Percentage Conversion: <code>${scale === 10 ? `${cgpa.toFixed(2)} × 9.5 = ${pct.toFixed(2)}%` : `(${cgpa.toFixed(2)} ÷ 4.0) × 100 = ${pct.toFixed(2)}%`}</code></li>
+              ${hasCredits
+                ? `<li>Weighted Sum = <code>${weighted.toFixed(2)}</code> ÷ Total Credits <code>${totCred}</code> = <code>${cgpa.toFixed(2)}</code></li>
+                   <li>Percentage Conversion: <code>${scale === 10 ? `${cgpa.toFixed(2)} × 9.5 = ${pct.toFixed(2)}%` : `(${cgpa.toFixed(2)} ÷ 4.0) × 100 = ${pct.toFixed(2)}%`}</code></li>`
+                : `<li>Division by zero guarded: total credits must be greater than 0.</li>`}
             </ol>
           </div>
         </div>
@@ -492,17 +497,20 @@
         totCred += c;
         qualPts += g * c;
       });
-      const gpa = totCred > 0 ? qualPts / totCred : 0;
-      const standing = gpa >= 3.7 ? "Dean's List / Magna Cum Laude" : (gpa >= 3.0 ? "Good Academic Standing" : (gpa >= 2.0 ? "Satisfactory" : "Academic Warning"));
-      lastCopyText = `Weighted GPA: ${gpa.toFixed(2)} / 4.0\nTotal Credits: ${totCred}\nQuality Points: ${qualPts.toFixed(2)}\nStanding: ${standing}`;
+      const hasCredits = totCred > 0;
+      const gpa = hasCredits ? qualPts / totCred : null;
+      const standing = !hasCredits ? "Enter credits > 0" : (gpa >= 3.7 ? "Dean's List / Magna Cum Laude" : (gpa >= 3.0 ? "Good Academic Standing" : (gpa >= 2.0 ? "Satisfactory" : "Academic Warning")));
+      lastCopyText = hasCredits
+        ? `Weighted GPA: ${gpa.toFixed(2)} / 4.0\nTotal Credits: ${totCred}\nQuality Points: ${qualPts.toFixed(2)}\nStanding: ${standing}`
+        : `Weighted GPA: N/A (Enter credits > 0)`;
 
       card.innerHTML = `
         <div class="doc-card-header">
-          <div><div class="doc-type-kicker">WEIGHTED 4.0 GPA SUMMARY</div><div class="doc-brand-name">${gpa.toFixed(2)} / 4.00</div><div class="doc-brand-sub">${standing} • ${totCred} Credit Hours</div></div>
+          <div><div class="doc-type-kicker">WEIGHTED 4.0 GPA SUMMARY</div><div class="doc-brand-name">${hasCredits ? `${gpa.toFixed(2)} / 4.00` : "—"}</div><div class="doc-brand-sub">${hasCredits ? `${standing} • ${totCred} Credit Hours` : "Add at least one course with Credit Hours &gt; 0"}</div></div>
         </div>
         <div class="doc-card-body">
           <div class="doc-summary-highlight">
-            <div class="doc-kpi-box net"><div class="doc-kpi-label">Weighted GPA</div><div class="doc-kpi-val">${gpa.toFixed(2)}</div></div>
+            <div class="doc-kpi-box net"><div class="doc-kpi-label">Weighted GPA</div><div class="doc-kpi-val">${hasCredits ? gpa.toFixed(2) : "N/A"}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Total Credits</div><div class="doc-kpi-val">${totCred}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Quality Points</div><div class="doc-kpi-val">${qualPts.toFixed(1)}</div></div>
           </div>
@@ -510,7 +518,7 @@
             <div class="calc-formula-title">Formula Breakdown</div>
             <ol class="calc-formula-steps">
               <li>Quality Points = <code>Σ (Grade Point × Course Credits) = ${qualPts.toFixed(2)}</code></li>
-              <li>GPA = <code>${qualPts.toFixed(2)} ÷ ${totCred} = ${gpa.toFixed(2)}</code></li>
+              <li>GPA = <code>${hasCredits ? `${qualPts.toFixed(2)} ÷ ${totCred} = ${gpa.toFixed(2)}` : "N/A (total credits = 0)"}</code></li>
             </ol>
           </div>
         </div>
@@ -528,21 +536,26 @@
         totObt += ob;
         totMax += mx;
       });
-      const pct = totMax > 0 ? (totObt / totMax) * 100 : 0;
-      const div = pct >= 75 ? "Distinction (A+)" : (pct >= 60 ? "First Division (A)" : (pct >= 50 ? "Second Division (B)" : (pct >= 35 ? "Pass (C)" : "Needs Improvement")));
-      lastCopyText = `Total Marks: ${totObt} / ${totMax}\nPercentage: ${pct.toFixed(2)}%\nDivision: ${div}`;
+      const hasMax = totMax > 0;
+      const pct = hasMax ? (totObt / totMax) * 100 : null;
+      const div = !hasMax ? "" : (pct >= 75 ? "Distinction (A+)" : (pct >= 60 ? "First Division (A)" : (pct >= 50 ? "Second Division (B)" : (pct >= 35 ? "Pass (C)" : "Needs Improvement"))));
+      lastCopyText = hasMax
+        ? `Total Marks: ${totObt} / ${totMax}\nPercentage: ${pct.toFixed(2)}%\nDivision: ${div}`
+        : `Percentage: N/A (Enter max marks > 0)`;
 
       card.innerHTML = `
         <div class="doc-card-header">
-          <div><div class="doc-type-kicker">EXAM MARKS &amp; DIVISION</div><div class="doc-brand-name">${pct.toFixed(2)}%</div><div class="doc-brand-sub">${totObt} / ${totMax} Marks • ${div}</div></div>
+          <div><div class="doc-type-kicker">EXAM MARKS &amp; DIVISION</div><div class="doc-brand-name">${hasMax ? `${pct.toFixed(2)}%` : "—"}</div><div class="doc-brand-sub">${hasMax ? `${totObt} / ${totMax} Marks • ${div}` : "Enter at least one subject with Maximum Marks &gt; 0"}</div></div>
         </div>
         <div class="doc-card-body">
           <div class="doc-summary-highlight">
-            <div class="doc-kpi-box net"><div class="doc-kpi-label">Percentage</div><div class="doc-kpi-val">${pct.toFixed(2)}%</div></div>
+            <div class="doc-kpi-box net"><div class="doc-kpi-label">Percentage</div><div class="doc-kpi-val">${hasMax ? `${pct.toFixed(2)}%` : "N/A"}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Obtained</div><div class="doc-kpi-val">${totObt}</div></div>
             <div class="doc-kpi-box"><div class="doc-kpi-label">Maximum</div><div class="doc-kpi-val">${totMax}</div></div>
           </div>
-          <div class="calc-banner-save"><span>🎓 Overall Result: <strong>${div}</strong></span><span>${eduRows.length} Subjects</span></div>
+          ${hasMax
+            ? `<div class="calc-banner-save"><span>🎓 Overall Result: <strong>${div}</strong></span><span>${eduRows.length} Subjects</span></div>`
+            : `<div class="calc-banner-save" style="background:#fffbeb; border-color:#fde68a; color:#92400e;"><span>⚠️ Maximum marks cannot be 0</span><span>Enter Max Marks &gt; 0</span></div>`}
         </div>
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
@@ -551,10 +564,43 @@
 
     // ---- 12. STUDY TIME CALCULATOR ----
     if (TOOL_ID === "study-time-calculator") {
-      const topics = Math.max(1, Math.round(nonNeg(valOf("studyTopics", "24"))));
-      const hrsPerTopic = Math.max(0.25, nonNeg(valOf("studyHrsPerTopic", "2.5")));
-      const daysLeft = Math.max(1, Math.round(nonNeg(valOf("studyDays", "15"))));
-      const dailyCap = Math.max(0.5, nonNeg(valOf("studyDailyCap", "5")));
+      const topicsRaw = String(valOf("studyTopics", "24")).trim();
+      const hrsRaw = String(valOf("studyHrsPerTopic", "2.5")).trim();
+      const daysRaw = String(valOf("studyDays", "15")).trim();
+      const capRaw = String(valOf("studyDailyCap", "5")).trim();
+
+      const topicsNum = num(topicsRaw, NaN);
+      const hrsNum = num(hrsRaw, NaN);
+      const daysNum = num(daysRaw, NaN);
+      const capNum = num(capRaw, NaN);
+
+      const topics = Number.isFinite(topicsNum) ? Math.round(topicsNum) : 0;
+      const daysLeft = Number.isFinite(daysNum) ? Math.round(daysNum) : 0;
+
+      if (topicsRaw === "" || topics < 1 || daysRaw === "" || daysLeft < 1 || hrsRaw === "" || !Number.isFinite(hrsNum) || hrsNum <= 0) {
+        lastCopyText = "Study Schedule: Enter positive topics, hours per topic, and days until exam.";
+        card.innerHTML = `
+          <div class="doc-card-header">
+            <div><div class="doc-type-kicker">STUDY SCHEDULE PLAN</div><div class="doc-brand-name">—</div><div class="doc-brand-sub">Enter positive topics (&ge; 1), hours per topic (&gt; 0), and days (&ge; 1)</div></div>
+          </div>
+          <div class="doc-card-body">
+            <div class="calc-banner-save" style="background:#fffbeb; border-color:#fde68a; color:#92400e;">
+              <span>⚠️ ${topics < 1 || topicsRaw === "" ? "Topics / chapters must be at least 1." : (daysLeft < 1 || daysRaw === "" ? "Days until exam must be at least 1." : "Hours per topic must be greater than 0.")}</span>
+              <span>Valid inputs required</span>
+            </div>
+            <div class="doc-summary-highlight">
+              <div class="doc-kpi-box net"><div class="doc-kpi-label">Daily Target</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">Total Hours</div><div class="doc-kpi-val">—</div></div>
+              <div class="doc-kpi-box"><div class="doc-kpi-label">Total Sessions</div><div class="doc-kpi-val">—</div></div>
+            </div>
+          </div>
+          <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
+        `;
+        return;
+      }
+
+      const hrsPerTopic = hrsNum;
+      const dailyCap = capRaw !== "" && Number.isFinite(capNum) && capNum > 0 ? capNum : 5;
       const blockMin = Math.max(15, num(valOf("studyBlock", "50"), 50));
 
       const totalHrs = topics * hrsPerTopic;
