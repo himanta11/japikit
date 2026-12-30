@@ -211,7 +211,7 @@
       proQrResLabel: "Export Resolution & Standee Layout",
       proContrastWarn: "Low contrast detected — scanners may fail. Use a dark foreground on a light background.",
       proStandeeLabel: "Printable 1-Page Standee Card",
-      proPdfTargetTitle: "Pro Exact Target Size (KB / 300 DPI) & Batch",
+      proPdfTargetTitle: "Target Size Presets & Pro Options",
       proPdfSheetTitle: "Multi-Copy Print Sheet (A4 / 4×6)",
       proFreePromoTitle: "100% Free Forever — Zero Paywalls or Watermarks",
       proFreePromoDesc: "Need branded invoices, custom UPI QR standees, or A4 passport photo sheets? Explore JapiKit Business & Pro tools.",
@@ -288,7 +288,7 @@
       proQrResLabel: "एक्सपोर्ट रेज़ोल्यूशन और स्टैंडी कार्ड",
       proContrastWarn: "कम कॉन्ट्रास्ट — स्कैनर पढ़ने में विफल हो सकते हैं। हल्के बैकग्राउंड पर गहरा रंग चुनें।",
       proStandeeLabel: "प्रिंट-रेडी 1-पेज स्टैंडी कार्ड",
-      proPdfTargetTitle: "Pro सटीक टारगेट साइज़ (KB / 300 DPI) और बैच",
+      proPdfTargetTitle: "टारगेट साइज़ प्रीसेट और Pro विकल्प",
       proPdfSheetTitle: "मल्टी-कॉपी प्रिंट शीट (A4 / 4×6)",
       proFreePromoTitle: "100% हमेशा मुफ़्त — कोई वॉटरमार्क या पेवॉल नहीं",
       proFreePromoDesc: "क्या आपको ब्रांडेड इनवॉइस, UPI QR स्टैंडी या A4 पासपोर्ट फ़ोटो शीट चाहिए? JapiKit बिज़नेस और Pro टूल्स देखें।",
@@ -365,7 +365,7 @@
       proQrResLabel: "Resolución de Exportación y Tarjeta",
       proContrastWarn: "Bajo contraste detectado: el escáner podría fallar. Usa color oscuro sobre fondo claro.",
       proStandeeLabel: "Tarjeta Imprimible de 1 Página",
-      proPdfTargetTitle: "Tamaño Exacto Pro (KB / 300 DPI) y Lotes",
+      proPdfTargetTitle: "Preajustes de Tamaño y Opciones Pro",
       proPdfSheetTitle: "Hoja de Impresión Multi-Copia (A4 / 4×6)",
       proFreePromoTitle: "100% Gratis Siempre — Sin Límites ni Marcas de Agua",
       proFreePromoDesc: "¿Necesitas facturas con logo, tarjetas QR UPI o hojas de fotos pasaporte A4? Explora las herramientas Pro.",
@@ -442,7 +442,7 @@
       proQrResLabel: "Résolution d'Export & Chevalet",
       proContrastWarn: "Contraste faible détecté — le scan peut échouer. Utilisez un premier plan sombre sur fond clair.",
       proStandeeLabel: "Chevalet Imprimable 1 Page",
-      proPdfTargetTitle: "Taille Cible Pro (Ko / 300 DPI) & Lot",
+      proPdfTargetTitle: "Préréglages Taille Cible & Options Pro",
       proPdfSheetTitle: "Planche Photo Multi-Copies (A4 / 4×6)",
       proFreePromoTitle: "100% Gratuit Pour Toujours — Sans Filigrane",
       proFreePromoDesc: "Besoin de factures personnalisées, QR de paiement ou planches photo A4 ? Découvrez JapiKit Business & Pro.",
@@ -519,7 +519,7 @@
       proQrResLabel: "Export-Auflösung & Tischaufsteller",
       proContrastWarn: "Geringer Kontrast erkannt — Scanner könnten fehlschlagen. Dunkle Farbe auf hellem Hintergrund wählen.",
       proStandeeLabel: "Druckbarer 1-Seiten-Aufsteller",
-      proPdfTargetTitle: "Pro Zielgröße (KB / 300 DPI) & Stapel",
+      proPdfTargetTitle: "Zielgrößen-Presets & Pro-Optionen",
       proPdfSheetTitle: "Mehrfach-Druckbogen (A4 / 4×6)",
       proFreePromoTitle: "100% Dauerhaft Kostenlos — Ohne Wasserzeichen",
       proFreePromoDesc: "Benötigen Sie gebrandete Rechnungen, QR-Aufsteller oder A4-Passfotobögen? Entdecken Sie JapiKit Business & Pro.",
@@ -555,7 +555,7 @@
     i18n14LoadPromise = new Promise((resolve) => {
       const prefix = document.documentElement.getAttribute("data-sc-root-prefix") || "./";
       const s = document.createElement("script");
-      s.src = `${prefix}assets/i18n-14.js?v=20261209b`;
+      s.src = `${prefix}assets/i18n-14.js?v=20261230a`;
       s.async = true;
       s.onload = () => {
         mergeI18n14IntoPlatform();

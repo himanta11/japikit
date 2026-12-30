@@ -20,6 +20,11 @@
   const IS_BATCH_TOOL = ["jpg-to-pdf-converter", "pdf-merger", "image-compressor", "image-resizer", "png-to-jpg-converter", "image-to-jpg-converter"].includes(TOOL_ID);
 
   let activeTargetPreset = String(window.SC_DEFAULT_TARGET_PRESET || "off"); // off | 20 | 50 | 100 | 200 | 300dpi
+  function isPresetFree(presetVal) {
+    if (!presetVal || presetVal === "off") return true;
+    if (TOOL_ID === "pdf-compressor") return presetVal === "100" || presetVal === "200";
+    return presetVal === "50";
+  }
   let lastFreeFallbackBlob = null;
   let lastFreeFallbackName = "";
   let renderSeq = 0;
@@ -419,6 +424,183 @@
     return null;
   }
 
+  async function ensurePdfJs() {
+    if (window.pdfjsLib) {
+      if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+      return window.pdfjsLib;
+    }
+    const cdns = [
+      {
+        lib: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        worker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+      },
+      {
+        lib: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+        worker: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
+      }
+    ];
+    for (const c of cdns) {
+      try {
+        await new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${c.lib}"]`);
+          if (existing) {
+            if (window.pdfjsLib) return resolve();
+            existing.addEventListener("load", resolve);
+            existing.addEventListener("error", reject);
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = c.lib;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = c.worker;
+          return window.pdfjsLib;
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  async function buildCompressedPdfFromJpegPages(pageJpegs) {
+    if (window.PDFLib && window.PDFLib.PDFDocument) {
+      const outDoc = await window.PDFLib.PDFDocument.create();
+      outDoc.setTitle("");
+      outDoc.setAuthor("");
+      outDoc.setSubject("");
+      outDoc.setKeywords([]);
+      outDoc.setProducer("");
+      outDoc.setCreator("");
+      for (const pj of pageJpegs) {
+        const page = outDoc.addPage([pj.ptW, pj.ptH]);
+        const embedded = await outDoc.embedJpg(pj.jpgBytes);
+        page.drawImage(embedded, { x: 0, y: 0, width: pj.ptW, height: pj.ptH });
+      }
+      return await outDoc.save({ useObjectStreams: true, addDefaultPage: false, objectsPerTick: 200 });
+    }
+    const items = pageJpegs.map((pj) => ({ w: pj.pxW, h: pj.pxH, bytes: pj.jpgBytes }));
+    const blob = buildSimpleJpegPdfFallback(items, "portrait", 0);
+    return new Uint8Array(await blob.arrayBuffer());
+  }
+
+  // Render PDF pages via pdf.js, re-encode as JPEG at readable quality/scale, rebuild via pdf-lib
+  async function compressPdfRasterizedToTargetKB(arrayBuffer, targetKB, seqCheck, onStatus) {
+    const pdfjsLib = await ensurePdfJs();
+    if (!pdfjsLib) throw new Error("pdf.js unavailable");
+    await ensurePdfLib();
+
+    let pdf;
+    try {
+      pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)) }).promise;
+    } catch {
+      pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)), disableWorker: true }).promise;
+    }
+
+    const numPages = pdf.numPages || 1;
+    const targetBytes = Math.max(10, targetKB) * 1024;
+    const containerOverhead = 1400 + numPages * 450;
+    const imgBudgetBytes = Math.max(4096, targetBytes - containerOverhead);
+
+    // Readable bounds: long-edge pixel steps & minimum readable JPEG quality (0.28)
+    const longEdgeSteps = [1180, 940, 740];
+    const minQuality = 0.28;
+    const maxQuality = 0.85;
+    let bestAttempt = null;
+
+    async function encodeCanvasesAtQuality(renderedPages, q) {
+      const encoded = [];
+      let totalJpgBytes = 0;
+      for (const rp of renderedPages) {
+        const blob = await canvasToBlob(rp.canvas, "image/jpeg", q);
+        const jpgBytes = new Uint8Array(await blob.arrayBuffer());
+        totalJpgBytes += jpgBytes.length;
+        encoded.push({ ptW: rp.ptW, ptH: rp.ptH, pxW: rp.canvas.width, pxH: rp.canvas.height, jpgBytes });
+      }
+      return { encoded, totalJpgBytes };
+    }
+
+    for (let sIdx = 0; sIdx < longEdgeSteps.length; sIdx++) {
+      if (seqCheck && !seqCheck()) return null;
+      const targetLongEdge = longEdgeSteps[sIdx];
+      if (onStatus) onStatus(`Rendering ${numPages} page${numPages > 1 ? "s" : ""} (~${targetLongEdge}px)...`);
+
+      const renderedPages = [];
+      for (let p = 1; p <= numPages; p++) {
+        if (seqCheck && !seqCheck()) return null;
+        const page = await pdf.getPage(p);
+        const vp1 = page.getViewport({ scale: 1 });
+        const ptW = Math.max(1, vp1.width);
+        const ptH = Math.max(1, vp1.height);
+        const maxPtSide = Math.max(ptW, ptH);
+        const scale = Math.min(2.0, targetLongEdge / maxPtSide);
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        renderedPages.push({ canvas, ptW, ptH });
+      }
+
+      const minEnc = await encodeCanvasesAtQuality(renderedPages, minQuality);
+      if (minEnc.totalJpgBytes > imgBudgetBytes && sIdx < longEdgeSteps.length - 1) {
+        continue;
+      }
+
+      let chosenEnc = minEnc;
+      let chosenQ = minQuality;
+      if (minEnc.totalJpgBytes <= imgBudgetBytes) {
+        let lo = minQuality;
+        let hi = maxQuality;
+        for (let step = 0; step < 5; step++) {
+          if (seqCheck && !seqCheck()) return null;
+          const mid = (lo + hi) / 2;
+          const trial = await encodeCanvasesAtQuality(renderedPages, mid);
+          if (trial.totalJpgBytes <= imgBudgetBytes) {
+            chosenEnc = trial;
+            chosenQ = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+      }
+
+      if (seqCheck && !seqCheck()) return null;
+      if (onStatus) onStatus(`Rebuilding compressed PDF...`);
+      let pdfBytes = await buildCompressedPdfFromJpegPages(chosenEnc.encoded);
+
+      if (pdfBytes.length > targetBytes && chosenQ > minQuality) {
+        const lowerQ = Math.max(minQuality, chosenQ - 0.1);
+        const lowerEnc = await encodeCanvasesAtQuality(renderedPages, lowerQ);
+        const retryBytes = await buildCompressedPdfFromJpegPages(lowerEnc.encoded);
+        if (retryBytes.length < pdfBytes.length) pdfBytes = retryBytes;
+      }
+
+      if (!bestAttempt || pdfBytes.length < bestAttempt.bytes.length) {
+        bestAttempt = { bytes: pdfBytes, reachedTarget: pdfBytes.length <= targetBytes };
+      }
+
+      if (pdfBytes.length <= targetBytes) {
+        return { bytes: pdfBytes, rasterized: true, reachedTarget: true };
+      }
+    }
+
+    return {
+      bytes: bestAttempt ? bestAttempt.bytes : new Uint8Array(arrayBuffer),
+      rasterized: true,
+      reachedTarget: bestAttempt ? bestAttempt.bytes.length <= targetBytes : false
+    };
+  }
+
   async function createSamplePdfFile(name, pageTexts) {
     await ensurePdfLib();
     if (window.PDFLib && window.PDFLib.PDFDocument) {
@@ -541,6 +723,7 @@
           name: file.name,
           size: file.size,
           type: file.type || "image/png",
+          rawFile: file,
           dataUrl,
           img,
           width: img.naturalWidth || img.width,
@@ -684,14 +867,14 @@
     const targetPresetsHtml = HAS_TARGET_PRESETS
       ? `
         <div class="t-field">
-          <label>Exam / Portal Exact Target Presets (Pro)</label>
+          <label>Exam / Portal Target Presets ${TOOL_ID === "pdf-compressor" ? "(≤ 100 KB & ≤ 200 KB Free)" : "(≤ 50 KB Free)"}</label>
           <div class="pro-preset-pills" id="scTargetPresetPills">
             <button type="button" class="pro-preset-pill${activeTargetPreset === "off" ? " active" : ""}" data-target-preset="off">Manual (Free)</button>
-            <button type="button" class="pro-preset-pill${activeTargetPreset === "20" ? " active" : ""}" data-target-preset="20">≤ 20 KB</button>
-            <button type="button" class="pro-preset-pill${activeTargetPreset === "50" ? " active" : ""}" data-target-preset="50">≤ 50 KB</button>
-            <button type="button" class="pro-preset-pill${activeTargetPreset === "100" ? " active" : ""}" data-target-preset="100">≤ 100 KB</button>
-            <button type="button" class="pro-preset-pill${activeTargetPreset === "200" ? " active" : ""}" data-target-preset="200">≤ 200 KB</button>
-            ${TOOL_ID !== "pdf-compressor" ? `<button type="button" class="pro-preset-pill${activeTargetPreset === "300dpi" ? " active" : ""}" data-target-preset="300dpi">300 DPI</button>` : ""}
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "20" ? " active" : ""}" data-target-preset="20">≤ 20 KB (Pro)</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "50" ? " active" : ""}" data-target-preset="50">≤ 50 KB ${TOOL_ID === "pdf-compressor" ? "(Pro)" : "(Free)"}</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "100" ? " active" : ""}" data-target-preset="100">≤ 100 KB ${TOOL_ID === "pdf-compressor" ? "(Free)" : "(Pro)"}</button>
+            <button type="button" class="pro-preset-pill${activeTargetPreset === "200" ? " active" : ""}" data-target-preset="200">≤ 200 KB ${TOOL_ID === "pdf-compressor" ? "(Free)" : "(Pro)"}</button>
+            ${TOOL_ID !== "pdf-compressor" ? `<button type="button" class="pro-preset-pill${activeTargetPreset === "300dpi" ? " active" : ""}" data-target-preset="300dpi">300 DPI (Pro)</button>` : ""}
           </div>
         </div>
       `
@@ -705,9 +888,9 @@
       <div class="pro-panel-head">
         <span class="pro-panel-title">
           <span class="pro-pill-badge" data-pro-pill>PRO</span>
-          <span data-i18n="proPdfTargetTitle">Pro Exact Target Size (KB / 300 DPI) &amp; Batch</span>
+          <span>Target Size Presets &amp; Pro Options</span>
         </span>
-        <span class="pro-panel-hint" data-i18n="proBrandHint">Preview live for free • Export unbranded with Pro ($7 / ₹499)</span>
+        <span class="pro-panel-hint">${TOOL_ID === "pdf-compressor" ? "≤ 100/200 KB presets are free • Pro unlocks ≤ 20/50 KB &amp; extra features ($7 / ₹499)" : "≤ 50 KB preset is free • Pro unlocks ≤ 20/100/200 KB, 300 DPI &amp; batch ($7 / ₹499)"}</span>
       </div>
       ${passportControls}
       ${targetPresetsHtml}
@@ -800,11 +983,11 @@
       return;
     }
 
+    if (dlBtn) dlBtn.disabled = true;
+    try {
     if (["jpg-to-pdf-converter", "pdf-merger", "pdf-compressor", "pdf-splitter"].includes(TOOL_ID)) {
       await ensurePdfLib();
     }
-
-    if (dlBtn) dlBtn.disabled = false;
 
     // ---- 1. JPG TO PDF CONVERTER ----
     if (TOOL_ID === "jpg-to-pdf-converter") {
@@ -931,46 +1114,103 @@
     // ---- 3. PDF COMPRESSOR ----
     if (TOOL_ID === "pdf-compressor") {
       const f = uploadedFiles[0];
+      const origSize = f.size;
       const targetKBNum = ["20", "50", "100", "200"].includes(activeTargetPreset) ? Number(activeTargetPreset) : 0;
+      const targetBytes = targetKBNum ? targetKBNum * 1024 : 0;
       const level = targetKBNum ? "high" : valOf("compressLevel", "medium"); // low | medium | high
-      let outBytes;
+
+      let structuralBytes = new Uint8Array(f.arrayBuffer);
+      await ensurePdfLib();
       if (window.PDFLib && window.PDFLib.PDFDocument) {
-        const src = await window.PDFLib.PDFDocument.load(f.arrayBuffer, { ignoreEncryption: true });
-        // Rebuild clean PDF copy stripping unused objects & bloat metadata
-        const cleanDoc = await window.PDFLib.PDFDocument.create();
-        const copied = await cleanDoc.copyPages(src, src.getPageIndices());
-        copied.forEach((p) => cleanDoc.addPage(p));
-        if (level === "high" || level === "medium") {
-          cleanDoc.setTitle("");
-          cleanDoc.setAuthor("");
-          cleanDoc.setSubject("");
-          cleanDoc.setKeywords([]);
-          cleanDoc.setProducer("");
-          cleanDoc.setCreator("");
-        }
-        outBytes = await cleanDoc.save({
-          useObjectStreams: true,
-          addDefaultPage: false,
-          objectsPerTick: level === "high" ? 200 : 50
-        });
-      } else {
-        outBytes = new Uint8Array(f.arrayBuffer);
+        try {
+          const src = await window.PDFLib.PDFDocument.load(f.arrayBuffer, { ignoreEncryption: true });
+          const cleanDoc = await window.PDFLib.PDFDocument.create();
+          const copied = await cleanDoc.copyPages(src, src.getPageIndices());
+          copied.forEach((p) => cleanDoc.addPage(p));
+          if (level === "high" || level === "medium") {
+            cleanDoc.setTitle("");
+            cleanDoc.setAuthor("");
+            cleanDoc.setSubject("");
+            cleanDoc.setKeywords([]);
+            cleanDoc.setProducer("");
+            cleanDoc.setCreator("");
+          }
+          const savedBytes = await cleanDoc.save({
+            useObjectStreams: true,
+            addDefaultPage: false,
+            objectsPerTick: level === "high" ? 200 : 50
+          });
+          if (savedBytes.length < structuralBytes.length) {
+            structuralBytes = savedBytes;
+          }
+        } catch {}
       }
 
-      activeOutputBlob = new Blob([outBytes], { type: "application/pdf" });
+      let finalBytes = structuralBytes;
+      let wasRasterized = false;
+      let rasterNotice = "";
+
+      if (targetKBNum && structuralBytes.length > targetBytes) {
+        card.innerHTML = `<div style="padding:28px; text-align:center; color:#475569; font-weight:600;">⏳ Optimizing PDF pages for ≤ ${targetKBNum} KB in your browser...</div>`;
+        try {
+          const rasterRes = await compressPdfRasterizedToTargetKB(
+            f.arrayBuffer,
+            targetKBNum,
+            () => renderSeq === mySeq,
+            (msg) => {
+              if (renderSeq === mySeq) {
+                card.innerHTML = `<div style="padding:28px; text-align:center; color:#475569; font-weight:600;">⏳ ${esc(msg)}</div>`;
+              }
+            }
+          );
+          if (renderSeq !== mySeq || !rasterRes) return;
+          if (rasterRes.bytes.length < finalBytes.length) {
+            finalBytes = rasterRes.bytes;
+            wasRasterized = true;
+          } else {
+            rasterNotice = "Rasterized output was not smaller than your lossless copy, so the smaller file was kept.";
+          }
+        } catch {
+          rasterNotice = "Browser page rasterization failed in this session; lossless structural compression applied instead.";
+        }
+      }
+
+      if (renderSeq !== mySeq) return;
+      let keptOriginal = false;
+      if (finalBytes.length >= origSize) {
+        finalBytes = new Uint8Array(f.arrayBuffer);
+        wasRasterized = false;
+        keptOriginal = true;
+      }
+
+      activeOutputBlob = new Blob([finalBytes], { type: "application/pdf" });
       activeOutputName = f.name.replace(/\.pdf$/i, "") + (targetKBNum ? `-under-${targetKBNum}kb.pdf` : "-compressed.pdf");
-      lastFreeFallbackBlob = activeOutputBlob;
+      lastFreeFallbackBlob = new Blob([structuralBytes.length < origSize ? structuralBytes : new Uint8Array(f.arrayBuffer)], { type: "application/pdf" });
       lastFreeFallbackName = f.name.replace(/\.pdf$/i, "") + "-compressed.pdf";
 
-      const origSize = f.size;
       const newSize = activeOutputBlob.size;
       const savedBytes = Math.max(0, origSize - newSize);
       const savedPct = origSize > 0 ? Math.round((savedBytes / origSize) * 1000) / 10 : 0;
+      const metTarget = targetKBNum ? newSize <= targetBytes : false;
       const targetBadge = targetKBNum
-        ? (newSize <= targetKBNum * 1024
-          ? `✓ Meets ≤ ${targetKBNum} KB Portal Preset`
-          : `Aggressive compression applied (Target ≤ ${targetKBNum} KB)`)
-        : `✓ Re-packed with PDF Object Streams & clean metadata (${level} profile)`;
+        ? (metTarget
+          ? (wasRasterized
+            ? `✓ Compressed to ${fmtBytes(newSize)} (≤ ${targetKBNum} KB) • Pages re-encoded as JPEG`
+            : `✓ Meets ≤ ${targetKBNum} KB without rasterizing (text stays selectable)`)
+          : `Target ≤ ${targetKBNum} KB not reached within readable bounds — real output size: ${fmtBytes(newSize)}`)
+        : (keptOriginal
+          ? `Already compact (${fmtBytes(origSize)}) — original kept so output is never larger`
+          : `✓ Re-packed with PDF Object Streams & clean metadata (${level} profile)`);
+
+      const extraNotices = [];
+      if (wasRasterized) {
+        extraNotices.push(`<div class="sc-pdf-warn-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:12.5px;line-height:1.5;"><strong>Note — Text is non-selectable:</strong> Pages were rendered and re-encoded as JPEG images to reduce file size. Check readability before submitting to a portal.</div>`);
+      }
+      if (targetKBNum && !metTarget) {
+        extraNotices.push(`<div class="sc-pdf-warn-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #94a3b8;background:#f8fafc;color:#334155;font-size:12.5px;line-height:1.5;"><strong>Could not reach ≤ ${targetKBNum} KB while keeping pages readable:</strong> This ${f.pageCount}-page PDF compressed to <strong>${fmtBytes(newSize)}</strong>. For multi-page scans, extract only needed pages with <a href="/pdf-splitter/" style="color:#0369a1;font-weight:700;">PDF Splitter</a> or try the 200 KB preset.</div>`);
+      } else if (rasterNotice) {
+        extraNotices.push(`<div class="sc-pdf-warn-box" style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:12.5px;line-height:1.5;">${esc(rasterNotice)}</div>`);
+      }
 
       card.innerHTML = `
         <div class="doc-card-header">
@@ -993,6 +1233,7 @@
             <span>${esc(targetBadge)}</span>
             <span>${fmtBytes(origSize)} → ${fmtBytes(newSize)}</span>
           </div>
+          ${extraNotices.join("")}
         </div>
         <div class="doc-card-footer"><span>${esc(d.footerNote)}</span>${wmHtml}</div>
       `;
@@ -1078,11 +1319,19 @@
         outH = res.height;
         effQual = res.quality;
         activeOutputName = f.name.replace(/\.[^.]+$/, "") + `-${targetKBNum}kb.${ext}`;
+        if (f.rawFile && f.type === (fmt === "image/webp" ? "image/webp" : "image/jpeg") && activeOutputBlob.size > f.size && f.size <= targetKBNum * 1024) {
+          activeOutputBlob = f.rawFile;
+          outW = f.width;
+          outH = f.height;
+        }
       } else if (is300Dpi) {
         activeOutputBlob = await patchJpegDpi(await canvasToBlob(c, "image/jpeg", qual), 300);
         activeOutputName = f.name.replace(/\.[^.]+$/, "") + `-300dpi.jpg`;
       } else {
         activeOutputBlob = standardBlob;
+        if (f.rawFile && f.type === fmt && activeOutputBlob.size > f.size) {
+          activeOutputBlob = f.rawFile;
+        }
         activeOutputName = lastFreeFallbackName;
       }
       activePreviewUrl = URL.createObjectURL(activeOutputBlob);
@@ -1395,6 +1644,11 @@
       `;
       return;
     }
+    } finally {
+      if (dlBtn && renderSeq === mySeq) {
+        dlBtn.disabled = !activeOutputBlob;
+      }
+    }
   }
 
   // ==================== LANGUAGE SYNC ====================
@@ -1560,7 +1814,7 @@
       }
 
       // Target KB/DPI free fallback -> Standard manual quality blob
-      if (forceFreeFallback && activeTargetPreset !== "off" && lastFreeFallbackBlob && filesToExport.length <= 1) {
+      if (forceFreeFallback && !isPresetFree(activeTargetPreset) && lastFreeFallbackBlob && filesToExport.length <= 1) {
         triggerBlobDownload(lastFreeFallbackBlob, lastFreeFallbackName || activeOutputName);
         showToast("✓ Downloaded free standard-quality file!");
         return;
@@ -1610,7 +1864,7 @@
       if (TOOL_ID === "image-compressor" && filesToExport.length > 1) {
         const qual = Math.min(1, Math.max(0.1, num(valOf("imgQuality", "75"), 75) / 100));
         const fmt = valOf("imgFormat", "image/jpeg");
-        const targetKBNum = (!forceFreeFallback && ["20", "50", "100", "200"].includes(activeTargetPreset)) ? Number(activeTargetPreset) : 0;
+        const targetKBNum = ((isPresetFree(activeTargetPreset) || !forceFreeFallback) && ["20", "50", "100", "200"].includes(activeTargetPreset)) ? Number(activeTargetPreset) : 0;
         const is300 = !forceFreeFallback && activeTargetPreset === "300dpi";
         const ext = (targetKBNum || is300) ? "jpg" : (fmt === "image/webp" ? "webp" : "jpg");
         for (const f of filesToExport) {
@@ -1630,7 +1884,7 @@
       if (TOOL_ID === "image-resizer" && filesToExport.length > 1) {
         const mode = valOf("resizeMode", "px");
         const fmt = valOf("resizeFormat", "image/png");
-        const targetKBNum = (!forceFreeFallback && ["20", "50", "100", "200"].includes(activeTargetPreset)) ? Number(activeTargetPreset) : 0;
+        const targetKBNum = ((isPresetFree(activeTargetPreset) || !forceFreeFallback) && ["20", "50", "100", "200"].includes(activeTargetPreset)) ? Number(activeTargetPreset) : 0;
         const is300 = !forceFreeFallback && activeTargetPreset === "300dpi";
         const ext = (targetKBNum || is300) ? "jpg" : (fmt === "image/jpeg" ? "jpg" : (fmt === "image/webp" ? "webp" : "png"));
         for (const f of filesToExport) {
@@ -1686,7 +1940,7 @@
       if (!pro) {
         const isPassportSheet = TOOL_ID === "passport-photo-maker" && valOf("ppLayout", "single") === "sheet";
         const isProBatch = IS_MULTI && uploadedFiles.length > FREE_BATCH_LIMIT;
-        const isProPreset = HAS_TARGET_PRESETS && activeTargetPreset !== "off";
+        const isProPreset = HAS_TARGET_PRESETS && !isPresetFree(activeTargetPreset);
 
         if (isPassportSheet) {
           openProModal({
@@ -1710,9 +1964,12 @@
         }
         if (isProPreset) {
           const label = activeTargetPreset === "300dpi" ? "300 DPI Print Metadata" : `Exact ≤ ${activeTargetPreset} KB Portal Target`;
+          const desc = TOOL_ID === "pdf-compressor"
+            ? "Unlock Pro ($7 / ₹499 one-time) for ≤ 20 KB and ≤ 50 KB PDF presets (100 KB and 200 KB PDF presets stay free), or download free at standard quality."
+            : "Unlock Pro ($7 / ₹499 one-time) for ≤ 20 KB, 100 KB, 200 KB, and 300 DPI image presets (≤ 50 KB image preset stays free), or download free at standard quality.";
           openProModal({
             featureTitle: `Pro Portal Preset: ${label}`,
-            featureDesc: "Unlock Pro ($7 / ₹499 one-time) for instant exact-KB exam/government portal compression and 300 DPI presets, or download free at standard quality.",
+            featureDesc: desc,
             freeFallbackLabel: "Download Free (Standard Quality)",
             onFreeFallback: () => runPdfImageDownload(true),
             onUnlocked: () => runPdfImageDownload(false)
@@ -1754,8 +2011,8 @@
         if (target) target.textContent = rng.value + (rng.dataset.suffix || "%");
       });
       renderFileQueue();
-      activeTargetPreset = "off";
-      document.querySelectorAll("[data-target-preset]").forEach((b) => b.classList.toggle("active", b.dataset.targetPreset === "off"));
+      activeTargetPreset = String(window.SC_DEFAULT_TARGET_PRESET || "off");
+      document.querySelectorAll("[data-target-preset]").forEach((b) => b.classList.toggle("active", b.dataset.targetPreset === activeTargetPreset));
       processAndRender();
       showToast(tDict().toastReset);
     });

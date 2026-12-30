@@ -242,7 +242,7 @@
       soloFeat1: "1 Brand Profile & Watermark Removal",
       soloFeat2: "Custom Logo & Authorized Signature",
       soloFeat3: "High-Res QR with Logo & Standees",
-      soloFeat4: "25-File Batch & Passport Print Sheets",
+      soloFeat4: "25-File Batch, ≤ 20 KB / 300 DPI Presets & Passport Sheets",
       soloCta: "⚡ Unlock Solo Pro ($7 / ₹499)",
       soloActiveCta: "✓ Solo Pro Active",
       agencyTag: "TEAM & AGENCY",
