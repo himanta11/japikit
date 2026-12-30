@@ -69,17 +69,17 @@
     }
   }
 
-  // Dynamic meta sync for homepage JapiKit builder modes (?mode=receipt|quote|handover)
+  // Dynamic meta sync for JapiKit Deal Builder routes (?mode=receipt|quote|handover)
   function syncDynamicRouteMeta() {
     const p = location.pathname.replace(/\/+$/, "") || "/";
-    if (p !== "/" && p !== "/index.html") return;
+    if (p !== "/deal-builder") return;
     const params = new URLSearchParams(location.search);
     const mode = (params.get("mode") || "").toLowerCase();
     const MODE_SEO = {
       deal: {
-        title: "Deal & Scope of Work Summary Card Generator — JapiKit",
-        description: "Turn messy client chats into a clean 1-page Scope of Work & Deal Summary Card with deliverables, payment terms, and revision limits in 30 seconds.",
-        canonical: `${CFG.siteOrigin}/`
+        title: "Scope & Deal Card Builder (Receipt, Quote & Handover) — JapiKit",
+        description: "Turn messy client chats into a clean 1-page Scope of Work & Deal Builder card with deliverables, payment terms, and revision limits in 30 seconds.",
+        canonical: `${CFG.siteOrigin}/deal-builder/`
       },
       receipt: {
         title: "Free Fee & Payment Receipt Card Generator — JapiKit",
@@ -94,7 +94,7 @@
       handover: {
         title: "Equipment & Room Handover Deposit Card Generator — JapiKit",
         description: "Document room rentals, camera/equipment loans, condition checklists, and refundable security deposits on one clean shareable card.",
-        canonical: `${CFG.siteOrigin}/`
+        canonical: `${CFG.siteOrigin}/deal-builder/`
       }
     };
     if (mode && MODE_SEO[mode]) {

@@ -2039,7 +2039,7 @@
     en: {
       aboutKicker: "🏢 Built for Clarity, Speed & Privacy",
       aboutTitle: "About JapiKit",
-      aboutSub: "JapiKit is a standalone, 100% client-side browser utility hub offering 49+ tools across business documents, calculators, PDF/image utilities, text tools, QR/barcodes, and education—with zero server uploads and 14 languages.",
+      aboutSub: "JapiKit is a standalone, 100% client-side browser utility hub offering 56+ tools across business documents, calculators, PDF/image utilities, text tools, QR/barcodes, and education—with zero server uploads and 14 languages.",
       aboutSec1: "1. What JapiKit Is",
       aboutSec2: "2. Privacy-First Browser Architecture",
       aboutSec3: "3. Free Tools & One-Time Pro Tiers",
@@ -2048,7 +2048,7 @@
     hi: {
       aboutKicker: "🏢 स्पष्टता, गति और गोपनीयता के लिए निर्मित",
       aboutTitle: "JapiKit के बारे में (About JapiKit)",
-      aboutSub: "JapiKit एक स्वतंत्र, 100% क्लाइंट-साइड ब्राउज़र यूटिलिटी हब है जो बिज़नेस दस्तावेज़, कैलकुलेटर, PDF/इमेज, टेक्स्ट, QR/बारकोड और शिक्षा के 49+ टूल बिना सर्वर अपलोड के 14 भाषाओं में प्रदान करता है।",
+      aboutSub: "JapiKit एक स्वतंत्र, 100% क्लाइंट-साइड ब्राउज़र यूटिलिटी हब है जो बिज़नेस दस्तावेज़, कैलकुलेटर, PDF/इमेज, टेक्स्ट, QR/बारकोड और शिक्षा के 56+ टूल बिना सर्वर अपलोड के 14 भाषाओं में प्रदान करता है।",
       aboutSec1: "1. JapiKit क्या है",
       aboutSec2: "2. प्राइवेसी-फर्स्ट ब्राउज़र आर्किटेक्चर",
       aboutSec3: "3. फ्री टूल्स और वन-टाइम Pro प्लान",
@@ -2057,7 +2057,7 @@
     es: {
       aboutKicker: "🏢 Creado para Claridad, Rapidez y Privacidad",
       aboutTitle: "Acerca de JapiKit",
-      aboutSub: "JapiKit es un centro independiente de utilidades 100% en el navegador con más de 49 herramientas para negocios, calculadoras, PDF/imágenes, texto, QR y educación, sin subidas al servidor y en 14 idiomas.",
+      aboutSub: "JapiKit es un centro independiente de utilidades 100% en el navegador con más de 56 herramientas para negocios, calculadoras, PDF/imágenes, texto, QR y educación, sin subidas al servidor y en 14 idiomas.",
       aboutSec1: "1. Qué es JapiKit",
       aboutSec2: "2. Arquitectura de navegador centrada en la privacidad",
       aboutSec3: "3. Herramientas gratuitas y planes Pro de pago único",
@@ -2066,7 +2066,7 @@
     fr: {
       aboutKicker: "🏢 Conçu pour la Clarté, la Vitesse et la Confidentialité",
       aboutTitle: "À propos de JapiKit",
-      aboutSub: "JapiKit est une plateforme autonome 100 % côté client réunissant 49+ outils de documents professionnels, calculateurs, PDF/images, texte, QR et éducation, sans téléversement serveur et en 14 langues.",
+      aboutSub: "JapiKit est une plateforme autonome 100 % côté client réunissant 56+ outils de documents professionnels, calculateurs, PDF/images, texte, QR et éducation, sans téléversement serveur et en 14 langues.",
       aboutSec1: "1. Qu'est-ce que JapiKit",
       aboutSec2: "2. Architecture navigateur axée sur la confidentialité",
       aboutSec3: "3. Outils gratuits et licences Pro à paiement unique",
@@ -2075,7 +2075,7 @@
     de: {
       aboutKicker: "🏢 Entwickelt für Klarheit, Tempo & Datenschutz",
       aboutTitle: "Über JapiKit",
-      aboutSub: "JapiKit ist ein eigenständiges, zu 100 % lokal im Browser laufendes Tool-Hub mit über 49 Werkzeugen für Dokumente, Rechner, PDF/Bilder, Text, QR-Codes und Bildung—ohne Server-Uploads in 14 Sprachen.",
+      aboutSub: "JapiKit ist ein eigenständiges, zu 100 % lokal im Browser laufendes Tool-Hub mit über 56 Werkzeugen für Dokumente, Rechner, PDF/Bilder, Text, QR-Codes und Bildung—ohne Server-Uploads in 14 Sprachen.",
       aboutSec1: "1. Was JapiKit ist",
       aboutSec2: "2. Datenschutzfreundliche Browser-Architektur",
       aboutSec3: "3. Kostenlose Tools & einmalige Pro-Tarife",
@@ -2084,7 +2084,7 @@
     pt: {
       aboutKicker: "🏢 Feito para Clareza, Agilidade e Privacidade",
       aboutTitle: "Sobre o JapiKit",
-      aboutSub: "O JapiKit é um hub independente de utilidades 100% no navegador com 49+ ferramentas para documentos comerciais, calculadoras, PDF/imagem, texto, QR e educação—sem uploads para servidor e em 14 idiomas.",
+      aboutSub: "O JapiKit é um hub independente de utilidades 100% no navegador com 56+ ferramentas para documentos comerciais, calculadoras, PDF/imagem, texto, QR e educação—sem uploads para servidor e em 14 idiomas.",
       aboutSec1: "1. O que é o JapiKit",
       aboutSec2: "2. Arquitetura de navegador focada em privacidade",
       aboutSec3: "3. Ferramentas gratuitas e planos Pro de pagamento único",
@@ -2093,7 +2093,7 @@
     ja: {
       aboutKicker: "🏢 明快さ・高速・プライバシー重視の設計",
       aboutTitle: "JapiKit について",
-      aboutSub: "JapiKitはビジネス書類・計算機・PDF/画像・テキスト・QR/バーコード・学習ツールなど49種以上をサーバー送信なしでブラウザ完結提供する14言語対応ユーティリティハブです。",
+      aboutSub: "JapiKitはビジネス書類・計算機・PDF/画像・テキスト・QR/バーコード・学習ツールなど56種以上をサーバー送信なしでブラウザ完結提供する14言語対応ユーティリティハブです。",
       aboutSec1: "1. JapiKit とは",
       aboutSec2: "2. プライバシー重視のブラウザ設計",
       aboutSec3: "3. 無料ツールと買い切り Pro プラン",
@@ -2102,7 +2102,7 @@
     ru: {
       aboutKicker: "🏢 Создано для скорости, ясности и приватности",
       aboutTitle: "О платформе JapiKit",
-      aboutSub: "JapiKit — независимый браузерный хаб с 49+ инструментами для документов, калькуляторов, PDF/изображений, текста, QR-кодов и учебы без загрузки файлов на сервер на 14 языках.",
+      aboutSub: "JapiKit — независимый браузерный хаб с 56+ инструментами для документов, калькуляторов, PDF/изображений, текста, QR-кодов и учебы без загрузки файлов на сервер на 14 языках.",
       aboutSec1: "1. Что такое JapiKit",
       aboutSec2: "2. Приватная локальная архитектура в браузере",
       aboutSec3: "3. Бесплатные инструменты и разовые тарифы Pro",
@@ -2111,7 +2111,7 @@
     it: {
       aboutKicker: "🏢 Progettato per Chiarezza, Velocità e Privacy",
       aboutTitle: "Informazioni su JapiKit",
-      aboutSub: "JapiKit è un hub autonomo 100% lato client con oltre 49 strumenti per documenti aziendali, calcolatori, PDF/immagini, testo, QR e istruzione—senza upload su server e in 14 lingue.",
+      aboutSub: "JapiKit è un hub autonomo 100% lato client con oltre 56 strumenti per documenti aziendali, calcolatori, PDF/immagini, testo, QR e istruzione—senza upload su server e in 14 lingue.",
       aboutSec1: "1. Cos'è JapiKit",
       aboutSec2: "2. Architettura browser orientata alla privacy",
       aboutSec3: "3. Strumenti gratuiti e piani Pro una tantum",
@@ -2120,7 +2120,7 @@
     id: {
       aboutKicker: "🏢 Dirancang untuk Kejelasan, Kecepatan & Privasi",
       aboutTitle: "Tentang JapiKit",
-      aboutSub: "JapiKit adalah pusat utilitas browser mandiri 100% sisi klien dengan 49+ alat dokumen bisnis, kalkulator, PDF/gambar, teks, QR/barcode, dan pendidikan—tanpa unggah server dalam 14 bahasa.",
+      aboutSub: "JapiKit adalah pusat utilitas browser mandiri 100% sisi klien dengan 56+ alat dokumen bisnis, kalkulator, PDF/gambar, teks, QR/barcode, dan pendidikan—tanpa unggah server dalam 14 bahasa.",
       aboutSec1: "1. Apa Itu JapiKit",
       aboutSec2: "2. Arsitektur Browser Berorientasi Privasi",
       aboutSec3: "3. Alat Gratis & Paket Pro Sekali Bayar",
@@ -2129,7 +2129,7 @@
     zh: {
       aboutKicker: "🏢 专注清晰、高效与本地隐私",
       aboutTitle: "关于 JapiKit",
-      aboutSub: "JapiKit 是一个独立的 100% 客户端浏览器工具平台，涵盖商务文档、计算器、PDF/图片、文本、二维码与教育等 49+ 工具，零服务器上传并支持 14 种语言。",
+      aboutSub: "JapiKit 是一个独立的 100% 客户端浏览器工具平台，涵盖商务文档、计算器、PDF/图片、文本、二维码与教育等 56+ 工具，零服务器上传并支持 14 种语言。",
       aboutSec1: "1. JapiKit 是什么",
       aboutSec2: "2. 隐私优先的浏览器本地架构",
       aboutSec3: "3. 免费工具与一次性 Pro 方案",
@@ -2138,7 +2138,7 @@
     ko: {
       aboutKicker: "🏢 명확성, 속도, 개인정보 보호를 위한 설계",
       aboutTitle: "JapiKit 소개",
-      aboutSub: "JapiKit는 비즈니스 문서, 계산기, PDF/이미지, 텍스트, QR/바코드, 교육 등 49개 이상의 도구를 서버 업로드 없이 브라우저에서 제공하는 14개 언어 지원 플랫폼입니다.",
+      aboutSub: "JapiKit는 비즈니스 문서, 계산기, PDF/이미지, 텍스트, QR/바코드, 교육 등 56개 이상의 도구를 서버 업로드 없이 브라우저에서 제공하는 14개 언어 지원 플랫폼입니다.",
       aboutSec1: "1. JapiKit란 무엇인가요",
       aboutSec2: "2. 개인정보 보호 중심 브라우저 아키텍처",
       aboutSec3: "3. 무료 도구 및 일회성 Pro 플랜",
@@ -2147,7 +2147,7 @@
     bn: {
       aboutKicker: "🏢 স্পষ্টতা, গতি ও গোপনীয়তার জন্য নির্মিত",
       aboutTitle: "JapiKit সম্পর্কে (About JapiKit)",
-      aboutSub: "JapiKit একটি স্বতন্ত্র, ১০০% ক্লায়েন্ট-সাইড ব্রাউজার ইউটিলিটি প্ল্যাটফর্ম যেখানে ব্যবসা, ক্যালকুলেটর, PDF/ইমেজ, টেক্সট, QR এবং শিক্ষার ৪৯+ টুল কোনো সার্ভার আপলোড ছাড়াই ১৪ ভাষায় উপলব্ধ।",
+      aboutSub: "JapiKit একটি স্বতন্ত্র, ১০০% ক্লায়েন্ট-সাইড ব্রাউজার ইউটিলিটি প্ল্যাটফর্ম যেখানে ব্যবসা, ক্যালকুলেটর, PDF/ইমেজ, টেক্সট, QR এবং শিক্ষার ৫৬+ টুল কোনো সার্ভার আপলোড ছাড়াই ১৪ ভাষায় উপলব্ধ।",
       aboutSec1: "১. JapiKit কী",
       aboutSec2: "২. গোপনীয়তা-কেন্দ্রিক ব্রাউজার আর্কিটেকচার",
       aboutSec3: "৩. ফ্রি টুল ও ওয়ান-টাইম Pro টিয়ার",
@@ -2156,7 +2156,7 @@
     ta: {
       aboutKicker: "🏢 தெளிவு, வேகம் & தனியுரிமைக்காக உருவாக்கப்பட்டது",
       aboutTitle: "JapiKit பற்றி (About JapiKit)",
-      aboutSub: "JapiKit என்பது வணிக ஆவணங்கள், கணக்கீட்டாளர்கள், PDF/படங்கள், உரை, QR மற்றும் கல்விக்கான 49+ கருவிகளை சர்வர் பதிவேற்றம் இன்றி 14 மொழிகளில் வழங்கும் உலாவி தளமாகும்.",
+      aboutSub: "JapiKit என்பது வணிக ஆவணங்கள், கணக்கீட்டாளர்கள், PDF/படங்கள், உரை, QR மற்றும் கல்விக்கான 56+ கருவிகளை சர்வர் பதிவேற்றம் இன்றி 14 மொழிகளில் வழங்கும் உலாவி தளமாகும்.",
       aboutSec1: "1. JapiKit என்றால் என்ன",
       aboutSec2: "2. தனியுரிமை முதன்மை உலாவி கட்டமைப்பு",
       aboutSec3: "3. இலவசக் கருவிகள் & ஒருமுறை Pro திட்டங்கள்",
